@@ -517,6 +517,14 @@ S6 拟合机器守门：闭式 b=b_∞+A·u^q 的拟合 rms 在第八组四个�
               --families W2 W8 TK50 --out sweep_bdense.json
       venv2/bin/python sweep_law_test.py --nimg 20 --targets 0.30 0.35 \
               --families RQ400 EF100 --out sweep_bgap.json
+
+Review-4 final-test protocol, frozen on 2026-11-24 before measuring R4C/R4E/R4G/R4S:
+W1/W4/B1/M2 are validation shapes because they selected one_power over the candidates. Only the
+one_power estimator, seven smooth physical training references, u_ref=.4 interpolation, domain
+[.13,.86], and per-shape error reporting are used for the new final test. Four previously
+unmeasured profile constructions use nimg=120, t=.002, the same six operators as the validation
+sweep, and zero-phase circular gates. No threshold or model change is permitted after seeing
+final-test errors. Run with --nimg 120 --families R4C R4E R4G R4S --out review4_final_test.json.
 """
 
 import argparse
@@ -583,6 +591,17 @@ def make_profile(kind, par, sc, r):
         t = (r[m] - r1) / max(sc - r1, 1e-12)
         g[m] = 0.5 * (1.0 + np.cos(np.pi * t))
         return g
+    if kind == "r4_cosine":
+        z = np.clip(r / sc, 0.0, 1.0)
+        return np.cos(0.5 * np.pi * z) ** par
+    if kind == "r4_exprat":
+        z = r / sc
+        return np.exp(-z) / (1.0 + z ** 2)
+    if kind == "r4_gompertz":
+        return np.exp(-np.expm1(r / sc))
+    if kind == "r4_smoothstep":
+        z = np.clip(r / sc, 0.0, 1.0)
+        return 1.0 - z ** 3 * (10.0 - 15.0 * z + 6.0 * z ** 2)
     raise ValueError(kind)
 
 
@@ -647,6 +666,10 @@ NEW_FAMILIES = [
     ("RQ200", "ramp", 2.0),
     ("EF100", "erf", 1.0),
     ("LG150", "logistic", 1.5),
+    ("R4C", "r4_cosine", 3.0),
+    ("R4E", "r4_exprat", 1.0),
+    ("R4G", "r4_gompertz", 1.0),
+    ("R4S", "r4_smoothstep", 1.0),
 ]
 
 

@@ -1,0 +1,1055 @@
+{
+ "cfg": {
+  "criteria": "Review-5 multiplicity correction for the existing 14-shape descriptor analysis.\n\nRecompute the nine predeclared Spearman permutation tests with their original 10000 permutations\nand seed 20261124, requiring exact agreement with saved raw p values before applying Holm's\nstep-down family-wise adjustment over all nine descriptors. The six descriptors displayed in the\nmain paper are a subset and must not define the multiplicity family. Keep raw p values, adjusted\np values, category-CV errors and every shape. These remain post-hoc exploratory associations,\nnot independent confirmation, causal effects or evidence for a universal shape descriptor.\n",
+  "analysis": "post-hoc Holm correction",
+  "family_size": 9,
+  "permutations": 10000,
+  "permutation_seed": 20261124,
+  "script_sha256": "b55e2cba5db1b8c7dbf581b63ab6c02a203a21fad718fa39c6e327238eee4938"
+ },
+ "descriptor_tests": {
+  "radial_centroid": {
+   "finite_shapes": 14,
+   "spearman": -0.5164835164835165,
+   "spearman_permutation_p_two_sided": 0.0628937106289371,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.08035076245674612,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.07001119598127126
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": -0.021668404611432823
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.10372940750411885
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": 0.10512952485306526
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.034375201690221235
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": -0.05912647794922199
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": -0.033702739764065015
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.04297966019152977
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.1323658333693687
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": 0.03789689138484009
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": 0.27637819722694323
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": -0.0026000857979586733
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.12322353599363822
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.07486202488850457
+    }
+   ],
+   "leave_category_out_log_rmse": 0.10384766804032264,
+   "spearman_permutation_p_raw": 0.0628937106289371,
+   "spearman_permutation_p_holm": 0.22197780221977803,
+   "holm_rejected_at_0p05": false
+  },
+  "radial_second_moment": {
+   "finite_shapes": 14,
+   "spearman": -0.4461538461538462,
+   "spearman_permutation_p_two_sided": 0.11128887111288871,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.0842299217191422,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.07134325979661238
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": -0.028947465737269695
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.10538027610313616
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": 0.11612938069437462
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.04789525750552448
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": -0.06876633011208133
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": -0.02315703133108693
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.056759372524426865
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.13275685037596752
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": 0.04604288413445401
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": 0.2887537120602379
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": -0.017936748508297296
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.10839039454976396
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.08861949376028644
+    }
+   ],
+   "leave_category_out_log_rmse": 0.10834671345890826,
+   "spearman_permutation_p_raw": 0.11128887111288871,
+   "spearman_permutation_p_holm": 0.22257774222577742,
+   "holm_rejected_at_0p05": false
+  },
+  "radial_cv": {
+   "finite_shapes": 14,
+   "spearman": 0.5296703296703297,
+   "spearman_permutation_p_two_sided": 0.05549445055494451,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.07282847372790807,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.06565105063763155
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": -0.00954084399156363
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.0966163721640072
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": 0.07154391327610199
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.009354534891486743
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": -0.037864428775955083
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": -0.05279174704524725
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.016406998153127628
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.12672233997539273
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": 0.01815782270796329
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": 0.2537156534953716
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": 0.03073459376447829
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.1423589590838008
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.04584386800770757
+    }
+   ],
+   "leave_category_out_log_rmse": 0.09543283464864374,
+   "spearman_permutation_p_raw": 0.05549445055494451,
+   "spearman_permutation_p_holm": 0.22197780221977803,
+   "holm_rejected_at_0p05": false
+  },
+  "tw_lev": {
+   "finite_shapes": 14,
+   "spearman": 0.8681318681318682,
+   "spearman_permutation_p_two_sided": 9.999000099990002e-05,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.024564392899921603,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.02337230656395773
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": 0.0014300813245650343
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.03459409748029796
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": -0.0326200818989395
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.02530465245605097
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": 0.00521293873426646
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": 0.0032690477742380875
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.0370396106472925
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.04897402627980834
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": -0.019665802512596527
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": -0.0393379815321338
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": 0.03448457919216345
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.04351954547208003
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": 0.023977529918117045
+    }
+   ],
+   "leave_category_out_log_rmse": 0.030296140227263187,
+   "spearman_permutation_p_raw": 9.999000099990002e-05,
+   "spearman_permutation_p_holm": 0.0008999100089991002,
+   "holm_rejected_at_0p05": true
+  },
+  "tw_od": {
+   "finite_shapes": 14,
+   "spearman": 0.8549450549450549,
+   "spearman_permutation_p_two_sided": 0.00019998000199980003,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.024354505705129724,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.02322896933340419
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": 0.001361862456550622
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.03522232557434277
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": -0.028552681077799277
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.02508320715805193
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": 0.004086495654587297
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": 0.002675747998875544
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.0367592069290988
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.05032535122847169
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": -0.01720434204324348
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": -0.04187858825340862
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": 0.03238391893553875
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.04498890680141001
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": 0.0225394409355305
+    }
+   ],
+   "leave_category_out_log_rmse": 0.030195512917273307,
+   "spearman_permutation_p_raw": 0.00019998000199980003,
+   "spearman_permutation_p_holm": 0.0015998400159984002,
+   "holm_rejected_at_0p05": true
+  },
+  "transition_centre": {
+   "finite_shapes": 14,
+   "spearman": -0.5780219780219781,
+   "spearman_permutation_p_two_sided": 0.033896610338966106,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.08789243206044249,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.08110270521926771
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": -0.03659948141797531
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.1052907621938004
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": 0.004577606658994371
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.037415019040592995
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": -0.053051110861991047
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": -0.0339922020240766
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.044744629754734505
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.13140269131970622
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": -0.03607988237936477
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": 0.2964084203994458
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": 0.03423948667205867
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.22361560147878456
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.026948659294731614
+    }
+   ],
+   "leave_category_out_log_rmse": 0.11486794045343388,
+   "spearman_permutation_p_raw": 0.033896610338966106,
+   "spearman_permutation_p_holm": 0.16948305169483052,
+   "holm_rejected_at_0p05": false
+  },
+  "anisotropy": {
+   "finite_shapes": 14,
+   "spearman": -0.3274725274725274,
+   "spearman_permutation_p_two_sided": 0.2598740125987401,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.10511029146304283,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.07918950100350712
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": -0.07826192258364528
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.07151842442530124
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": -0.06861056672958443
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.09795560053077008
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": -0.08242855039975774
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": 0.02480517544947898
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.10830857165287214
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.08012524362984508
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": -0.048918699219388524
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": 0.3433198031193835
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": 3.3464269381776104
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 3.885720328062547
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.0910862588883668
+    }
+   ],
+   "leave_category_out_log_rmse": 1.3753785976846358,
+   "spearman_permutation_p_raw": 0.2598740125987401,
+   "spearman_permutation_p_holm": 0.2598740125987401,
+   "holm_rejected_at_0p05": false
+  },
+  "passband_99_fraction": {
+   "finite_shapes": 14,
+   "spearman": -0.8805162699375243,
+   "spearman_permutation_p_two_sided": 0.00019998000199980003,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.027044365428874194,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.021974580355801493
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": -0.021336780168880725
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.014577602432773413
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": -0.00738835444020458
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": -0.0034913554568118677
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": -0.030716325683231824
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": 0.03989384960457587
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.057055583275816016
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.02356488619101769
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": 0.012920034120913368
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": -0.10179831311293219
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": 0.029701631172029713
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": 0.048844673805492386
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.033914008964634514
+    }
+   ],
+   "leave_category_out_log_rmse": 0.04009903137630313,
+   "spearman_permutation_p_raw": 0.00019998000199980003,
+   "spearman_permutation_p_holm": 0.0015998400159984002,
+   "holm_rejected_at_0p05": true
+  },
+  "stopband_01_fraction": {
+   "finite_shapes": 14,
+   "spearman": -0.7626373626373627,
+   "spearman_permutation_p_two_sided": 0.001999800019998,
+   "permutation_replicates": 10000,
+   "permutation_seed": 20261124,
+   "in_sample_log_rmse": 0.08862899069809667,
+   "leave_category_out_errors": [
+    {
+     "name": "airy/4",
+     "category": "Airy",
+     "error": -0.08075733529767379
+    },
+    {
+     "name": "B1",
+     "category": "Butterworth",
+     "error": 0.12314981344890097
+    },
+    {
+     "name": "gaussian/1",
+     "category": "Gaussian",
+     "error": -0.07016488547519842
+    },
+    {
+     "name": "gaussian/2",
+     "category": "Gaussian",
+     "error": -0.13367157043742928
+    },
+    {
+     "name": "TK50",
+     "category": "Tukey",
+     "error": 0.05090736255392676
+    },
+    {
+     "name": "W1",
+     "category": "Weibull",
+     "error": 0.022146035887436653
+    },
+    {
+     "name": "W4",
+     "category": "Weibull",
+     "error": -0.004672577868002584
+    },
+    {
+     "name": "W8",
+     "category": "Weibull",
+     "error": 0.06527249439515363
+    },
+    {
+     "name": "defocus/1",
+     "category": "defocus",
+     "error": -0.061028308575376486
+    },
+    {
+     "name": "defocus/2",
+     "category": "defocus",
+     "error": -0.09172385018454841
+    },
+    {
+     "name": "lowpass/0.25",
+     "category": "ideal low-pass",
+     "error": 0.3021907168148017
+    },
+    {
+     "name": "motion/3",
+     "category": "motion",
+     "error": -0.01042668791209983
+    },
+    {
+     "name": "motion/7",
+     "category": "motion",
+     "error": -0.030157791488597638
+    },
+    {
+     "name": "M2",
+     "category": "two-scale",
+     "error": -0.036599790184456235
+    }
+   ],
+   "leave_category_out_log_rmse": 0.10611915908516091,
+   "spearman_permutation_p_raw": 0.001999800019998,
+   "spearman_permutation_p_holm": 0.011998800119988001,
+   "holm_rejected_at_0p05": true
+  }
+ },
+ "category_cv_protocol": {
+  "unit": "shape category, not individual shape or image",
+  "fit": "ordinary least squares intercept and slope on every other category",
+  "prediction": "all shapes in the held-out category; no recalibration using that category",
+  "categories": [
+   "Airy",
+   "Butterworth",
+   "Gaussian",
+   "Tukey",
+   "Weibull",
+   "defocus",
+   "ideal low-pass",
+   "motion",
+   "two-scale"
+  ],
+  "transforms": "natural log for radial centroid, radial second moment, tw_lev, tw_od and transition centre; identity otherwise",
+  "loss": "pooled squared log-M residuals over all held-out shapes"
+ },
+ "source_sha256": "23e9eec0aa6433b6c90bd9f7a829f38f86d1c25427f8c517e79685dae8cc2ff6",
+ "shapes": [
+  {
+   "name": "airy/4",
+   "category": "Airy",
+   "log_m_absolute_at_u_ref": 8.536474338811157,
+   "descriptors": {
+    "radial_centroid": 0.5677548215974357,
+    "radial_second_moment": 0.35686237021992717,
+    "radial_cv": 0.32723114964097383,
+    "tw_lev": 1.8887060404231188,
+    "tw_od": 1.7614267533100305,
+    "transition_centre": 0.14969503080957144,
+    "anisotropy": 0.033775395228333525,
+    "passband_99_fraction": 0.0004734848484848485,
+    "stopband_01_fraction": 0.6680871212121212
+   },
+   "log_m_relative": 0.02623072915450564,
+   "m_relative": 1.026577782573933,
+   "log_m_dense_exponent_relative": 0.02623072915450564
+  },
+  {
+   "name": "defocus/1",
+   "category": "defocus",
+   "log_m_absolute_at_u_ref": 8.533747429019666,
+   "descriptors": {
+    "radial_centroid": 0.5750259619776811,
+    "radial_second_moment": 0.3629952499504214,
+    "radial_cv": 0.3127412685230823,
+    "tw_lev": 1.3527931862251117,
+    "tw_od": 1.232858184247405,
+    "transition_centre": 0.19961875487952685,
+    "anisotropy": 0.0430457453810891,
+    "passband_99_fraction": 0.001893939393939394,
+    "stopband_01_fraction": 0.5672348484848485
+   },
+   "log_m_relative": 0.0235038193630146,
+   "m_relative": 1.0237822109350734,
+   "log_m_dense_exponent_relative": 0.0235038193630146
+  },
+  {
+   "name": "defocus/2",
+   "category": "defocus",
+   "log_m_absolute_at_u_ref": 8.502625129689036,
+   "descriptors": {
+    "radial_centroid": 0.5593462152406348,
+    "radial_second_moment": 0.34893255241271415,
+    "radial_cv": 0.3395145841394517,
+    "tw_lev": 1.320371353580322,
+    "tw_od": 1.266439047810948,
+    "transition_centre": 0.13385236512190432,
+    "anisotropy": 0.04513523298493369,
+    "passband_99_fraction": 0.0004734848484848485,
+    "stopband_01_fraction": 0.8451704545454546
+   },
+   "log_m_relative": -0.0076184799676148884,
+   "m_relative": 0.9924104670933791,
+   "log_m_dense_exponent_relative": -0.0076184799676148884
+  },
+  {
+   "name": "gaussian/1",
+   "category": "Gaussian",
+   "log_m_absolute_at_u_ref": 8.52376498728362,
+   "descriptors": {
+    "radial_centroid": 0.5731767054387867,
+    "radial_second_moment": 0.3614366370774405,
+    "radial_cv": 0.31647767909034186,
+    "tw_lev": 1.4338660573529574,
+    "tw_od": 1.3170669876041692,
+    "transition_centre": 0.18739598743271482,
+    "anisotropy": 0.03164156030444616,
+    "passband_99_fraction": 0.001893939393939394,
+    "stopband_01_fraction": 0.6373106060606061
+   },
+   "log_m_relative": 0.0135213776269687,
+   "m_relative": 1.0136132048635798,
+   "log_m_dense_exponent_relative": 0.0135213776269687
+  },
+  {
+   "name": "gaussian/2",
+   "category": "Gaussian",
+   "log_m_absolute_at_u_ref": 8.521915720617269,
+   "descriptors": {
+    "radial_centroid": 0.5522116746790088,
+    "radial_second_moment": 0.3431176222592362,
+    "radial_cv": 0.35384392548206717,
+    "tw_lev": 1.43626501336322,
+    "tw_od": 1.4054701654697537,
+    "transition_centre": 0.09378047803962522,
+    "anisotropy": 0.05717506468574539,
+    "passband_99_fraction": 0.0004734848484848485,
+    "stopband_01_fraction": 0.9067234848484849
+   },
+   "log_m_relative": 0.011672110960617488,
+   "m_relative": 1.0117404958541143,
+   "log_m_dense_exponent_relative": 0.011672110960617488
+  },
+  {
+   "name": "lowpass/0.25",
+   "category": "ideal low-pass",
+   "log_m_absolute_at_u_ref": 8.15175929649317,
+   "descriptors": {
+    "radial_centroid": 0.584975722925003,
+    "radial_second_moment": 0.3704161247036354,
+    "radial_cv": 0.2871686537316453,
+    "tw_lev": 0.01378160136063161,
+    "tw_od": 0.012385170162158515,
+    "transition_centre": 0.24979395419742667,
+    "anisotropy": 5.390591183015663e-16,
+    "passband_99_fraction": 0.10132575757575757,
+    "stopband_01_fraction": 0.8986742424242424
+   },
+   "log_m_relative": -0.3584843131634816,
+   "m_relative": 0.6987345866878549,
+   "log_m_dense_exponent_relative": -0.3584843131634816
+  },
+  {
+   "name": "motion/3",
+   "category": "motion",
+   "log_m_absolute_at_u_ref": 8.486160352404632,
+   "descriptors": {
+    "radial_centroid": 0.5674724396006461,
+    "radial_second_moment": 0.3577374915004556,
+    "radial_cv": 0.33301629535693206,
+    "tw_lev": 1.8609586160664242,
+    "tw_od": 1.6868989068888773,
+    "transition_centre": 0.1236897952144062,
+    "anisotropy": 0.7075202036852306,
+    "passband_99_fraction": 0.0023674242424242425,
+    "stopband_01_fraction": 0.5871212121212122
+   },
+   "log_m_relative": -0.024083257252019763,
+   "m_relative": 0.9762044302761288,
+   "log_m_dense_exponent_relative": -0.024083257252019763
+  },
+  {
+   "name": "motion/7",
+   "category": "motion",
+   "log_m_absolute_at_u_ref": 8.467017309771169,
+   "descriptors": {
+    "radial_centroid": 0.555953166304637,
+    "radial_second_moment": 0.34753417550332794,
+    "radial_cv": 0.3527048156831329,
+    "tw_lev": 1.6327302799713335,
+    "tw_od": 1.5492063387280657,
+    "transition_centre": 0.059305591241489916,
+    "anisotropy": 0.8110508529648656,
+    "passband_99_fraction": 0.0023674242424242425,
+    "stopband_01_fraction": 0.7703598484848485
+   },
+   "log_m_relative": -0.04322629988548243,
+   "m_relative": 0.9576946393554118,
+   "log_m_dense_exponent_relative": -0.04322629988548243
+  },
+  {
+   "name": "W1",
+   "category": "Weibull",
+   "log_m_absolute_at_u_ref": 8.550436615983497,
+   "descriptors": {
+    "radial_centroid": 0.5645942452392532,
+    "radial_second_moment": 0.35518190029260865,
+    "radial_cv": 0.33799099712307085,
+    "tw_lev": 3.1499718092339393,
+    "tw_od": 2.9041098279303097,
+    "transition_centre": 0.11220802852554779,
+    "anisotropy": 0.03335076689723988,
+    "passband_99_fraction": 0.0004734848484848485,
+    "stopband_01_fraction": 0.1571969696969697
+   },
+   "log_m_relative": 0.04019300632684519,
+   "m_relative": 1.0410116766439546,
+   "log_m_dense_exponent_relative": 0.04019300632684519
+  },
+  {
+   "name": "W4",
+   "category": "Weibull",
+   "log_m_absolute_at_u_ref": 8.443285387528794,
+   "descriptors": {
+    "radial_centroid": 0.5756302826164672,
+    "radial_second_moment": 0.3625603187054682,
+    "radial_cv": 0.3069049705492049,
+    "tw_lev": 0.7263480304451264,
+    "tw_od": 0.6682401880095163,
+    "transition_centre": 0.21564875977112088,
+    "anisotropy": 0.03706570036773502,
+    "passband_99_fraction": 0.010416666666666666,
+    "stopband_01_fraction": 0.8087121212121212
+   },
+   "log_m_relative": -0.06695822212785707,
+   "m_relative": 0.9352342726184785,
+   "log_m_dense_exponent_relative": -0.06695822212785707
+  },
+  {
+   "name": "B1",
+   "category": "Butterworth",
+   "log_m_absolute_at_u_ref": 8.535892946168248,
+   "descriptors": {
+    "radial_centroid": 0.5619553995458032,
+    "radial_second_moment": 0.3524097366154422,
+    "radial_cv": 0.3405122997370534,
+    "tw_lev": 2.5278036982834626,
+    "tw_od": 2.3554123458190714,
+    "transition_centre": 0.11185839294887706,
+    "anisotropy": 0.03980466284847843,
+    "passband_99_fraction": 0.0004734848484848485,
+    "stopband_01_fraction": 0.0
+   },
+   "log_m_relative": 0.025649336511596843,
+   "m_relative": 1.025981111270731,
+   "log_m_dense_exponent_relative": 0.025649336511596843
+  },
+  {
+   "name": "M2",
+   "category": "two-scale",
+   "log_m_absolute_at_u_ref": 8.547357835078575,
+   "descriptors": {
+    "radial_centroid": 0.5669155089438689,
+    "radial_second_moment": 0.35744576703968645,
+    "radial_cv": 0.33492671739432217,
+    "tw_lev": 3.7983905941940868,
+    "tw_od": 3.494576078285635,
+    "transition_centre": 0.09639321513655971,
+    "anisotropy": 0.03349693149150169,
+    "passband_99_fraction": 0.0004734848484848485,
+    "stopband_01_fraction": 0.4109848484848485
+   },
+   "log_m_relative": 0.03711422542192366,
+   "m_relative": 1.0378115585311696,
+   "log_m_dense_exponent_relative": 0.03711422542192366
+  },
+  {
+   "name": "W8",
+   "category": "Weibull",
+   "log_m_absolute_at_u_ref": 8.360001748126983,
+   "descriptors": {
+    "radial_centroid": 0.5765310380119054,
+    "radial_second_moment": 0.3629684191304244,
+    "radial_cv": 0.30331839938459215,
+    "tw_lev": 0.3732220849225108,
+    "tw_od": 0.34336431812870993,
+    "transition_centre": 0.22304427460447124,
+    "anisotropy": 0.04696155104486679,
+    "passband_99_fraction": 0.028409090909090908,
+    "stopband_01_fraction": 0.8735795454545454
+   },
+   "log_m_relative": -0.15024186152966834,
+   "m_relative": 0.8604998294496695,
+   "log_m_dense_exponent_relative": -0.15024186152966834
+  },
+  {
+   "name": "TK50",
+   "category": "Tukey",
+   "log_m_absolute_at_u_ref": 8.374272401518583,
+   "descriptors": {
+    "radial_centroid": 0.5765275644306409,
+    "radial_second_moment": 0.3629634213740151,
+    "radial_cv": 0.30331530457468014,
+    "tw_lev": 0.39526598658943957,
+    "tw_od": 0.3636447076622844,
+    "transition_centre": 0.22001890578803374,
+    "anisotropy": 0.04568612761812431,
+    "passband_99_fraction": 0.038825757575757576,
+    "stopband_01_fraction": 0.8716856060606061
+   },
+   "log_m_relative": -0.13597120813806818,
+   "m_relative": 0.8728677636150663,
+   "log_m_dense_exponent_relative": -0.13597120813806818
+  }
+ ]
+}

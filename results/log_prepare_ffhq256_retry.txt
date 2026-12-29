@@ -1,0 +1,3 @@
+/data/experiment/de_conv_1/venv2/lib/python3.12/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[saved] /data/experiment/de_conv_1/results/ffhq256_real_manifest.json {'ffhq256_real_pool.pt': {'sha256': '94988b6e8b6ee689fe379e8517a24013e1fc66ccb5d89c81b49fb289c6f35606', 'shape': [100, 3, 256, 256]}, 'ffhq64_real_pool.pt': {'sha256': 'fd568ee53420162a52f45af4d2994de7b3958a65d634d6518f7f41356524d3f4', 'shape': [100, 3, 64, 64]}}

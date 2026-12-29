@@ -1,0 +1,50 @@
+{
+ "version": "review5-inputs",
+ "files": {
+  "data/bsds300_real_test_64.pt": {
+   "bytes": 4916868,
+   "sha256": "e860983b628c2c62d6d926182ee0fd8f0b618f692ba969d0a8cb004946acf93c",
+   "source": "All 100 official BSDS300 test images; repro/prepare_real_images.py",
+   "shape": [100, 3, 64, 64],
+   "preprocessing": "RGB, Lanczos short-side resize, centre crop, [-1,1]"
+  },
+  "data/bsds300_real_test_128.pt": {
+   "bytes": 19662475,
+   "sha256": "031f166038c9c1949f944496d4728da3f6468adf118f309585e8fb670c54eb56",
+   "source": "All 100 official BSDS300 test images; repro/prepare_real_images.py",
+   "shape": [100, 3, 128, 128],
+   "preprocessing": "RGB, Lanczos short-side resize, centre crop, [-1,1]"
+  },
+  "data/cifar100_test_32.pt": {
+   "bytes": 1230440,
+   "sha256": "7ffec50ba09eea4a819c308a598759d71c1a7158137f02eff4abe610c7491d70",
+   "source": "First ten official CIFAR-10 test images per class; repro/prepare_cifar100.py",
+   "shape": [100, 3, 32, 32],
+   "preprocessing": "Native 32x32 RGB, [0,1]; filename means 100 images, not CIFAR-100"
+  },
+  "data/cifar100_test_64.pt": {
+   "bytes": 4916840,
+   "sha256": "5bee30169dbde31d9c8fd520204a5cf820d2d08e2789d949f273a9091df8fb0e",
+   "source": "First ten official CIFAR-10 test images per class; repro/prepare_cifar100.py",
+   "shape": [100, 3, 64, 64],
+   "preprocessing": "Lanczos 64x64, [-1,1]; filename means 100 images, not CIFAR-100"
+  },
+  "data/generated_ffhq64_256_s0.pt": {
+   "bytes": 12584566,
+   "sha256": "f4136ac860c530b0ee224264869d2e6679a7b49bc725244228faa2bd402a47ab",
+   "source": "256 samples from released EDM/FFHQ-64 checkpoint; repro/make_pool.py",
+   "shape": [256, 3, 64, 64],
+   "preprocessing": "Generated prior samples, not real FFHQ; first 120 used for review-5"
+  }
+ },
+ "external_not_included": {
+  "real_ffhq": "Use pinned source shard and repro/prepare_ffhq256.py; see results/ffhq256_real_manifest.json for revision and per-image hashes.",
+  "generated_afhqv2": "Rebuild with repro/make_pool.py and the pinned EDM/AFHQv2 checkpoint; the former temporary pool is not present."
+ },
+ "recovery_audit": {
+  "incident": "An incorrect multi-remote-source scp invocation truncated four server input tensors and created zero-byte local copies on 2026-12-24.",
+  "recovery": "Both BSDS tensors and both CIFAR tensors were regenerated from the retained official raw datasets using their original preparation scripts.",
+  "verification": "Recovered bytes and SHA-256 match the original formal review-5 BSDS config and the original CIFAR manifest exactly. Local copies were then transferred separately and verified again.",
+  "scientific_impact": "No zero-byte tensor was used in a measurement. The running BSDS process had loaded the valid pool before the incident; restored hashes permit exact-config resumption. CIFAR had not started."
+ }
+}

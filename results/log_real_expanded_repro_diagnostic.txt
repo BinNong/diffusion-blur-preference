@@ -1,0 +1,19 @@
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[G1/G2] {'deterministic': False, 'repeat': 0, 'q_sharp': -27436.7578125, 'q_blur': -52492.8359375, 'lambda': 25056.078125, 'probe_sha256': ['7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5', 'efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1'], 'lambda_minus_original': 0.1796875}
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[G1/G2] {'deterministic': False, 'repeat': 1, 'q_sharp': -27436.84375, 'q_blur': -52492.7734375, 'lambda': 25055.9296875, 'probe_sha256': ['7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5', 'efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1'], 'lambda_minus_original': 0.03125}
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[G1/G2] {'deterministic': False, 'repeat': 2, 'q_sharp': -27436.890625, 'q_blur': -52492.328125, 'lambda': 25055.4375, 'probe_sha256': ['7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5', 'efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1'], 'lambda_minus_original': -0.4609375}
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[G1/G2] {'deterministic': True, 'repeat': 0, 'q_sharp': -27436.9453125, 'q_blur': -52493.078125, 'lambda': 25056.1328125, 'probe_sha256': ['7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5', 'efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1'], 'lambda_minus_original': 0.234375}
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[G1/G2] {'deterministic': True, 'repeat': 1, 'q_sharp': -27436.9453125, 'q_blur': -52493.078125, 'lambda': 25056.1328125, 'probe_sha256': ['7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5', 'efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1'], 'lambda_minus_original': 0.234375}
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[G1/G2] {'deterministic': True, 'repeat': 2, 'q_sharp': -27436.9453125, 'q_blur': -52493.078125, 'lambda': 25056.1328125, 'probe_sha256': ['7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5', 'efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1'], 'lambda_minus_original': 0.234375}
+[saved] /data/experiment/de_conv_1/results/real_expanded_repro_diagnostic.json

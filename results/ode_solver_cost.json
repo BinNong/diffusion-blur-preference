@@ -1,0 +1,28 @@
+{
+ "cfg": {
+  "criteria": "Measure ODE solver cost and paired Lambda discrepancy before full-curve scheduling.\n\nRecord-only diagnostic fixed on 2026-11-18. Use one generated image, W2's first stored operator,\nand the exact Rademacher probe saved by the completed ODE smoke. Compare DOP853 rtol=atol=1e-4\nand 1e-5 against the already measured 1e-6 smoke point. Save every q, Lambda and elapsed time.\nThis is a computational-budget diagnostic, not a new accuracy threshold or a scientific sweep.\nThe full curve protocol must disclose whichever tolerance is chosen; the strict smoke point is\nnot silently promoted to a full-curve guarantee.\n",
+  "u": 0.85,
+  "script_sha256": "5eda826f2ab22a3b1dc4bbaf5d3a80f6b1e047a81f48bc2918ba9390c6520f41"
+ },
+ "strict_reference_lambda": 858.3046875,
+ "rows": [
+  {
+   "tolerance": 0.0001,
+   "q_sharp": -33457.96875,
+   "q_blur": -34316.921875,
+   "lambda": 858.953125,
+   "sharp_seconds": 29.644601345062256,
+   "blur_seconds": 29.36483097076416,
+   "lambda_minus_strict": 0.6484375
+  },
+  {
+   "tolerance": 1e-05,
+   "q_sharp": -33458.1015625,
+   "q_blur": -34316.2265625,
+   "lambda": 858.125,
+   "sharp_seconds": 79.21040296554565,
+   "blur_seconds": 80.93543744087219,
+   "lambda_minus_strict": -0.1796875
+  }
+ ]
+}

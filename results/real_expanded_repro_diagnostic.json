@@ -1,0 +1,86 @@
+{
+ "cfg": {
+  "criteria": "Diagnose the failed E3 reproduction guard before the expanded BSDS run.\n\nThe measured expanded-smoke discrepancy is 0.8828125 nats, exceeding E3's frozen 0.05-nat\nthreshold. That failure is not relaxed here. This diagnostic is record-only:\nG1: repeat the original image0/Gaussian1/t=.002 pair three times with seed 20261111 and the\n    original model-loading order. Save every q and a hash of each actual Rademacher probe.\nG2: repeat with cudnn.deterministic=True and benchmark=False. Compare probe identity and\n    q/lambda variability to distinguish RNG mismatches from numerical nondeterminism.\nG3: compare against the original q values without claiming that a small relative difference\n    proves bitwise reproducibility. Do not launch the full 100-image run until this is inspected.\nNo threshold other than the already-failed E3 is used, and no full-sweep conclusion is drawn.\n",
+  "seed": 20261111,
+  "script_sha256": "5f2911c90f399004ca8509fa6d8385e494eeadd9477414a3f5d266ca8b113e66"
+ },
+ "original": {
+  "q_sharp": -27436.828125,
+  "q_blur": -52492.7265625,
+  "lambda": 25055.8984375
+ },
+ "rows": [
+  {
+   "deterministic": false,
+   "repeat": 0,
+   "q_sharp": -27436.7578125,
+   "q_blur": -52492.8359375,
+   "lambda": 25056.078125,
+   "probe_sha256": [
+    "7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5",
+    "efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1"
+   ],
+   "lambda_minus_original": 0.1796875
+  },
+  {
+   "deterministic": false,
+   "repeat": 1,
+   "q_sharp": -27436.84375,
+   "q_blur": -52492.7734375,
+   "lambda": 25055.9296875,
+   "probe_sha256": [
+    "7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5",
+    "efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1"
+   ],
+   "lambda_minus_original": 0.03125
+  },
+  {
+   "deterministic": false,
+   "repeat": 2,
+   "q_sharp": -27436.890625,
+   "q_blur": -52492.328125,
+   "lambda": 25055.4375,
+   "probe_sha256": [
+    "7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5",
+    "efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1"
+   ],
+   "lambda_minus_original": -0.4609375
+  },
+  {
+   "deterministic": true,
+   "repeat": 0,
+   "q_sharp": -27436.9453125,
+   "q_blur": -52493.078125,
+   "lambda": 25056.1328125,
+   "probe_sha256": [
+    "7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5",
+    "efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1"
+   ],
+   "lambda_minus_original": 0.234375
+  },
+  {
+   "deterministic": true,
+   "repeat": 1,
+   "q_sharp": -27436.9453125,
+   "q_blur": -52493.078125,
+   "lambda": 25056.1328125,
+   "probe_sha256": [
+    "7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5",
+    "efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1"
+   ],
+   "lambda_minus_original": 0.234375
+  },
+  {
+   "deterministic": true,
+   "repeat": 2,
+   "q_sharp": -27436.9453125,
+   "q_blur": -52493.078125,
+   "lambda": 25056.1328125,
+   "probe_sha256": [
+    "7b9dc7faad8b2ae3eecc8a9ab11b4a0e9a3a1e34dffcb0b20c51c23659608de5",
+    "efaf42ee05170ae39f993b7f50167dd37da61d9c21eceb0988440ebb89ce0ea1"
+   ],
+   "lambda_minus_original": 0.234375
+  }
+ ]
+}

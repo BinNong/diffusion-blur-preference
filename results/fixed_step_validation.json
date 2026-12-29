@@ -1,0 +1,129 @@
+{
+ "cfg": {
+  "criteria": "Validate fixed-step RK4 before any full-curve numerical experiment.\n\nCriteria fixed on 2026-11-17 before running this validation:\nV1: on the exact anisotropic Gaussian prior from validate_score_identity_gaussian, the fixed\n    Rademacher-probe adaptive DOP853 result must agree with the analytic log-density. Preserve\n    the original implementation's known precision as a reference, not a new universal bound.\nV2: geometric-grid RK4 at 64/128/256/512/1024/2048 steps must approach that analytic answer.\n    Report signed errors and observed order between consecutive refinements. The finest error\n    must be <= max(1e-4 nats, four times the adaptive absolute error); if not, do not launch a\n    scientific sweep. Report the floating-point floor instead of claiming an order-4 plateau.\nV3: compare t=.002 and .2 with the same fixed probe in every solver. RK4 is not a new score\n    model or a new terminal approximation. This test is CPU-only and does not occupy the GPU.\n\nAmendment before any case result: the first reference attempt used rtol=atol=1e-10. It ran for\nmore than ten minutes without finishing the first case and was stopped; no case result was\naccepted. The adaptive reference is now DOP853 rtol=atol=1e-8, still stricter than the existing\nscientific sweeps. This is a disclosed computational-budget correction, not a tolerance relaxed\nafter seeing a scientific discrepancy. The analytic answer remains the primary guard.\n\nV4: after correcting the integration direction, also report each RK4-minus-adaptive difference\nwith the same probe. This is a paired diagnostic with no additional pass threshold; the large\nsingle-probe Gaussian trace error must not be mistaken for a time-integration error.\n",
+  "steps": [
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048
+  ],
+  "adaptive_rtol": 1e-08,
+  "adaptive_atol": 1e-08,
+  "script_sha256": "1ac764349b9eb05dc3f2bb76ed35ffabf724dda6122e3d1e76b4191feee0206b"
+ },
+ "cases": {
+  "0.002": {
+   "analytic_logp": -27.76867505162525,
+   "adaptive_logp": -19.740234375,
+   "adaptive_error": 8.028440676625252,
+   "required_max_abs_error": 32.11376270650101,
+   "rows": [
+    {
+     "steps": 64,
+     "logp": -19.72158919866888,
+     "error": 8.047085852956371,
+     "fixed_minus_adaptive": 0.01864517633111973
+    },
+    {
+     "steps": 128,
+     "logp": -19.738937296720906,
+     "error": 8.029737754904346,
+     "fixed_minus_adaptive": 0.0012970782790944213,
+     "error_ratio_previous_over_current": 1.002160481273679,
+     "observed_order": 0.003113553442299532
+    },
+    {
+     "steps": 256,
+     "logp": -19.739896160318494,
+     "error": 8.028778891306757,
+     "fixed_minus_adaptive": 0.00033821468150563305,
+     "error_ratio_previous_over_current": 1.0001194283228583,
+     "observed_order": 0.00017228836127906684
+    },
+    {
+     "steps": 512,
+     "logp": -19.7399509515717,
+     "error": 8.028724100053552,
+     "fixed_minus_adaptive": 0.00028342342830001144,
+     "error_ratio_previous_over_current": 1.0000068244035445,
+     "observed_order": 9.84549955587083e-06
+    },
+    {
+     "steps": 1024,
+     "logp": -19.73995535506856,
+     "error": 8.028719696556692,
+     "fixed_minus_adaptive": 0.00027901993144041626,
+     "error_ratio_previous_over_current": 1.0000005484681276,
+     "observed_order": 7.912720307535565e-07
+    },
+    {
+     "steps": 2048,
+     "logp": -19.73994468474666,
+     "error": 8.028730366878591,
+     "fixed_minus_adaptive": 0.0002896902533393586,
+     "error_ratio_previous_over_current": 0.9999986709826572,
+     "observed_order": -1.91736800388404e-06
+    }
+   ],
+   "pass": true
+  },
+  "0.2": {
+   "analytic_logp": -98.82489734483113,
+   "adaptive_logp": -95.92431640625,
+   "adaptive_error": 2.900580938581129,
+   "required_max_abs_error": 11.602323754324516,
+   "rows": [
+    {
+     "steps": 64,
+     "logp": -95.92265920368482,
+     "error": 2.902238141146313,
+     "fixed_minus_adaptive": 0.0016572025651839795
+    },
+    {
+     "steps": 128,
+     "logp": -95.9242146886304,
+     "error": 2.900682656200729,
+     "fixed_minus_adaptive": 0.00010171761960009462,
+     "error_ratio_previous_over_current": 1.0005362478871167,
+     "observed_order": 0.0007734348095684496
+    },
+    {
+     "steps": 256,
+     "logp": -95.9243474701907,
+     "error": 2.900549874640433,
+     "fixed_minus_adaptive": -3.1063940696185455e-05,
+     "error_ratio_previous_over_current": 1.000045778064862,
+     "observed_order": 6.604227552556881e-05
+    },
+    {
+     "steps": 512,
+     "logp": -95.92434629439595,
+     "error": 2.9005510504351832,
+     "fixed_minus_adaptive": -2.9888145945733413e-05,
+     "error_ratio_previous_over_current": 0.9999995946305615,
+     "observed_order": -5.848245971305347e-07
+    },
+    {
+     "steps": 1024,
+     "logp": -95.92435875326146,
+     "error": 2.9005385915696706,
+     "fixed_minus_adaptive": -4.234701145833242e-05,
+     "error_ratio_previous_over_current": 1.0000042953627815,
+     "observed_order": 6.196885274704314e-06
+    },
+    {
+     "steps": 2048,
+     "logp": -95.92435352612392,
+     "error": 2.900543818707206,
+     "fixed_minus_adaptive": -3.711987392307492e-05,
+     "error_ratio_previous_over_current": 0.9999981978767217,
+     "observed_order": -2.5999166593189734e-06
+    }
+   ],
+   "pass": true
+  }
+ },
+ "pass": true
+}

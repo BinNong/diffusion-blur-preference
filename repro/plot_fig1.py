@@ -7,8 +7,8 @@
 
 面板 (a)  Λ vs u，双对数。4 个典型核族（gaussian/defocus/airy/motion）画彩色，
           另外 4 个（gaussian σ=2 / defocus 2 / motion 7 / ideal low-pass）画细灰线。
-          y 轴下端画四次 Hutchinson 重复的试点标准差 388 nats（tdep_kfix.json 的 correct 臂；
-          424 nats 是 buggy 臂，见 §3.9(ap1)-5），不把它当作通用误差界。
+          误差棒为 120 图的跨图像标准差，不是 Hutchinson 或求解器误差界；
+          旧 388-nats 四次试点参考线已删除。
 面板 (b)  8 个参考核的径向功率谱 |ĥ(f)|² —— 说明 (a) 里"各族几乎重合"是有内容的：
           这 8 个形状彼此很不相同。
 
@@ -59,8 +59,6 @@ MARK = {("gaussian", 1.0): "o", ("defocus", 1.0): "s",
         ("airy", 4.0): "^", ("motion", 3.0): "D"}
 GRAY = "#D3D6DA"          # 面板 (a) 里另外 4 个核（统一一条图例项）
 
-HUTCH_SD = 388.0        # nats，tdep_kfix.json res.correct.hutch.sdiff=388.05
-                        # （424.19 是 res.buggy，即错核那一臂；见 §3.9(ap1)-5）
 KUNIF_REF_TOL = 1e-9    # 守卫容差：同一构造在 CPU 上应逐位复现
 
 
@@ -179,7 +177,7 @@ def main():
     # ------------------------------------------------------------------ 落盘
     fig = {
         "cfg": {"t": cfg["t"], "nimg": cfg["nimg"], "ckpt": cfg["ckpt"],
-                "sweep": args.fn, "hutch_sd": HUTCH_SD, "nb": args.nb},
+                "sweep": args.fn, "nb": args.nb},
         "series": [{
             "family": f, "theta": t, "label": LABEL.get((f, t), f + "/" + str(t)),
             "highlight": (f, t) in FAMS4,
@@ -238,10 +236,6 @@ def main():
             axa.plot(u, lm, "-", color=GRAY, lw=0.9, zorder=2,
                      label="4 further kernels" if (fam, th) == FAMS_ALL[1] else None)
 
-    axa.axhline(HUTCH_SD, color="#8A8F94", lw=0.8, ls=(0, (4, 2.5)), zorder=1)
-    axa.text(0.023, HUTCH_SD * 1.14, "Hutchinson pilot repeatability\n"
-             f"4-repeat sd($\\Lambda$) = {HUTCH_SD:.0f} nats", fontsize=6.4,
-             color="#5A5F64", ha="left", va="bottom", linespacing=1.25)
     axa.set_xscale("log")
     axa.set_yscale("log")
     axa.set_xlim(0.02, 0.95)
@@ -251,7 +245,7 @@ def main():
     axa.set_yticks([3e2, 1e3, 3e3, 1e4, 3e4])
     axa.set_yticklabels(["300", "1k", "3k", "10k", "30k"])
     axa.set_xlabel("retained spectral power  $u=\\langle|\\hat h|^2\\rangle$")
-    axa.set_ylabel("$\\Lambda = \\log p_t(h\\star x)-\\log p_t(x)$  (nats)")
+    axa.set_ylabel("image-mean $\\bar\\Lambda$  (nats)")
     axa.set_title("(a)  blur preference vs. blur strength, "
                   "$t$=0.002, %d images" % cfg["nimg"], pad=3.5)
     axa.grid(True, which="major", axis="y", color="#E6E8EA", lw=0.6, zorder=0)

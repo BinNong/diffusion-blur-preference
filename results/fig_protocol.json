@@ -1,0 +1,32 @@
+{
+ "lanes": [
+  {
+   "label": "Generated inputs",
+   "boxes": [
+    "EDM FFHQ-64 samples\n120 for dense curves\n(separate AFHQ pilot)",
+    "Seven smooth references\nfit shared exponent\nW2/W8/TK50 estimator audit",
+    "Validation: W1/W4/B1/M2\nFrozen: R4C/R4E/R4G/R4S\nStress: eight direct PSFs",
+    "Per-shape errors\n23-shape category-CV\nnot arbitrary-kernel coverage"
+   ]
+  },
+  {
+   "label": "Independent real inputs",
+   "boxes": [
+    "All 100 BSDS test images\n100 class-balanced CIFAR-10\ntest images (10 per class)",
+    "Same EDM prior\n50 fit / 50 test images\nfixed before measurement",
+    "11 shapes x six operators\none fitting-image anchor\nrFFT and full-grid coordinates",
+    "Held-out-image prediction\nCIFAR classes + BSDS strata\ncross-dataset exponent transfer"
+   ]
+  },
+  {
+   "label": "Other priors",
+   "boxes": [
+    "100 real FFHQ-256 images\n(training distribution)\nReal BSDS ADM inputs",
+    "Official NCSN++ VE\nsigma = .01/.05/.20\nADM constructed VP surrogates",
+    "NCSN++: 15-shape scaling\nADM: Gaussian pilot\nnative model conventions",
+    "Model-dependence only\nno universal architecture\nor resolution transport"
+   ]
+  }
+ ],
+ "script_sha256": "dcc7b5f508f0e47063162e5adcc819bef718004f23571d2e00efe54f210769af"
+}

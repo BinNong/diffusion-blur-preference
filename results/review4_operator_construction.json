@@ -1,0 +1,78 @@
+{
+ "construction": "ifftshift(irfft(sqrt(g2))) on the 64x64 circular grid",
+ "phase": "zero",
+ "operators": {
+  "('gaussian', 1.0)": {
+   "dc_power": 0.9999999999999998,
+   "power_min": 4.2804606940975114e-08,
+   "power_max": 0.9999999999999998,
+   "kernel_min": -9.539827682459765e-18,
+   "kernel_sum": 1.0,
+   "negative_l1_fraction": 9.596998941274534e-16,
+   "outside_centre17_l1_fraction": 1.7763568394002473e-15
+  },
+  "W2": {
+   "dc_power": 1.0,
+   "power_min": 1.8575404017938877e-09,
+   "power_max": 1.0,
+   "kernel_min": -6.198953813238309e-05,
+   "kernel_sum": 0.9999999999999999,
+   "negative_l1_fraction": 0.0028325791626394735,
+   "outside_centre17_l1_fraction": 0.002846790722870373
+  },
+  "W8": {
+   "dc_power": 1.0,
+   "power_min": 0.0,
+   "power_max": 1.0,
+   "kernel_min": -0.009321587380736265,
+   "kernel_sum": 1.0000000000000002,
+   "negative_l1_fraction": 0.29011949906633266,
+   "outside_centre17_l1_fraction": 0.09844733834322049
+  },
+  "TK50": {
+   "dc_power": 1.0,
+   "power_min": 0.0,
+   "power_max": 1.0,
+   "kernel_min": -0.009287283483360545,
+   "kernel_sum": 0.9999999999999998,
+   "negative_l1_fraction": 0.30502575610848487,
+   "outside_centre17_l1_fraction": 0.17370425784773796
+  },
+  "R4C": {
+   "dc_power": 1.0,
+   "power_min": 2.2958450216584675e-49,
+   "power_max": 1.0,
+   "kernel_min": -0.0037855927945856793,
+   "kernel_sum": 0.9999999999999999,
+   "negative_l1_fraction": 0.10798272910637119,
+   "outside_centre17_l1_fraction": 0.03932228201639726
+  },
+  "R4E": {
+   "dc_power": 1.0,
+   "power_min": 0.001895617729288064,
+   "power_max": 1.0,
+   "kernel_min": -0.00010276076471162562,
+   "kernel_sum": 1.0,
+   "negative_l1_fraction": 0.002956591600666575,
+   "outside_centre17_l1_fraction": 0.04794588321275579
+  },
+  "R4G": {
+   "dc_power": 1.0,
+   "power_min": 1.2092168031954253e-11,
+   "power_max": 1.0,
+   "kernel_min": -6.659661245549478e-06,
+   "kernel_sum": 0.9999999999999998,
+   "negative_l1_fraction": 0.00033715968826585025,
+   "outside_centre17_l1_fraction": 0.03927105152308146
+  },
+  "R4S": {
+   "dc_power": 1.0,
+   "power_min": 0.0,
+   "power_max": 1.0,
+   "kernel_min": -0.005610586709580214,
+   "kernel_sum": 0.9999999999999999,
+   "negative_l1_fraction": 0.1642279075926802,
+   "outside_centre17_l1_fraction": 0.060513159579873486
+  }
+ }
+}

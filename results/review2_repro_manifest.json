@@ -1,8 +1,8 @@
 {
- "created": "2026-11-16T10:52:12.837263+00:00",
+ "created": "2026-11-16T11:21:13.146122+00:00",
  "project_root_name": "de_conv_1",
  "file_count": 600,
- "total_bytes": 48211408,
+ "total_bytes": 48211972,
  "files": [
   {
    "path": "code/blind_deblur_diffusion/README.md",
@@ -741,8 +741,8 @@
   },
   {
    "path": "paper/cover_letter.md",
-   "bytes": 10099,
-   "sha256": "e647f5e0a30c1d0c96e43ec50801f40178b5ae9763f5f403aa8171f2ec6c2111"
+   "bytes": 10168,
+   "sha256": "feadb077f14ce9f13be91b448dd5ce05db087f2388ad81471e90711fff53eefb"
   },
   {
    "path": "paper/fig_law.json",
@@ -796,8 +796,8 @@
   },
   {
    "path": "paper/main.log",
-   "bytes": 31842,
-   "sha256": "313414c14032cab1802dd5d93678a3a4c8125b0a65c5919f836c9c9ffacd3669"
+   "bytes": 31851,
+   "sha256": "6843dcf36e7de473745922a293fd5161b9dbea433e3bc9eff8ba1bb0fd25df85"
   },
   {
    "path": "paper/main.out",
@@ -806,13 +806,13 @@
   },
   {
    "path": "paper/main.pdf",
-   "bytes": 296625,
-   "sha256": "5b45811dba3e993339b1faf435f32159954bef2746f6755cb163b7c238898c49"
+   "bytes": 296867,
+   "sha256": "1f9b64ddb4a0a48f17425ae98d4735dda86add9a47896aae8a8db1eaa97bafee"
   },
   {
    "path": "paper/main.tex",
-   "bytes": 87515,
-   "sha256": "25e8ee13e3cc3e1c1188fa8addad8a28cf4a433ab432c042b11bf8fb87235e11"
+   "bytes": 87403,
+   "sha256": "37182f0b34f285caa75a7443a0e50d9ae5c4062dca4236e7e448a564ce5a58a4"
   },
   {
    "path": "paper/refs.bib",
@@ -821,8 +821,8 @@
   },
   {
    "path": "paper/response_review2.md",
-   "bytes": 7275,
-   "sha256": "8ff19b1630368fdb1be28eebf3f223cb98bba48e52cc7842565020afb10529f5"
+   "bytes": 7402,
+   "sha256": "f305bd6dad540569aacd0c488fc5661b4b160670674fd32bab1b910be1fe3c11"
   },
   {
    "path": "paper/review1.md",
@@ -986,8 +986,8 @@
   },
   {
    "path": "repro/build_review2_manifest.py",
-   "bytes": 5701,
-   "sha256": "255cb4158e14a66127ac71739b45827a0fedc8235e5260e366dc121751354327"
+   "bytes": 5930,
+   "sha256": "603249cedd471ac4fed6ee563573dd9f437f3d6d0c996693329d0135116b44f7"
   },
   {
    "path": "repro/calibrate_likelihood.py",
@@ -3031,10 +3031,11 @@
   "repro/make_pool.py"
  ],
  "public_archive": {
-  "url": null,
-  "doi": null,
-  "published": false,
-  "note": "Local manifest only; publication requires author action."
+  "url": "https://github.com/BinNong/diffusion-blur-preference",
+  "release": "https://github.com/BinNong/diffusion-blur-preference/releases/tag/v1.0.1",
+  "doi": "10.5281/zenodo.24279314",
+  "published": true,
+  "note": "Published GitHub source release and permanent Zenodo archive."
  },
  "exclusions": [
   ".DS_Store",

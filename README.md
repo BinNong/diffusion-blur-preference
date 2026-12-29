@@ -1,37 +1,65 @@
 # Diffusion Blur Preference
 
-Reproduction materials for **Quantifying Blur Preference in Diffusion Priors: Spectral Scaling and Implications for Blind Image Deconvolution**.
+Reproduction materials for **Quantifying Blur Preference in Diffusion Priors: Spectral Characterization and an Exploratory Analysis of Blind Image Deconvolution**, by Bin Nong and Jing Xu.
+
+## Current release
+
+**[v2.0.0 — current manuscript and complete reproduction package](https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.0)**
+
+The release includes the current paper, supplement, analysis source, raw measurements, figure sources, exact image splits, PSF configurations, environment records, and reproduction commands. The versioned reproduction ZIP is attached to the release. Earlier v1.0.x releases cover review 2 only and are retained for provenance.
 
 ## Contents
 
-- `repro/`: measurement, optimisation, analysis, plotting, and validation scripts.
-- `results/`: raw JSON results, logs, saved score-profile endpoints, verbatim Hutchinson probes, and integrity records.
-- `paper/`: manuscript source and figures, compiled PDF, and point-by-point review responses.
+- `repro/`: measurement, optimisation, analysis, plotting, validation, and archive-building scripts.
+- `results/`: raw JSON results, saved probes and operators, split definitions, figure data, and integrity records.
+- `paper/`: manuscript and supplement sources, compiled PDFs, figures, cover letter, and review responses.
 - `code/`: upstream EDM, blind-deblurring, FFHQ, improved-diffusion, and guided-diffusion source code. Upstream licenses are retained in their respective directories.
+- `data/`: selected input tensors recorded by the input manifest.
 - `tools/`: environment and asset setup scripts.
 
-Start with `results/review2_repro_manifest.json` for file hashes and the exact review2 command sequence. The scientific scope and point-by-point modifications are summarised in `paper/response_review2.md`.
+Start with `results/review5_repro_manifest.json`. It contains **878 file records**, exact command groups, input provenance, and per-file SHA-256 values. `results/review5_archive_validation.json` records strict JSON, archive CRC, and archive hash checks.
 
-## Numerical checks
+The current additions include:
+
+- 6,600 BSDS and 6,600 CIFAR-10 real-image scaling measurements;
+- 5,760 direct spatial-PSF measurements;
+- repeated real-image split analyses;
+- a 2,000-replicate full-pipeline image bootstrap;
+- rFFT/full-grid comparisons, correction audits, and source/figure data.
+
+## Reproduction
+
+The tested Linux/CUDA environment is recorded in `results/review5_environment.txt`. Run GPU workflows serially. The manifest separates data preparation, primary GPU workflows, offline analysis, and figure/paper rebuilding.
+
+To rebuild and verify the current archive after preparing the pinned inputs:
 
 ```bash
-python repro/analyze_review2.py --nboot 2000
-python repro/analyze_law_stability.py
-python repro/analyze_score_profile.py
-python repro/validate_review2_physics.py
+python3 repro/build_review5_manifest.py --archive
 ```
 
-The tested Linux environment is recorded in `results/review2_environment.txt`. Local syntax checks do not replace GPU execution of the measurement scripts.
+Representative CPU analysis commands in the tested environment are:
+
+```bash
+./venv2/bin/python repro/analyze_review5_real.py
+./venv2/bin/python repro/analyze_review5_physical.py
+./venv2/bin/python repro/analyze_review6_splits.py
+CUDA_VISIBLE_DEVICES='' ./venv2/bin/python repro/analyze_review7_full_bootstrap.py
+python3 repro/build_review5_manifest.py --archive
+cd paper && tectonic -X compile --keep-logs main.tex
+cd paper && tectonic -X compile --keep-logs supplement.tex
+```
+
+The archive builder verifies all completed raw experiments, frozen protocol hashes, selected input tensors, required analyses, and the review-2 baseline before producing the ZIP. Local integrity checks do not replace independent reproduction or execution of the GPU workflows.
 
 ## Data and checkpoints
 
-Model checkpoints are not included. EDM and ADM SHA-256 values are in `results/review2_edm_checkpoint_sha256.txt` and `results/external_assets.json`. The generated EDM pools can be rebuilt with `repro/make_pool.py`. Real BSDS image provenance and per-image hashes are in `results/bsds300_real_manifest.json`; the raw BSDS images are not redistributed here.
+Model weights and credentials are excluded. Official checkpoint URLs, revisions, and hashes are recorded in `results/review2_edm_checkpoint_sha256.txt`, `results/external_assets.json`, and `results/score_sde_ffhq_asset.json`. The generated EDM pools can be rebuilt with `repro/make_pool.py`.
 
-The archive excludes credentials, operational server recovery scripts, and model weights. GitHub source archives and the manifest provide complementary integrity checks.
+Real-image provenance is recorded in `results/bsds300_real_manifest.json`, `results/cifar100_test_manifest.json`, and `results/ffhq256_real_manifest.json`. FFHQ and AFHQ inputs have explicit pinned reconstruction commands; images without the required attribution metadata are not redistributed.
 
-## Scope
+## Scientific scope
 
-The evidence is empirical and limited to the stated checkpoints, image pools, noise levels, operators, and numerical protocols. Plug-and-play grid selections are not certified profile-MAP solutions. Direct score-gradient results remain approximate and non-global. No universal cross-architecture law or improved restoration algorithm is claimed.
+The evidence is empirical and limited to the stated checkpoints, image pools, noise levels, operators, and numerical protocols. Positive prediction results concern conditional spectral-curve transport after calibration. The direct spatial-PSF experiment is a negative result under the documented 63×63-support, 64×64-image circular-convolution protocol, not evidence about every optical PSF or boundary convention. No universal physical-kernel law, globally optimal blind deconvolution, or improved restoration algorithm is claimed.
 
 ## Licensing
 

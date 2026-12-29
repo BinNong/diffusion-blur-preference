@@ -1,0 +1,186 @@
+{
+ "cfg": {
+  "date": "2026-11-17",
+  "validation": "review3 stored-output consistency",
+  "script_sha256": "8a5c3bd4ca5fd5667d773e22dd3bb72f8c85e2a24a6e7c5eb1ad229627d51058"
+ },
+ "checks": [
+  {
+   "check": "script and all source SHA-256",
+   "pass": true
+  },
+  {
+   "check": "power_law log RMSE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-13
+  },
+  {
+   "check": "power_law AIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "power_law BIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "linear_b log RMSE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-13
+  },
+  {
+   "check": "linear_b AIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "linear_b BIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "one_power log RMSE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-13
+  },
+  {
+   "check": "one_power AIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "one_power BIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "two_power log RMSE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-13
+  },
+  {
+   "check": "two_power AIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "two_power BIC",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "bootstrap covariance",
+   "max_abs_difference": 0.0
+  },
+  {
+   "check": "bootstrap correlation",
+   "max_abs_difference": 0.0
+  },
+  {
+   "check": "W1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W4 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W4 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W4 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "W4 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "B1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "B1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "B1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "B1 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "M2 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "M2 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "M2 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "M2 independent integrated prediction",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-10
+  },
+  {
+   "check": "External MAE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "External nats RMSE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-09
+  },
+  {
+   "check": "External relative RMSE",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-13
+  },
+  {
+   "check": "External median relative error",
+   "max_abs_difference": 0.0,
+   "tolerance": 1e-13
+  },
+  {
+   "check": "14 shapes, no W2 duplicate, no positivity clipping",
+   "pass": true
+  }
+ ],
+ "pass": true
+}

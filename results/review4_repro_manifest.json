@@ -1,0 +1,136 @@
+{
+ "version": "review4-working",
+ "immutable_release": null,
+ "release_status": "not yet published; v1.0.1 and its Zenodo DOI do not contain this version",
+ "experiments": {
+  "final_shape_test": {
+   "design": "frozen before measurement",
+   "raw": "results/review4_final_test.json",
+   "judge": "results/review4_final_analysis.json"
+  },
+  "ncsn_scaling": {
+   "design": "frozen before measurement",
+   "raw": "results/review4_ncsn_scaling.json",
+   "judge": "results/review4_ncsn_scaling_analysis.json"
+  },
+  "bsds_trace_repeats": {
+   "design": "frozen before measurement",
+   "raw": "results/review4_bsds_probes.json",
+   "judge": "results/review4_bsds_probes_analysis.json"
+  },
+  "shape_descriptor_permutations": {
+   "design": "post-hoc review-4 statistical analysis"
+  }
+ },
+ "commands": [
+  "./venv2/bin/python repro/sweep_law_test.py --nimg 120 --families R4C R4E R4G R4S --out review4_final_test.json",
+  "./venv2/bin/python repro/analyze_review4_final.py",
+  "./venv2/bin/python repro/sweep_review4_ncsn_scaling.py",
+  "./venv2/bin/python repro/analyze_review4_ncsn_scaling.py",
+  "./venv2/bin/python repro/sweep_review4_bsds_probes.py",
+  "./venv2/bin/python repro/analyze_review4_bsds_probes.py",
+  "./venv2/bin/python repro/plot_review4_operators.py"
+ ],
+ "files": {
+  "repro/sweep_law_test.py": {
+   "sha256": "61cca8caf2a00975456664b73b661733e1f4008d7a3c0148678083f9310c9168",
+   "bytes": 50086
+  },
+  "repro/analyze_review4_final.py": {
+   "sha256": "896e216f833fe67403d53f95753cd8f1a180ba4479c1797ca211bb4b6753b1b9",
+   "bytes": 4976
+  },
+  "repro/sweep_review4_ncsn_scaling.py": {
+   "sha256": "085424cec752c5f1b97427314aab5673710fe0347aee6a33faac2c1e0a1012ca",
+   "bytes": 6536
+  },
+  "repro/analyze_review4_ncsn_scaling.py": {
+   "sha256": "c46846312f92e253cad45c4e2acddcda84d10eb208ac515c3f876dc206ad659f",
+   "bytes": 4810
+  },
+  "repro/sweep_review4_bsds_probes.py": {
+   "sha256": "3debd82c65f6ce49fa95f8909bcc48e5a5528f765a5952871d2d97300f7168f5",
+   "bytes": 5456
+  },
+  "repro/analyze_review4_bsds_probes.py": {
+   "sha256": "5ee925de4f4cee54e7fdeda81169cf16aeb3ab902becc76bc9b860ac33ac617a",
+   "bytes": 2660
+  },
+  "repro/plot_review4_operators.py": {
+   "sha256": "cd88b0ad151c91b721cf3583f420503143aab9a2e6cad6754b087dcc5fd2d2f9",
+   "bytes": 2880
+  },
+  "repro/plot_fig1.py": {
+   "sha256": "4caffefbfba44df2e9c908c74f9ccd81b3230ac8e9aaebd5981ea0f3b7696a69",
+   "bytes": 14113
+  },
+  "repro/plot_review3_law.py": {
+   "sha256": "aa7b162e6dc7a0288156fcd9b1f7b932daf497332694ba79742838377cc7e622",
+   "bytes": 6613
+  },
+  "repro/run_review4_final_test.sh": {
+   "sha256": "f13caf40ee0f329fcfc39f5ce9eeed37ff4867b84e7f743d51058bffb17ad437",
+   "bytes": 317
+  },
+  "repro/run_review4_ncsn_after_test.sh": {
+   "sha256": "9870e29a94893ecfab1d7fba525c3b9b5fc5350bf0cb7022d190b4a8ba9d45d4",
+   "bytes": 612
+  },
+  "repro/run_review4_bsds_after_ncsn.sh": {
+   "sha256": "75e59933376a353ba4f0ffc1ad45e234b911cd32a97255deb33a403310e24dec",
+   "bytes": 525
+  },
+  "results/review4_final_test.json": {
+   "sha256": "8afdf0ae464f8fe4b0106a3af206e48b254812e8e349a3453c105a62ac887ea6",
+   "bytes": 60775
+  },
+  "results/review4_final_analysis.json": {
+   "sha256": "6b32ccf9c6541f6f5ccfcfa81abd55f47762a21d8784cfc5418d9bb9f4b90cb0",
+   "bytes": 10177
+  },
+  "results/review4_ncsn_scaling.json": {
+   "sha256": "7dcced63481a662777d9e39a354abc211606e813456e3546d69030d29e9d6bdb",
+   "bytes": 6036371
+  },
+  "results/review4_ncsn_scaling_analysis.json": {
+   "sha256": "9e72e342356c6e15f7d953bf6bda761e6edeec7b2c94e83c552f60e0069a76da",
+   "bytes": 38183
+  },
+  "results/review4_bsds_probes.json": {
+   "sha256": "5714d77f943a175032751b2ae2c2eb62e174aae35799a608bf48d1048f5a90a4",
+   "bytes": 116107
+  },
+  "results/review4_bsds_probes_analysis.json": {
+   "sha256": "f4d27fcf1c8327f236b32902056b2b5f7c4095798e3a65f1185a972faa878bc7",
+   "bytes": 24287
+  },
+  "results/review4_operator_construction.json": {
+   "sha256": "483547265c8692351d24d854c02005876e085756fe64d4602d37475879a885db",
+   "bytes": 2301
+  },
+  "results/review3_shape_descriptors.json": {
+   "sha256": "23e9eec0aa6433b6c90bd9f7a829f38f86d1c25427f8c517e79685dae8cc2ff6",
+   "bytes": 33041
+  },
+  "results/fig_phenomenon.json": {
+   "sha256": "8010e7d8653ecd7f1dd495ea951192ff99d6446f811189ff9fb5077d165111b8",
+   "bytes": 24458
+  },
+  "results/fig_scaling_law.json": {
+   "sha256": "b2de6f19bb35785ca1e8a80a8d443dfb8bd4d2d102d074e59b4a1265e2228d19",
+   "bytes": 53216
+  },
+  "results/review3_closure_environment.txt": {
+   "sha256": "03a53862d8c7127475bfab58fab0c9b34ef596a17c0af3350c10f77310d5b803",
+   "bytes": 1254
+  },
+  "results/ffhq256_real_manifest.json": {
+   "sha256": "666f992c36334cf26dceea7847377393d25d0fb6db9d9bafa29aafab21bd14e0",
+   "bytes": 17437
+  },
+  "results/score_sde_ffhq_asset.json": {
+   "sha256": "2e97f66649516891581216522456e01797453b65729823f3bbf867af50d8d74a",
+   "bytes": 1475
+  }
+ }
+}

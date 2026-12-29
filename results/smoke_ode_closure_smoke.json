@@ -1,0 +1,233 @@
+{
+ "cfg": {
+  "images": [
+   0
+  ],
+  "t": 0.002,
+  "families": [
+   "W2"
+  ],
+  "operators_per_family": 3,
+  "cases": [
+   {
+    "solver": "rk45",
+    "rtol": 1e-05,
+    "steps": null,
+    "repeat": 0,
+    "trace": "rademacher"
+   },
+   {
+    "solver": "dop853",
+    "rtol": 1e-06,
+    "steps": null,
+    "repeat": 0,
+    "trace": "rademacher"
+   },
+   {
+    "solver": "rk4",
+    "rtol": null,
+    "steps": 64,
+    "repeat": 0,
+    "trace": "rademacher"
+   },
+   {
+    "solver": "rk45",
+    "rtol": 1e-05,
+    "steps": null,
+    "repeat": 0,
+    "trace": "gaussian"
+   }
+  ],
+  "trace_seed": 20261113,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "smoke": true,
+  "criteria": "Review-3 closure: full-curve ODE solver and trace-estimator validation.\n\nCriteria fixed on 2026-11-17 before running this sweep. No existing raw file is overwritten.\nN0: use generated-pool images 0:4, the same 20 W2/W8/TK50 operators as the N=120 law, and\n    t=.002. Reconstruct spectra with the validated full_coordinate implementation. Use cudnn\n    deterministic=True/benchmark=False for this entire new protocol. Every method in a paired\n    comparison uses the same stored probe vectors, not merely the same RNG seed name.\nN1: with Rademacher probe 0, evaluate RK45 rtol=atol=1e-5 and 1e-6, DOP853 1e-6, and geometric\n    fixed-step RK4 at 512 steps. fixed_step_validation.json must have pass=True before any\n    scientific case. Each case evaluates q_sharp once and all 20 operators for all four images.\nN2: evaluate 32 independent Rademacher replicates with default RK45 1e-5. Within a replicate,\n    share its probe across sharp and all blurred inputs. Aggregate prefixes K=1,4,16,32 by\n    averaging q, and propagate Lambda and direct fitted parameters. Do not call K a confidence\n    interval over images or claim all numerical uncertainty is jointly sampled.\nN3: evaluate eight independent Gaussian probes with default RK45, retaining the same curve\n    protocol. Compare estimator families as finite-sample numerical variability, not a proof\n    that a particular estimator is exact. Save every q value and verbatim probe vector.\nN4: per-case resume requires complete config and script SHA-256 equality. A partial case is\n    discarded and restarted as a whole; no partial curves are silently accepted. Smoke uses one\n    image, W2, three operators, and steps=64, never for scientific conclusions.\n\nRun: ./venv2/bin/python repro/sweep_ode_closure.py --out ode_closure.json\n",
+  "fixed_step_validation_sha256": "0f1809063b3dea7ba7791a9193d9eb50c00c024f54fff2cdfa8fdf534e6cdd6f",
+  "script_sha256": "6c7d5a0ba9f40ba2e2f2c1dcc763a10307ba696c28b76e8f00b255db437b7a93"
+ },
+ "trace_vectors": [
+  {
+   "trace": "rademacher",
+   "repeat": 0,
+   "sha256": "173b4eb1a256c29175ed1408a0cfb4eaa1032b6ed2244da6a2179b8d9f7e2de4"
+  },
+  {
+   "trace": "gaussian",
+   "repeat": 0,
+   "sha256": "ab20e06034cdb9443949f7127987a0896fa709b46394b9b54ebb55556c4741e0"
+  }
+ ],
+ "rows": [
+  {
+   "case_id": "rk45_probe0_tol1e-05",
+   "solver": "rk45",
+   "rtol": 1e-05,
+   "steps": null,
+   "repeat": 0,
+   "trace": "rademacher",
+   "q_sharp": [
+    -33458.84375
+   ],
+   "families": {
+    "W2": [
+     {
+      "u_rfft": 0.85,
+      "q_blur": [
+       -34317.265625
+      ],
+      "lambda": [
+       858.421875
+      ]
+     },
+     {
+      "u_rfft": 0.82,
+      "q_blur": [
+       -34494.96875
+      ],
+      "lambda": [
+       1036.125
+      ]
+     },
+     {
+      "u_rfft": 0.78,
+      "q_blur": [
+       -34740.0703125
+      ],
+      "lambda": [
+       1281.2265625
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "dop853_probe0_tol1e-06",
+   "solver": "dop853",
+   "rtol": 1e-06,
+   "steps": null,
+   "repeat": 0,
+   "trace": "rademacher",
+   "q_sharp": [
+    -33458.0625
+   ],
+   "families": {
+    "W2": [
+     {
+      "u_rfft": 0.85,
+      "q_blur": [
+       -34316.3671875
+      ],
+      "lambda": [
+       858.3046875
+      ]
+     },
+     {
+      "u_rfft": 0.82,
+      "q_blur": [
+       -34493.7890625
+      ],
+      "lambda": [
+       1035.7265625
+      ]
+     },
+     {
+      "u_rfft": 0.78,
+      "q_blur": [
+       -34739.109375
+      ],
+      "lambda": [
+       1281.046875
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "rk4_512_probe0",
+   "solver": "rk4",
+   "rtol": null,
+   "steps": 64,
+   "repeat": 0,
+   "trace": "rademacher",
+   "q_sharp": [
+    -33458.625314333025
+   ],
+   "families": {
+    "W2": [
+     {
+      "u_rfft": 0.85,
+      "q_blur": [
+       -34317.24649190674
+      ],
+      "lambda": [
+       858.6211775737174
+      ]
+     },
+     {
+      "u_rfft": 0.82,
+      "q_blur": [
+       -34494.52712817521
+      ],
+      "lambda": [
+       1035.9018138421816
+      ]
+     },
+     {
+      "u_rfft": 0.78,
+      "q_blur": [
+       -34739.89402231734
+      ],
+      "lambda": [
+       1281.2687079843163
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "rk45_probe0_gaussian_tol1e-05",
+   "solver": "rk45",
+   "rtol": 1e-05,
+   "steps": null,
+   "repeat": 0,
+   "trace": "gaussian",
+   "q_sharp": [
+    -34732.2890625
+   ],
+   "families": {
+    "W2": [
+     {
+      "u_rfft": 0.85,
+      "q_blur": [
+       -35617.1796875
+      ],
+      "lambda": [
+       884.890625
+      ]
+     },
+     {
+      "u_rfft": 0.82,
+      "q_blur": [
+       -35799.703125
+      ],
+      "lambda": [
+       1067.4140625
+      ]
+     },
+     {
+      "u_rfft": 0.78,
+      "q_blur": [
+       -36051.4609375
+      ],
+      "lambda": [
+       1319.171875
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "probe_file_sha256": "ba928f10eee652a93c52f609aa66d07e9ae1cdaa6fc0c5406b05e9e706c33514",
+ "complete": true
+}

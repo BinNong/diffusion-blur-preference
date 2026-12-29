@@ -1,0 +1,263 @@
+{
+ "cfg": {
+  "criteria": "Offline judge for the native real-FFHQ continuous-VE experiment; no new measurements.\n\nUse F0--F4 in sweep_score_sde_ffhq.py. Require 900 unique rows from 100 real FFHQ images.\nReport exact image-level sign intervals, 10000 whole-image cluster mean bootstraps (seed\n20261117), and Lambda/N for N=3*256*256. These are training-distribution real-image pilots,\nnot held-out, controlled-resolution, or universal cross-model conclusions.\n",
+  "source": "score_sde_ffhq100.json",
+  "script_sha256": "5c6882475c1a4524d2f1e909ef633e35a77433867d8a81cee0c263c142dfd960"
+ },
+ "by_sigma": {
+  "0.01": {
+   "raw_positive": 300,
+   "raw_pairs": 300,
+   "all_three_kernels_positive": {
+    "count": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ]
+   },
+   "image_mean": {
+    "mean": 366223.54041666666,
+    "sd": 14038.020036018317,
+    "min": 312394.7916666667,
+    "max": 391302.7083333333,
+    "mean_per_scalar": 1.8627092509799532
+   },
+   "cluster_mean95": [
+    363374.2251354166,
+    368890.2649479167
+   ]
+  },
+  "0.05": {
+   "raw_positive": 300,
+   "raw_pairs": 300,
+   "all_three_kernels_positive": {
+    "count": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ]
+   },
+   "image_mean": {
+    "mean": 358018.90625000006,
+    "sd": 14244.79707920034,
+    "min": 314583.75,
+    "max": 392220.7083333333,
+    "mean_per_scalar": 1.8209783236185713
+   },
+   "cluster_mean95": [
+    355192.8552708335,
+    360746.27429166663
+   ]
+  },
+  "0.2": {
+   "raw_positive": 300,
+   "raw_pairs": 300,
+   "all_three_kernels_positive": {
+    "count": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ]
+   },
+   "image_mean": {
+    "mean": 335396.04625,
+    "sd": 14676.919357709177,
+    "min": 295999.5,
+    "max": 367636.5833333333,
+    "mean_per_scalar": 1.7059125073750814
+   },
+   "cluster_mean95": [
+    332530.15739583335,
+    338269.48878124997
+   ]
+  }
+ },
+ "by_kernel": {
+  "defocus": {
+   "0.01": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 356077.52375,
+     "sd": 15367.317440059776,
+     "min": 299116.625,
+     "max": 379722.75,
+     "mean_per_scalar": 1.811103941599528
+    },
+    "cluster_mean95": [
+     353004.5029375,
+     358993.47825
+    ]
+   },
+   "0.05": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 351475.5375,
+     "sd": 15949.172010926539,
+     "min": 304115.875,
+     "max": 384461.75,
+     "mean_per_scalar": 1.7876970291137695
+    },
+    "cluster_mean95": [
+     348305.0991875,
+     354572.17493750004
+    ]
+   },
+   "0.2": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 332543.4725,
+     "sd": 16962.99414276355,
+     "min": 287650.25,
+     "max": 367580.5,
+     "mean_per_scalar": 1.6914035669962564
+    },
+    "cluster_mean95": [
+     329210.62009375,
+     335784.48825
+    ]
+   }
+  },
+  "gaussian": {
+   "0.01": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 424237.8275,
+     "sd": 13098.439409352302,
+     "min": 378918.75,
+     "max": 447877.875,
+     "mean_per_scalar": 2.1577851740519205
+    },
+    "cluster_mean95": [
+     421665.01371875004,
+     426751.043875
+    ]
+   },
+   "0.05": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 404176.86,
+     "sd": 15700.414935389335,
+     "min": 357015.875,
+     "max": 441476.25,
+     "mean_per_scalar": 2.055749816894531
+    },
+    "cluster_mean95": [
+     401018.10159375,
+     407199.66603125
+    ]
+   },
+   "0.2": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 370332.2975,
+     "sd": 17972.301689231932,
+     "min": 316510.125,
+     "max": 408606.875,
+     "mean_per_scalar": 1.8836074701944987
+    },
+    "cluster_mean95": [
+     366867.89612499997,
+     373825.44790625
+    ]
+   }
+  },
+  "motion": {
+   "0.01": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 318355.27,
+     "sd": 15888.96953549375,
+     "min": 259149.0,
+     "max": 350298.5,
+     "mean_per_scalar": 1.6192386372884116
+    },
+    "cluster_mean95": [
+     315218.47475,
+     321383.524625
+    ]
+   },
+   "0.05": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 318404.32125,
+     "sd": 13482.237180520537,
+     "min": 273416.125,
+     "max": 350724.125,
+     "mean_per_scalar": 1.619488124847412
+    },
+    "cluster_mean95": [
+     315701.32653125003,
+     321026.4904375
+    ]
+   },
+   "0.2": {
+    "positive": 100,
+    "clopper_pearson95": [
+     0.9637833073548235,
+     1.0
+    ],
+    "mean": {
+     "mean": 303312.36875,
+     "sd": 11566.324573640286,
+     "min": 276755.5,
+     "max": 328631.0,
+     "mean_per_scalar": 1.542726484934489
+    },
+    "cluster_mean95": [
+     301042.53790625004,
+     305552.452125
+    ]
+   }
+  }
+ },
+ "sign_reversal_counts": {
+  "defocus": 0,
+  "gaussian": 0,
+  "motion": 0
+ },
+ "all_kernels_all_sigma_positive": {
+  "count": 100,
+  "clopper_pearson95": [
+   0.9637833073548235,
+   1.0
+  ]
+ },
+ "source_sha256": {
+  "score_sde_ffhq100.json": "df0375bfe341cf5513363cc3236e69177e9ddca38d3ae22ddc9329a08969b253",
+  "score_sde_ffhq100_probes.pt": "b8ad43cea486348ae4263bdf0ee5fdade4b2e7504d909200fc931b1808f2ba41",
+  "ffhq256_real_manifest.json": "666f992c36334cf26dceea7847377393d25d0fb6db9d9bafa29aafab21bd14e0",
+  "score_sde_ffhq_asset.json": "2e97f66649516891581216522456e01797453b65729823f3bbf867af50d8d74a"
+ }
+}

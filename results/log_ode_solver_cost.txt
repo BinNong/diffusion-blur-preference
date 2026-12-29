@@ -1,0 +1,5 @@
+Sucessfully loaded the model edm-ffhq-64x64-uncond-vp.pkl
+Number of parameters:  61805571
+[cost] {'tolerance': 0.0001, 'q_sharp': -33457.96875, 'q_blur': -34316.921875, 'lambda': 858.953125, 'sharp_seconds': 29.644601345062256, 'blur_seconds': 29.36483097076416, 'lambda_minus_strict': 0.6484375}
+[cost] {'tolerance': 1e-05, 'q_sharp': -33458.1015625, 'q_blur': -34316.2265625, 'lambda': 858.125, 'sharp_seconds': 79.21040296554565, 'blur_seconds': 80.93543744087219, 'lambda_minus_strict': -0.1796875}
+[saved] /data/experiment/de_conv_1/results/ode_solver_cost.json

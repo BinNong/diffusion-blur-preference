@@ -1,0 +1,3 @@
+[V1] 0.01 {'analytic_logp': -537.8531849521432, 'adaptive_logp': -525.840576171875, 'fixed_logp': -525.8401538142134, 'adaptive_error': 12.012608780268238, 'fixed_error': 12.01303113792983, 'fixed_minus_adaptive': 0.0004223576615913771, 'pass': True}
+[V1] 0.2 {'analytic_logp': -510.45984021598144, 'adaptive_logp': -506.51904296875, 'fixed_logp': -506.5191337829592, 'adaptive_error': 3.940797247231444, 'fixed_error': 3.9407064330222283, 'fixed_minus_adaptive': -9.081420921575045e-05, 'pass': True}
+[PASS] /data/experiment/de_conv_1/results/ve_protocol_validation.json

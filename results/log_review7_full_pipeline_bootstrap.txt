@@ -1,0 +1,29 @@
+[progress] 100 / 2000 seconds 10.91
+[progress] 200 / 2000 seconds 21.85
+[progress] 300 / 2000 seconds 32.75
+[progress] 400 / 2000 seconds 43.7
+[progress] 500 / 2000 seconds 54.7
+[progress] 600 / 2000 seconds 65.63
+[progress] 700 / 2000 seconds 76.53
+[progress] 800 / 2000 seconds 87.47
+[progress] 900 / 2000 seconds 98.36
+[progress] 1000 / 2000 seconds 109.27
+[progress] 1100 / 2000 seconds 120.14
+[progress] 1200 / 2000 seconds 131.06
+[progress] 1300 / 2000 seconds 141.95
+[progress] 1400 / 2000 seconds 152.86
+[progress] 1500 / 2000 seconds 163.76
+[progress] 1600 / 2000 seconds 174.73
+[progress] 1700 / 2000 seconds 185.6
+[progress] 1800 / 2000 seconds 196.52
+[progress] 1900 / 2000 seconds 207.39
+[progress] 2000 / 2000 seconds 218.32
+[full-bootstrap] bsds_within rfft {'valid_replicates': 2000, 'mean': 0.02442378659191128, 'sample_sd': 0.0061119338874969795, 'median': 0.022408194243106618, 'percentile_interval_95': [0.017623308171586544, 0.04034886847629469], 'primary_point_estimate': 0.019679662719592046, 'excluded_replicates': 0}
+[full-bootstrap] bsds_within full {'valid_replicates': 2000, 'mean': 0.025033279950251817, 'sample_sd': 0.006065579035722076, 'median': 0.02304924860589106, 'percentile_interval_95': [0.018317837685099415, 0.04089180297285704], 'primary_point_estimate': 0.020403737182601703, 'excluded_replicates': 0}
+[full-bootstrap] cifar10_within rfft {'valid_replicates': 2000, 'mean': 0.04111747356414309, 'sample_sd': 0.014260679976636912, 'median': 0.03962296294685766, 'percentile_interval_95': [0.01799969490834491, 0.07260197780228135], 'primary_point_estimate': 0.04085452268850118, 'excluded_replicates': 0}
+[full-bootstrap] cifar10_within full {'valid_replicates': 2000, 'mean': 0.04146448328073572, 'sample_sd': 0.01427988264447677, 'median': 0.039995760356975135, 'percentile_interval_95': [0.018371101394882506, 0.07299587429700574], 'primary_point_estimate': 0.04121488174445859, 'excluded_replicates': 0}
+[full-bootstrap] cifar10_to_bsds rfft {'valid_replicates': 2000, 'mean': 0.029521487748995604, 'sample_sd': 0.0053853252229893655, 'median': 0.028067428367170785, 'percentile_interval_95': [0.022786068002255126, 0.04295555833911782], 'primary_point_estimate': 0.025940719678247286, 'excluded_replicates': 0}
+[full-bootstrap] cifar10_to_bsds full {'valid_replicates': 2000, 'mean': 0.030239200561073064, 'sample_sd': 0.005339523429247554, 'median': 0.028801794571974022, 'percentile_interval_95': [0.023599122489249565, 0.043566086591129274], 'primary_point_estimate': 0.026738937548939638, 'excluded_replicates': 0}
+[full-bootstrap] bsds_to_cifar10 rfft {'valid_replicates': 2000, 'mean': 0.04055609102091894, 'sample_sd': 0.014016312344268771, 'median': 0.03907264375117443, 'percentile_interval_95': [0.018035279019008636, 0.07194294067032143], 'primary_point_estimate': 0.04004270141533005, 'excluded_replicates': 0}
+[full-bootstrap] bsds_to_cifar10 full {'valid_replicates': 2000, 'mean': 0.040761517706238766, 'sample_sd': 0.014115074481244293, 'median': 0.039318327855871076, 'percentile_interval_95': [0.018054702199494756, 0.07227771773990795], 'primary_point_estimate': 0.04029246846259612, 'excluded_replicates': 0}
+[saved] /data/experiment/de_conv_1/results/review7_full_pipeline_bootstrap.json

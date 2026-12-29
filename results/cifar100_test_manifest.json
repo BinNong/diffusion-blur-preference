@@ -1,0 +1,749 @@
+{
+ "source": "CIFAR-10 official test_batch",
+ "generated": false,
+ "selection": "first ten images per class in original test index order",
+ "n": 100,
+ "class_counts": {
+  "0": 10,
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 10,
+  "9": 10
+ },
+ "records": [
+  {
+   "index": 0,
+   "raw_test_index": 3,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "e5fcaa9fcb576b0b987f1f26526f5d22d3772f86e10879d3679bf5ee7275c22b"
+  },
+  {
+   "index": 1,
+   "raw_test_index": 10,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "629ce9ad6e21ea048e0c055eb43dda37700cdc0f31aad2dab3b635d5b3a3db09"
+  },
+  {
+   "index": 2,
+   "raw_test_index": 21,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "ff4b3118cf53f7fb701ff353ad056b748b45c16cd0e83f0ec9e2e9f1ddcc7c71"
+  },
+  {
+   "index": 3,
+   "raw_test_index": 27,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "5f2a469dc4f061b00ec6cc8fcbf5580286311922bf64d7381dc6fc4ad8591368"
+  },
+  {
+   "index": 4,
+   "raw_test_index": 44,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "435a8d93be5b5ab155e8fe785edef4150ea958c84164b7ebb3c0df3b197c368c"
+  },
+  {
+   "index": 5,
+   "raw_test_index": 52,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "2c85bcdc6a5b5a912446113b74b873c9058caf53a605e3edfbdace7e88ec2821"
+  },
+  {
+   "index": 6,
+   "raw_test_index": 74,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "7251d8d0bad9387a21a5c5f968d3726c2b89caf5ad4baac8a4fa2daa66b0b885"
+  },
+  {
+   "index": 7,
+   "raw_test_index": 90,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "31919fb921f3626d5435fa8aa94999b952cae2ab4f0e2117350373753a757bb5"
+  },
+  {
+   "index": 8,
+   "raw_test_index": 97,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "2a525782d0ac44008052b58e99da21d3e61e27fa0df4540f27a22106b7428a7b"
+  },
+  {
+   "index": 9,
+   "raw_test_index": 98,
+   "label": 0,
+   "class_name": "airplane",
+   "raw_array_sha256": "eb07a324a6658bd73918a008f5bc3d67e3b45a69a82cdf4a27a1c81740a42e41"
+  },
+  {
+   "index": 10,
+   "raw_test_index": 6,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "b5f3208ae1e44485de30b7f1fe6ab78b71fbde7243549ee53320a8a0dc56ba1f"
+  },
+  {
+   "index": 11,
+   "raw_test_index": 9,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "4acc83e3cb31692cbf4e82a6878e805a9b9741c7cceef06ac66b7e4a73e65365"
+  },
+  {
+   "index": 12,
+   "raw_test_index": 37,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "c2e28f4576fb23931856e150f77ae7f8724b909a60f0c8811876f5df63c77f54"
+  },
+  {
+   "index": 13,
+   "raw_test_index": 66,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "8fe3423e618831bca3803ed12b21025965fef371de728f97b9a1383dc894a3d6"
+  },
+  {
+   "index": 14,
+   "raw_test_index": 81,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "1ef9338f710d5e639b4138612047c21f966302f754682ee19862122528fe59cc"
+  },
+  {
+   "index": 15,
+   "raw_test_index": 82,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "1de9e6bd8abd6139bec2b08e35d37a03aea4dfaa5bd3a21b399ad1ccff456cd0"
+  },
+  {
+   "index": 16,
+   "raw_test_index": 104,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "8e06acb7e0fff6d03f7e8e58e6a1616d94f4d9e6ebad84f5f70080d2f072a7f0"
+  },
+  {
+   "index": 17,
+   "raw_test_index": 105,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "f5490d202567a1d23021d8770553e8aeb242481a82024766d86cf48d73ce340d"
+  },
+  {
+   "index": 18,
+   "raw_test_index": 114,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "1c10b63f29b8be9535feed7af3438c1252e3591a71735a883aa4e5e267cd4c5c"
+  },
+  {
+   "index": 19,
+   "raw_test_index": 122,
+   "label": 1,
+   "class_name": "automobile",
+   "raw_array_sha256": "bf12d98d61ed1734b51aef52d1f332102eca87b2528e6b0253114c0d52410512"
+  },
+  {
+   "index": 20,
+   "raw_test_index": 25,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "92329e7a23c326d350fa9ffbca4cc00a8a3bbb1f13ae34e612d27437432503c9"
+  },
+  {
+   "index": 21,
+   "raw_test_index": 35,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "2f8729b87291e8690a04cd7f8c9795b00290c28077bb1ffa8491d68b22ce4436"
+  },
+  {
+   "index": 22,
+   "raw_test_index": 65,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "cd2a3324757e85af1aa08a2ce05bbe4afc8529e6755584cb7030e7a0c54ebb82"
+  },
+  {
+   "index": 23,
+   "raw_test_index": 67,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "c5c86f372349340200449dee1891273bda9035100b92ba8ef54842bb4f33c417"
+  },
+  {
+   "index": 24,
+   "raw_test_index": 70,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "c273d2bc6edf48dc272ad953473a594520e265f271f3feb067f99a396a76d274"
+  },
+  {
+   "index": 25,
+   "raw_test_index": 75,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "3c2369f97826abd906dd2aae88d58b2cf13053580c7fe4ef9d327194ebfb4c5f"
+  },
+  {
+   "index": 26,
+   "raw_test_index": 84,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "c99d92215999b40694d03a7f4e3271c03a2c0b171fce7784fe3cdfd7c69cdcb2"
+  },
+  {
+   "index": 27,
+   "raw_test_index": 86,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "87c4da3b94a84769322f512e97a8547a93188d0f162d12c1566376bb12fba514"
+  },
+  {
+   "index": 28,
+   "raw_test_index": 113,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "de9e145060bcf739f95ac55b80d8fe3038fe04a4a03852033d03288e551d20db"
+  },
+  {
+   "index": 29,
+   "raw_test_index": 118,
+   "label": 2,
+   "class_name": "bird",
+   "raw_array_sha256": "786654444b4395e52909f7a51eb4c5b05c5d5cc2442ddf4107011e5d0ebe2d61"
+  },
+  {
+   "index": 30,
+   "raw_test_index": 0,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "af12e1241a1e7a0c9ba326825279bef5fe961ceb5f95212a99f9b1f22711f913"
+  },
+  {
+   "index": 31,
+   "raw_test_index": 8,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "cdd5c5f994464d0d64dab645a128857a0864c5b3e395ad66edf1627d37866b78"
+  },
+  {
+   "index": 32,
+   "raw_test_index": 46,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "e1eb192a1e5971dec63cb4627a7ba7e66aaafe0ff92d7590bc87134b64f14507"
+  },
+  {
+   "index": 33,
+   "raw_test_index": 53,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "03c7dc83539a29f21e1edfed15fa3d1104fb5ea7409045cbf2b577073485450e"
+  },
+  {
+   "index": 34,
+   "raw_test_index": 61,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "6d199d66b86213aa05cf1f356de7ecf5915f1a833c2e5d67b9d11cc23325be0b"
+  },
+  {
+   "index": 35,
+   "raw_test_index": 63,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "31a42b40b7fc904cce9da152180e045405ffdab437f705106bf04b6a10b79ef0"
+  },
+  {
+   "index": 36,
+   "raw_test_index": 68,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "be9c84c812a438c753eeb10a050ff2b7295624d5b3b91011eb8fac3e733d3f20"
+  },
+  {
+   "index": 37,
+   "raw_test_index": 77,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "41e3434ab1b3a2e1a30fc544b70f18075dacd337182b91a9b18613dfdf1589ec"
+  },
+  {
+   "index": 38,
+   "raw_test_index": 78,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "57030ee873c955394c335a0741179c27b732b105b68464c826e059022501a143"
+  },
+  {
+   "index": 39,
+   "raw_test_index": 91,
+   "label": 3,
+   "class_name": "cat",
+   "raw_array_sha256": "4efd1452d8b983f2c1c9aa2cfaeb102c918997f58bd850533cf7688c7feae3b4"
+  },
+  {
+   "index": 40,
+   "raw_test_index": 22,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "bf508685de95147ca5c33e7c0fc2b6ef4be13630e601579f991912e4057ede94"
+  },
+  {
+   "index": 41,
+   "raw_test_index": 26,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "02d5508d0203c90d48e10657d4387570e0426ff9371e271f13de63b9c5bdc83f"
+  },
+  {
+   "index": 42,
+   "raw_test_index": 32,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "1a56601a9db70f000e0b3729402050ad7830c3e427adf8f02b688aab041a9949"
+  },
+  {
+   "index": 43,
+   "raw_test_index": 36,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "14a1ea1f3e98cc774d46ba20c65cca0c215b9e7bbf54d5bee02788d1b812fbe8"
+  },
+  {
+   "index": 44,
+   "raw_test_index": 40,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "404214c70bd24eb4de7589e7b8eab967d43e85aa6b74e5bce8b1cc0da9e418f9"
+  },
+  {
+   "index": 45,
+   "raw_test_index": 58,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "c380214454d270c9e8e6ad3d3f6fea79bf6fc5d6a3721fd30dbc0d8fe2413604"
+  },
+  {
+   "index": 46,
+   "raw_test_index": 94,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "ad23f489fd8eea885646d5036c90956862fbcd6f361bdfcf8f8e68728760f9b1"
+  },
+  {
+   "index": 47,
+   "raw_test_index": 100,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "b51d22b9a962e5f010df6d34ea49c0c2d9657e31c6462f53841b4392dc9e2a3d"
+  },
+  {
+   "index": 48,
+   "raw_test_index": 110,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "e776df89b9c718dd8df7ed3c83cf598dcc335d1b9058cac490e49dd06b7ba336"
+  },
+  {
+   "index": 49,
+   "raw_test_index": 117,
+   "label": 4,
+   "class_name": "deer",
+   "raw_array_sha256": "56b4fe24229d41ea24260e24f0b6291f04c2ca2fe5aa93d21baac7c410d8af06"
+  },
+  {
+   "index": 50,
+   "raw_test_index": 12,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "3dc597d07305887d229fe237847e86d84d38829dd481024383886b5091da35e9"
+  },
+  {
+   "index": 51,
+   "raw_test_index": 16,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "2e11f785e0445f07bc2aecda63dd526ac6c22372377f7d330e3b1635c520a856"
+  },
+  {
+   "index": 52,
+   "raw_test_index": 24,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "72f34b698f8cf0f16f1d582b32f843ae87e003267e15bbdae13b6394204afa24"
+  },
+  {
+   "index": 53,
+   "raw_test_index": 31,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "747f33e70bc87528d69272e55cc46b5faffebf920f1e7e9ae98dd2c5f07c65ae"
+  },
+  {
+   "index": 54,
+   "raw_test_index": 33,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "de87ebaf6d8e282aa67fdb515e38ae95eb2fd3654273d1d1b66909851c898aee"
+  },
+  {
+   "index": 55,
+   "raw_test_index": 39,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "4b0e192802f22d6306cacde1e91dce43778a425215a309474869d2b50835af9c"
+  },
+  {
+   "index": 56,
+   "raw_test_index": 42,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "e928ca2a058c2f66a2f520b9ade84e1a37f92f9751b730feddb19a4ab954b081"
+  },
+  {
+   "index": 57,
+   "raw_test_index": 85,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "758dcd42123bcee6a728af8fdebeed68de6038df6502c7d5459e7d10c983533e"
+  },
+  {
+   "index": 58,
+   "raw_test_index": 101,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "40246754dd599eb3d1af0f592d9ba228ba346bab6e2fa054dd0bd7b2f01466b7"
+  },
+  {
+   "index": 59,
+   "raw_test_index": 128,
+   "label": 5,
+   "class_name": "dog",
+   "raw_array_sha256": "a9dae9f73f6ca45b0b104335ff5fa311e516f5f3dfa538a8ec021c5593794d95"
+  },
+  {
+   "index": 60,
+   "raw_test_index": 4,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "1a0f09360e4f0848b5ab172cef39ad2e363f044467b01234e57ea83854246e73"
+  },
+  {
+   "index": 61,
+   "raw_test_index": 5,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "c38c876943944bdec009f5e0308ffb1145695cdb31e03d6fbe30d7ead6a3a595"
+  },
+  {
+   "index": 62,
+   "raw_test_index": 7,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "42c6925e1c4b63cfd6bfd4c27ce04153f35d8143d627b4afbd617a763ea12315"
+  },
+  {
+   "index": 63,
+   "raw_test_index": 19,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "d31b40b593b1944e7d1dfe367637b80f0e09817434537c1bfb100b97f3a41cc1"
+  },
+  {
+   "index": 64,
+   "raw_test_index": 29,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "d5ea48a05e9e3ff17587b3b53034525e0192cbbd2d77403991f40e27cf68d058"
+  },
+  {
+   "index": 65,
+   "raw_test_index": 30,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "f89eb40ed83fab59863734728c0aace0b562a796c757a416d07e534f8d8f88cc"
+  },
+  {
+   "index": 66,
+   "raw_test_index": 41,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "ed804a89d93cbfe60064bb11b341675da76b533a64552729659c059b1c5caab8"
+  },
+  {
+   "index": 67,
+   "raw_test_index": 43,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "1c4adbf70430390bce01e8af69c5db4ff17a95a41d3096c40f100d6fea395fbb"
+  },
+  {
+   "index": 68,
+   "raw_test_index": 49,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "a2b47d9ce4c7e028cf07a1cfa02fd066b5e4e5240ce91252e087b0ee3cce1567"
+  },
+  {
+   "index": 69,
+   "raw_test_index": 59,
+   "label": 6,
+   "class_name": "frog",
+   "raw_array_sha256": "78503941d74741059fdce1c66b166797c1489041164033ffa2df2e1d510f0f40"
+  },
+  {
+   "index": 70,
+   "raw_test_index": 13,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "0f4e4314cb4faf4744f289486e4e3ac79beab51a8abc9e4a3f44a602bfe73e7f"
+  },
+  {
+   "index": 71,
+   "raw_test_index": 17,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "d56c9859c0b7038a3c43da606fcbacf0d071657aac15f7360c118da1afa6b310"
+  },
+  {
+   "index": 72,
+   "raw_test_index": 20,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "7980ce76e12236badc7072039b2b43207a71baafd1f1c919656539526ae5a558"
+  },
+  {
+   "index": 73,
+   "raw_test_index": 48,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "e6af2f75e60a06cff043c767a15f93669ee5478214e082584e41067e57abdcaa"
+  },
+  {
+   "index": 74,
+   "raw_test_index": 56,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "be729c2cacb48cf5c0c01bfefb1222c3ed03450c6537267368fa0fa1d843755d"
+  },
+  {
+   "index": 75,
+   "raw_test_index": 57,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "83cf5ec198a7b2213d1df8a90acca3ef3ffe2f25976b48894d98d8cfa9f72dc7"
+  },
+  {
+   "index": 76,
+   "raw_test_index": 60,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "3bc61c3f9ec7631fc3cf1470a781d0fe5b8eac4b3b47027afd19b68bcb885a28"
+  },
+  {
+   "index": 77,
+   "raw_test_index": 69,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "088f5fbc9abc262cb161d3e0328169c5a720d096919dfb9d2e0a3fe137685a32"
+  },
+  {
+   "index": 78,
+   "raw_test_index": 83,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "2cbc91f91155054c0daebc01ddb585fb390785cf7d38625b84774ef8ba98965f"
+  },
+  {
+   "index": 79,
+   "raw_test_index": 87,
+   "label": 7,
+   "class_name": "horse",
+   "raw_array_sha256": "c2ac261b0055bdeb43e6746f0591235d6d5b9ca424f15e8d1c0c063fd2499926"
+  },
+  {
+   "index": 80,
+   "raw_test_index": 1,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "df20a6f4102c83a7464ad1e47b60fb267ab02e970e13a081e95b223770f5a206"
+  },
+  {
+   "index": 81,
+   "raw_test_index": 2,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "200143cf29c7d0823b8fd0a5e7cc8b848b05fe258bd32613d4a6235ea052aa01"
+  },
+  {
+   "index": 82,
+   "raw_test_index": 15,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "f3f92ec76d3c0db17fd26109f3459699ec0fcb1d22db362b0c6bb81aa33aad0f"
+  },
+  {
+   "index": 83,
+   "raw_test_index": 18,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "5b92a8aaa54078f0910d6c3f46cb0d361a27b813fbfc92eb83b8712bcb00971c"
+  },
+  {
+   "index": 84,
+   "raw_test_index": 51,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "a1f4f32843e17b71d54d2947c948fbe277c8968c1c134387417111d0cd7941be"
+  },
+  {
+   "index": 85,
+   "raw_test_index": 54,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "ba163db7a1a26da852ca855a6483fcdc3a264efd610a15a642ea55aa516742d7"
+  },
+  {
+   "index": 86,
+   "raw_test_index": 55,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "5e4601b270626fa64a00709cc61ee0ae1cfb7560efa0635c597740d16d129f5c"
+  },
+  {
+   "index": 87,
+   "raw_test_index": 72,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "19f5d407f2a8099e61d45c70dcb5218597db390c9476e7429a0ae2f71e95788e"
+  },
+  {
+   "index": 88,
+   "raw_test_index": 73,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "75312b8acd4e1ceb7951a0700924359d9fb1fcd6bf9fb5176cada0f742c82d78"
+  },
+  {
+   "index": 89,
+   "raw_test_index": 79,
+   "label": 8,
+   "class_name": "ship",
+   "raw_array_sha256": "01259c63a4c47a2e5ca9f34a9b1ace21c0fde67179ba178c0a550c46170f980d"
+  },
+  {
+   "index": 90,
+   "raw_test_index": 11,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "fe16b75a074dc51896b1a7d6c5421d781e51d76aae559a1c42896652103eddbd"
+  },
+  {
+   "index": 91,
+   "raw_test_index": 14,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "a9ebbbc18a21ca3b3e618b80913f82a4d460e68553f464429e2195f3b187baca"
+  },
+  {
+   "index": 92,
+   "raw_test_index": 23,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "24a0587d4c23075f7e1ca86315ba9cc268b7c47fdc266900d4c1021c4ad951be"
+  },
+  {
+   "index": 93,
+   "raw_test_index": 28,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "cd1ba509a17db8b63c08c430ba800bd119a00af0ddfeb946b7794cfa84ec4c18"
+  },
+  {
+   "index": 94,
+   "raw_test_index": 34,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "e88847c1b6e430c5daad14f3fb3ea449c016f7f43724fdd67a2e796e66f66bf8"
+  },
+  {
+   "index": 95,
+   "raw_test_index": 38,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "1c5c709e0b75d78ee48b5a181fd47a910b12024c6ceba5fee86028d6ac7842e1"
+  },
+  {
+   "index": 96,
+   "raw_test_index": 45,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "a6008e1794da9b1b2cc9ddcbe08542f7e155c88779b8b66cf119f5795e80e33f"
+  },
+  {
+   "index": 97,
+   "raw_test_index": 47,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "f2f88f0c16324e3a0cd4d27986d1f35f4f72b985ceb0d1d2e6cc804cb6b0b044"
+  },
+  {
+   "index": 98,
+   "raw_test_index": 50,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "c3b6f625dc4fbf8dd92a350de496711fb4f5873a208ebcd03899e01879aec038"
+  },
+  {
+   "index": 99,
+   "raw_test_index": 76,
+   "label": 9,
+   "class_name": "truck",
+   "raw_array_sha256": "bae345734d885206bdf8a23945b5f3ff6a78481871eda7339ae205d603f4299a"
+  }
+ ],
+ "tensors": {
+  "cifar100_test_32.pt": {
+   "sha256": "7ffec50ba09eea4a819c308a598759d71c1a7158137f02eff4abe610c7491d70",
+   "shape": [
+    100,
+    3,
+    32,
+    32
+   ]
+  },
+  "cifar100_test_64.pt": {
+   "sha256": "5bee30169dbde31d9c8fd520204a5cf820d2d08e2789d949f273a9091df8fb0e",
+   "shape": [
+    100,
+    3,
+    64,
+    64
+   ]
+  }
+ },
+ "source_archive": {
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "bytes": 170498071,
+  "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "extracted_to": "/data/experiment/de_conv_1/data/cifar-10",
+  "n_files": 0,
+  "members": []
+ },
+ "note": "Native VE [0,1] and separately resized EDM [-1,1]; not controlled resolution"
+}

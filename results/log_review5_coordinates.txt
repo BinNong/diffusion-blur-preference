@@ -1,0 +1,8 @@
+/data/experiment/de_conv_1/venv2/lib/python3.12/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "/data/experiment/de_conv_1/repro/analyze_review5_coordinates.py", line 181, in <module>
+    main()
+  File "/data/experiment/de_conv_1/repro/analyze_review5_coordinates.py", line 158, in main
+    raise RuntimeError("Original R4 prediction was not reproduced")
+RuntimeError: Original R4 prediction was not reproduced

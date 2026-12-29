@@ -1,0 +1,21 @@
+{
+ "sources": {
+  "BSDS300-images.tgz": {
+   "url": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/bsds/BSDS300-images.tgz",
+   "bytes": 22487040,
+   "sha256": "a5f7d0e49fe135c75518a3543ced24470156fd69305ae77845dff2a5138652b4",
+   "extracted_to": "/data/experiment/de_conv_1/data/BSDS300",
+   "n_files": 0,
+   "members": []
+  },
+  "cifar-10-python.tar.gz": {
+   "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+   "bytes": 170498071,
+   "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+   "extracted_to": "/data/experiment/de_conv_1/data/cifar-10",
+   "n_files": 0,
+   "members": []
+  }
+ },
+ "data_policy": "real-image archives; no model-generated samples"
+}

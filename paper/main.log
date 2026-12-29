@@ -398,122 +398,122 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 19.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 1
-6.
+9.
 
 (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 16.
+(Font)              using `TU/ptm/bx/n' instead on input line 19.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 16.
+(Font)              using `TU/ptm/bx/it' instead on input line 19.
 
 -- Lines per column: 58 (exact).
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Info: Redefining \microtypecontext on input line 16.
-Package microtype Info: Applying patch `item' on input line 16.
-Package microtype Info: Applying patch `toc' on input line 16.
-Package microtype Info: Applying patch `eqnum' on input line 16.
-Package microtype Info: Applying patch `footnote' on input line 16.
+LaTeX Info: Redefining \microtypecontext on input line 19.
+Package microtype Info: Applying patch `item' on input line 19.
+Package microtype Info: Applying patch `toc' on input line 19.
+Package microtype Info: Applying patch `eqnum' on input line 19.
+Package microtype Info: Applying patch `footnote' on input line 19.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -526,7 +526,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ptm' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 16.
+Package hyperref Info: Link coloring OFF on input line 19.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -536,14 +536,18 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count303
 )
-LaTeX Info: Redefining \ref on input line 16.
-LaTeX Info: Redefining \pageref on input line 16.
-LaTeX Info: Redefining \nameref on input line 16.
+LaTeX Info: Redefining \ref on input line 19.
+LaTeX Info: Redefining \pageref on input line 19.
+LaTeX Info: Redefining \nameref on input line 19.
  (main.out)
 (main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
+
+Underfull \hbox (badness 1460) in paragraph at lines 32--32
+[][][]\TU/ptm/bx/it/8 J. Xu is with the Tianfu College of Southwestern Univer-
+ []
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
@@ -553,14 +557,14 @@ LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -569,350 +573,233 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 59.
+(Font)              using `TU/ptm/bx/n' instead on input line 61.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/m/sc' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 64.
+(Font)              using `TU/ptm/m/n' instead on input line 66.
 
 
-Underfull \hbox (badness 5504) in paragraph at lines 111--116
-[]\TU/ptm/bx/it/10 A controlled experiment separating total at-
- []
-
-
-Underfull \hbox (badness 4217) in paragraph at lines 111--116
-\TU/ptm/bx/it/10 tenuation from profile shape, yielding $\OT1/cmr/m/n/10 ^^C \O
-MS/cmsy/m/n/10 ^^Y
- []
-
-
-Underfull \hbox (badness 3148) in paragraph at lines 111--116
-\OMS/cmsy/m/n/10 M\OT1/cmr/m/n/10 ([])\OML/cmm/m/it/10 u[] []\OT1/cmr/m/n/10 ((
-\OML/cmm/m/it/10 A=q\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 u[]\OT1/cmr/m/n/10 )$ \TU
-/ptm/bx/it/10 and hence $\OML/cmm/m/it/10 b\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 u\
-OT1/cmr/m/n/10 ) =
+Underfull \hbox (badness 2173) in paragraph at lines 113--119
+\TU/ptm/bx/it/10 and image-holdout protocols. Each shape con-
  []
 
 [1
 
 
-] [2]
-LaTeX Font Info:    Trying to load font information for TU+pcr on input line 29
-0.
-LaTeX Font Info:    No file TUpcr.fd. on input line 290.
+]
+Underfull \hbox (badness 10000) in paragraph at lines 123--127
+\TU/ptm/bx/it/10 deconvolution analysis. We distinguish the
+ []
 
+
+Underfull \hbox (badness 2197) in paragraph at lines 123--127
+\TU/ptm/bx/it/10 smoothed-prior surrogate from the clean-image
+ []
+
+
+Underfull \hbox (badness 2538) in paragraph at lines 123--127
+\TU/ptm/bx/it/10 posterior, PnP fixed points from profile-MAP
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 204--210
+[]\TU/ptm/m/sc/10 Let $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 z\
+OT1/cmr/m/n/10 ) = \OMS/cmsy/m/n/10 ^^@ [] \OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 
+(\OML/cmm/m/it/10 z\OT1/cmr/m/n/10 )$\TU/ptm/m/sc/10 , with $\OML/cmm/m/it/10 p
+[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 ) =
+ []
+
+LaTeX Font Info:    Trying to load font information for TU+pcr on input line 25
+2.
+LaTeX Font Info:    No file TUpcr.fd. on input line 252.
 
 LaTeX Font Warning: Font shape `TU/pcr/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 290.
+(Font)              using `TU/lmr/m/n' instead on input line 252.
 
 (mt-LatinModernRoman.cfg
 File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
 ern Roman (RS)
-)
+) [2]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [3]
-Underfull \hbox (badness 1509) in paragraph at lines 349--356
-\TU/pcr/m/n/10 Hutchinson vector shared across solver settings, we
- []
-
-
-Underfull \hbox (badness 2426) in paragraph at lines 349--356
-\TU/pcr/m/n/10 scanned RK45 tolerances $\OT1/cmr/m/n/10 10[]$\TU/pcr/m/n/10 –$\
-OT1/cmr/m/n/10 10[]$ \TU/pcr/m/n/10 and compared
- []
-
+File: fig_protocol.pdf Graphic file (type pdf)
+<use fig_protocol.pdf>
 File: fig_phenomenon.pdf Graphic file (type pdf)
 <use fig_phenomenon.pdf>
 
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 382.
-
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 382.
+(Font)              using `TU/ptm/bx/n' instead on input line 374.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 382.
+(Font)              using `TU/ptm/bx/n' instead on input line 374.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 382.
-
-[4]
-Underfull \hbox (badness 1629) in paragraph at lines 483--498
-[]\TU/pcr/m/n/10 We next test two OpenAI ADM checkpoints on
- []
-
-
-Underfull \vbox (badness 4543) has occurred while \output is active []
-
- [5]
-Underfull \hbox (badness 3229) in paragraph at lines 499--508
-\OT1/cmr/m/n/10 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 64$ \TU/pcr/m/n/10 mode
-l has positive preference in all 96
- []
-
-
-Underfull \hbox (badness 2635) in paragraph at lines 499--508
-\TU/pcr/m/n/10 tested pairs across three noise levels. The native-
- []
-
-
-Underfull \hbox (badness 1939) in paragraph at lines 499--508
-\TU/pcr/m/n/10 and resolution differ jointly in this comparison; it
- []
-
-
-Underfull \hbox (badness 4291) in paragraph at lines 499--508
-\TU/pcr/m/n/10 is not a controlled resolution-only experiment. It
- []
-
-
-Underfull \hbox (badness 4316) in paragraph at lines 499--508
-\TU/pcr/m/n/10 establishes model/noise dependence only for these
- []
-
-
-Underfull \hbox (badness 1688) in paragraph at lines 499--508
-\TU/pcr/m/n/10 constructed surrogate priors. The analytic Gaussian
- []
-
-
-Underfull \hbox (badness 4595) in paragraph at lines 499--508
-\TU/pcr/m/n/10 DDPM model. Sources: results/adm64_analysis.json,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 499--508
-\TU/pcr/m/n/10 results/adm128_analysis.json, and re-
- []
-
-
-Underfull \hbox (badness 1406) in paragraph at lines 579--594
-[]\TU/pcr/m/n/10 Absorbing the $\OML/cmm/m/it/10 u[]$\TU/pcr/m/n/10 -dependent 
-terms into $\OMS/cmsy/m/n/10 M\OT1/cmr/m/n/10 ([])$
- []
-
-File: fig_law.pdf Graphic file (type pdf)
-<use fig_law.pdf>
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 612.
+(Font)              using `TU/ptm/bx/n' instead on input line 374.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 612.
+(Font)              using `TU/ptm/bx/n' instead on input line 374.
 
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 612.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 612.
-
-[6]
-Underfull \hbox (badness 10000) in paragraph at lines 634--643
- []\TU/pcr/m/n/10 Image bootstrap, coordinate sensitivity, and
- []
-
-
-Underfull \hbox (badness 1565) in paragraph at lines 634--643
-\TU/pcr/m/n/10 estimator dependence.: [] A post-hoc image bootstrap
- []
-
-
-Underfull \hbox (badness 1406) in paragraph at lines 634--643
-\TU/pcr/m/n/10 image indices across all three families) gives three-
- []
-
-
-Underfull \hbox (badness 2261) in paragraph at lines 634--643
-\OML/cmm/m/it/10 A \OMS/cmsy/m/n/10 2 \OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@\OT1
-/cmr/m/n/10 7\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 6602\OML/cmm/m/it/10 ; \OMS/cmsy
-/m/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 8310]$\TU/pcr/m/n
-/10 , and $\OML/cmm/m/it/10 q \OMS/cmsy/m/n/10 2 \OT1/cmr/m/n/10 [3\OML/cmm/m/i
-t/10 :\OT1/cmr/m/n/10 3247\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/it/10 
-:\OT1/cmr/m/n/10 5231]$\TU/pcr/m/n/10 .
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 634--643
-\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 7129\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm/m
-/it/10 :\OT1/cmr/m/n/10 9380\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/it/1
-0 :\OT1/cmr/m/n/10 2956)$\TU/pcr/m/n/10 , $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^
-@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 7316\OML/cmm/m/it/10 ; \OMS
-/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 2560\OML/cmm
-/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 3959)$\TU/pcr/m/n
-/10 ,
- []
-
-
-Underfull \hbox (badness 3623) in paragraph at lines 634--643
-\TU/pcr/m/n/10 the same fit on the same stored $\OT1/cmr/m/n/10 ^^C$ \TU/pcr/m/
-n/10 values but
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 634--643
-\TU/pcr/m/n/10 with $\OML/cmm/m/it/10 u[]$ \TU/pcr/m/n/10 instead gives $\OT1/c
-mr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/
-10 7191\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm/m/it/10
- :\OT1/cmr/m/n/10 1706\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/it/10 :\OT
-1/cmr/m/n/10 3881)$\TU/pcr/m/n/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 634--643
-\TU/pcr/m/n/10 with image-bootstrap intervals $\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/1
-0 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 7259\OML/cmm/m/it/10 ; 
-\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 7116]$\T
-U/pcr/m/n/10 ,
- []
+[3]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [7]
-Underfull \hbox (badness 3271) in paragraph at lines 655--667
- []\TU/pcr/m/n/10 Shared-probe and integration-tolerance audit.: []
+ [4]
+File: fig_real_bsds.pdf Graphic file (type pdf)
+<use fig_real_bsds.pdf>
+
+Underfull \hbox (badness 1824) in paragraph at lines 456--467
+\TU/pcr/m/n/10 scription and one-point calibrated prediction within
+ []
+
+[5]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6]
+Underfull \hbox (badness 10000) in paragraph at lines 586--592
+\TU/pcr/m/n/10 The old polynomial-based vector was
  []
 
 
-Underfull \hbox (badness 3525) in paragraph at lines 734--745
- []\TU/pcr/m/n/10 A limited two-checkpoint comparison: [] On the
+Underfull \hbox (badness 10000) in paragraph at lines 586--592
+\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 729757\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm
+/m/it/10 :\OT1/cmr/m/n/10 224773\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/
+it/10 :\OT1/cmr/m/n/10 421660)$\TU/pcr/m/n/10 . The direct and
  []
 
+[7]
+Underfull \hbox (badness 5403) in paragraph at lines 683--695
+[]\TU/pcr/m/n/10 For W1/W4/B1/M2, relative RMSE values are
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 683--695
+\TU/pcr/m/n/10 relative RMSE values are $\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT
+1/cmr/m/n/10 559\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m
+/n/10 107\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 7
+73\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 656%$\TU
+/pcr/m/n/10 ,
+ []
+
+File: fig_scaling_law.pdf Graphic file (type pdf)
+<use fig_scaling_law.pdf>
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 707.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 707.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 707.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 707.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 707.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 707.
+
+
+Underfull \hbox (badness 6125) in paragraph at lines 713--720
+\TU/pcr/m/n/10 measurements on each dataset, with no missing
+ []
+
+
+Underfull \hbox (badness 3428) in paragraph at lines 713--720
+\TU/pcr/m/n/10 not only the four R4 examples in Fig. []5[]. The
+ []
+
+File: fig_review5_real_results.pdf Graphic file (type pdf)
+<use fig_review5_real_results.pdf>
 [8]
-Underfull \hbox (badness 10000) in paragraph at lines 770--780
-\TU/pcr/m/n/10 because $\U/msb/m/n/10 E\OMS/cmsy/m/n/10 k\OML/cmm/m/it/10 h ? x
-\OMS/cmsy/m/n/10 k[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 u[]Ns[]$\TU/pcr/m/n/10 
-. Here $\OML/cmm/m/it/10 b[] \OT1/cmr/m/n/10 =
+Underfull \vbox (badness 2020) has occurred while \output is active []
+
+ [9]
+File: fig_review5_physical_results.pdf Graphic file (type pdf)
+<use fig_review5_physical_results.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11]
+Underfull \hbox (badness 1484) in paragraph at lines 1041--1046
+\TU/pcr/m/n/10 where $[]$ is the channel-averaged sharp-image peri-
+ []
+
+[12] [13]
+Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
+[]\TU/pcr/m/n/10 The current source, manuscript, raw results,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 770--780
-\OT1/cmr/m/n/10 d [] []\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 d [] \OML/cmm/m/it/10 
-u[]$\TU/pcr/m/n/10 . Shape independence and
- []
-
-[9]
-Underfull \hbox (badness 10000) in paragraph at lines 943--948
-[]\TU/pcr/m/n/10 Neither $\OT1/cmr/m/n/10 ^^A\OML/cmm/m/it/10 q[]$ \TU/pcr/m/n/
-10 nor $\OML/cmm/m/it/10 D[]$ \TU/pcr/m/n/10 is prior-independent.
+Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
+\TU/pcr/m/n/10 and reproduction archive are publicly available
  []
 
 
-Underfull \hbox (badness 1629) in paragraph at lines 943--948
-\TU/pcr/m/n/10 FFHQ/AFHQv2 per-strength ratios differ by $\OT1/cmr/m/n/10 0\OML
-/cmm/m/it/10 :\OT1/cmr/m/n/10 004$\TU/pcr/m/n/10 –
- []
-
-[10]
-Underfull \hbox (badness 1509) in paragraph at lines 992--1004
-\TU/pcr/m/n/10 counted for.: [] At the four high noise levels $\OML/cmm/m/it/10
- ^^[[] \OMS/cmsy/m/n/10 2
- []
-
-File: fig_overblur_terms.pdf Graphic file (type pdf)
-<use fig_overblur_terms.pdf>
-
-Underfull \hbox (badness 1817) in paragraph at lines 1063--1068
- []\TU/pcr/m/n/10 Associated objective-term changes at fixed grid
- []
-
-[11] [12]
-Underfull \hbox (badness 1748) in paragraph at lines 1125--1139
-\TU/pcr/m/n/10 so this experiment is not a restored-image quality
+Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
+\TU/pcr/m/n/10 in release v2.0.0 at []$[][][][][] [] [] [] [][][][][][] [] [][]
+[] [] [][][][][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1125--1139
-\TU/pcr/m/n/10 claim. Sources: results/score_profile_generated.json,
+Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
+[][][][][][][][][][][][][][][][][][][][][][][][][][][] [] [][][][][][][][] [] [
+][][] [] [][] [] [] [] []$[]\TU/pcr/m/n/10 . The
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1125--1139
-\TU/pcr/m/n/10 results/score_profile_real.json, and re-
+Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
+\TU/pcr/m/n/10 results/review5_repro_manifest.json record current
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1141--1156
-\TU/pcr/m/n/10 Sources: results/score_profile_generated_recheck.json,
+Underfull \hbox (badness 7649) in paragraph at lines 1236--1251
+\TU/pcr/m/n/10 results/review5_archive_validation.json records strict
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 1141--1156
-\TU/pcr/m/n/10 results/score_profile_real_recheck.json, and
- []
-
-
-Underfull \vbox (badness 4205) has occurred while \output is active []
-
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1178.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1212.
-
-[13]
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1219.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1224.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1233.
-
-
-Underfull \hbox (badness 2376) in paragraph at lines 1233--1243
-\TU/pcr/m/n/10 denoiser is not generally $[][]$. The PnP–
- []
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1243.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1251.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 1259.
-
-[14] (main.bbl [15]
-Underfull \hbox (badness 10000) in paragraph at lines 213--218
+(main.bbl [14]
+Underfull \hbox (badness 10000) in paragraph at lines 78--83
 []$[][][][][] [] [] [] [][][][][][][][][][][] [] [][][][] [] [][] [] [][][][][]
  [] [][][][][] [] [][][][][] [] [][][][] [] [][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 213--218
+Underfull \hbox (badness 10000) in paragraph at lines 78--83
 [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
 ][][][][][][][][][][][][][][] []
  []
 
-) [16
+
+Underfull \vbox (badness 1028) has occurred while \output is active []
+
+ [15])
+[16
 
 ] (main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 8017867777201FDF3D6B0EB8D9AEA93C;4031.
+(rerunfilecheck)             Checksum: 91236656FE305182F274B626EB0D2F77;7807.
  )
-Output written on main.xdv (16 pages, 824404 bytes).
+Output written on main.xdv (16 pages, 700708 bytes).

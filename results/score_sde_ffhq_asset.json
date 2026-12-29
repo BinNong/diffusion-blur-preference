@@ -1,0 +1,42 @@
+{
+ "repository": "https://huggingface.co/google/ncsnpp-ffhq-256",
+ "mirror": "https://hf-mirror.com",
+ "revision": "3a2a14b6226883d6ce5458738898d989dcc343eb",
+ "expected_weight_sha256": "086d81c850a2470b8049ba38f922b23b43b0c9c78810fdef5a9644abf524f535",
+ "files": {
+  "config.json": {
+   "path": "ckpt/ncsnpp_ffhq_256/config.json",
+   "sha256": "a55445f436dc0959568cb3920670e1fccd2d02a52d7321dd90c9b2f19a0c28a2",
+   "bytes": 900
+  },
+  "model_index.json": {
+   "path": "ckpt/ncsnpp_ffhq_256/model_index.json",
+   "sha256": "b15c5cd4ed13325ad951a12756716edd80fcab258d66ec16ccaa3399dfa79a8c",
+   "bytes": 159
+  },
+  "scheduler_config.json": {
+   "path": "ckpt/ncsnpp_ffhq_256/scheduler_config.json",
+   "sha256": "257de8fcc55404841af9bf60eb2a4bb65378faa7e807d5798ce253507a93c115",
+   "bytes": 211
+  },
+  "diffusion_pytorch_model.bin": {
+   "path": "ckpt/ncsnpp_ffhq_256/diffusion_pytorch_model.bin",
+   "sha256": "086d81c850a2470b8049ba38f922b23b43b0c9c78810fdef5a9644abf524f535",
+   "bytes": 262527735
+  }
+ },
+ "scheduler": {
+  "_class_name": "ScoreSdeVeScheduler",
+  "_diffusers_version": "0.1.1",
+  "correct_steps": 1,
+  "num_train_timesteps": 2000,
+  "sampling_eps": 1e-05,
+  "sigma_max": 380,
+  "sigma_min": 0.01,
+  "snr": 0.075
+ },
+ "model_class": "UNet2DModel",
+ "pipeline_class": "ScoreSdeVePipeline",
+ "policy": "official model via public mirror; pinned hash; server-only weights",
+ "script_sha256": "e6baf7d26ff7c8d0a7a247882a729193d95c8ef7296471903d36db838ded7032"
+}

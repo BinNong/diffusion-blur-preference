@@ -1,62 +1,114 @@
 # Cover letter — IEEE Transactions on Image Processing
 
 **Manuscript type:** Regular Paper  
-**Title:** Quantifying Blur Preference in Diffusion Priors: Spectral Scaling and Implications for Blind Image Deconvolution  
-**Authors:** Bin Nong (Tianfu College of Southwestern University of Finance and Economics; corresponding author, nongbin@tfswufe.edu.cn), Weihong Fu (Xidian University)
+**Title:** Quantifying Blur Preference in Diffusion Priors: Spectral Characterization and an Exploratory Analysis of Blind Image Deconvolution  
+**Authors:** Bin Nong (Tianfu College of Southwestern University of Finance and Economics; corresponding author, nongbin@tfswufe.edu.cn), Jing Xu (许静; Tianfu College of Southwestern University of Finance and Economics; xujing@tfswufe.edu.cn)
 
 ---
 
 Dear Editors,
 
-We submit the above manuscript for consideration as a Regular Paper in *IEEE Transactions on Image Processing*.
+We submit this manuscript as a Regular Paper to *IEEE Transactions on Image Processing*.
+The work is a quantitative study of a learned image prior, not a claim of a new restoration
+network. It asks how diffusion-marginal density changes when the same image is blurred, how
+that change can be predicted on unseen spectral profiles, and what can—and cannot—be inferred
+for blind deconvolution.
 
-## What the paper is about
+## Scientific contribution
 
-Prior work has established that diffusion models can assign high density to blurry images and that learned-prior MAP objectives can exhibit a blurry trap. We do not claim to rediscover those phenomena. Our narrower question is quantitative: how large is the paired log-density difference between an image and its blurred version, how does it vary with spectral attenuation and diffusion noise, and what can—and cannot—be inferred for blind deconvolution?
+Prior work has established blurry high-density regions and MAP pathologies. In particular,
+Nguyen, Pauwels and Weiss analyse blur preference and MAP failure, Karczewski et al. study
+high-density sampling, and Perrone and Favaro analyse classical-prior blur preference. Our
+contribution is deliberately narrower: a paired measurement in nats, a common spectral
+coordinate, and a predictive analysis of that coordinate.
 
-For an EDM prior trained on FFHQ-64 and evaluated on its generated samples,
+For EDM/FFHQ-64 evaluated on all 100 official BSDS test images, all 800 low-noise image–kernel
+pairs have positive preference. The image-level count is 100/100, with exact 95%
+Clopper–Pearson interval [0.9638, 1]. The main generated-image pools are explicitly identified
+as model samples, not real FFHQ or AFHQv2 splits. A separate native continuous-VE NCSN++
+experiment evaluates 100 real FFHQ-256 images across three kernels and three noise levels;
+all 900 measurements are positive. These are training-distribution inputs, not a claimed
+held-out FFHQ split.
 
-> Λ(t, u) = log p_t(h ⋆ x) − log p_t(x)
+For smooth positive curves, we investigate
 
-is positive and large in the tested low-noise regime. The main image pools are model-generated, not real FFHQ or AFHQv2 dataset splits. On the first 32 sorted real BSDS300 test images, all 256 low-noise image–kernel pairs are positive. The corresponding image-level count is 32/32, with a two-sided 95% Clopper–Pearson interval [0.8911, 1], rather than a degenerate bootstrap interval [1,1]. At t = 0.20, 120/128 raw pairs are positive; all four tested kernels are simultaneously positive on 27/32 images (image-level interval [0.6721, 0.9472]). These are selected real natural images, not a real-FFHQ validation or a universal population probability.
+> Λ̄ ≈ 𝓜(shape) · u^(b∞) · exp((A/q)u^q),
 
-## Main contributions
+where Λ̄ is the arithmetic mean over the same 120 generated images, not a per-image universal law.
 
-**1. Paired measurement with explicit numerical limits.** We distinguish the implemented unweighted rFFT coordinate from the full-FFT average. The terminal Gaussian contribution is derived using the actual image spectrum through Parseval's identity. Evaluation on 120 generated images and eight kernels gives terminal terms of 0.0066–0.2436 nats, below the rigorous 0.96-nat bound. Independent 32-repeat measurements give mean ± SE values of 31851.9 ± 54.2 nats at t = 0.002 and 195.3 ± 10.3 nats at t = 0.20; these cover one image/operator, not every configuration. Adaptive-solver checks are reported with the same scope. A full-RGB, conjugate-complete spectral reference gives a 12.57× low-noise shortfall in the representative spectrum-matched Gaussian case, rather than the retired 71× value.
+We estimate the spectral response by a direct joint fit to the integrated curve, rather than by
+polynomial differentiation. At t = 0.002, the direct log-residual estimator gives
+(b∞, A, q) = (−0.757860, −7.502125, 3.566188). These values are not presented as universal
+constants: direct-nats fitting, alternative derivatives, and fitting-window changes all remain
+visible. A 2000-replicate image bootstrap supplies the full parameter covariance and a joint
+normal-approximation ellipsoid, rather than marginal intervals alone.
 
-**2. An empirical scaling law with a defined estimator and scope.** Seven smooth profiles admit Λ ≈ 𝓜(shape)·u^{b_∞}·exp((A/q)u^q), with b(u) = d log Λ/d log u ≈ b_∞ + A·u^q (b_∞ ≈ −0.73, A ≈ −7.2, q ≈ 3.4 at t = 0.002). The manuscript derives the integrated form and distinguishes its shape factor 𝓜(shape) from the separate frozen-exponent diagnostic C(u). It specifies the arithmetic image mean, unweighted degree-five derivative estimator, all-common-u fitting grid, closed-form subinterval, and absence of per-point variance weights. Four unseen shape classes plus an internal control provide a limited out-of-sample test. The parameters drift with t; the form fits through t = 0.05 in the tested range and degrades at t = 0.16. We do not claim a universal shape descriptor or a noise-independent law.
+Most importantly, the validation predicts curves on shapes omitted from fitting. The shared
+exponent is learned from seven smooth physical references. Each of four validation shape
+classes supplies only one calibration value at u = 0.4; its four other measured points are
+then predicted. Across these 16 predictions, MAE is 59.46 nats, RMSE is 127.78 nats, and
+pooled relative RMSE is 1.466%. A second power reduces the training error but gives 1.457%
+validation relative RMSE, no material predictive gain. Because these shapes select the model,
+they are not described as an independent final test. Four newly frozen test constructions give
+per-shape relative RMSE values of 1.559%, 2.107%, 1.773%, and 1.656%, with pooled relative RMSE
+1.786%. The independent NCSN++ scaling experiment completes 18000 rows and gives final-test
+pooled relative RMSE 1.180%/1.174% at sigma = 0.01/0.20. We claim one-point calibrated curve
+transport within the tested conditions, not a unique functional form or zero-measurement prediction.
 
-A 2000-replicate image bootstrap gives three-family-mean 95% intervals [−0.7367, −0.7221], [−7.6602, −6.8310], and [3.3247, 3.5231] for b∞, A, and q. Refitting the same stored measurements with full-FFT coordinates gives (−0.7191, −7.1706, 3.3881), with less than 0.001 change in per-family fit rms. We also report first-20/first-60/last-60 image subsets. Polynomial-degree and fitting-window sensitivity is explicitly disclosed: the precise parameter vector is estimator-dependent, although the exponent remains negative and steepens with u. Image-bootstrap intervals are not presented as total uncertainty from Hutchinson estimation, integration, or smoothing.
+The shape-factor analysis evaluates transition position and width, anisotropy, spectral zeros,
+and passband support on 14 distinct shapes. Transition width and passband fraction have the
+strongest associations, whereas radial-position and anisotropy descriptors do not yield a
+unified predictor. Sign-changing high-pass/band-pass examples are excluded from logarithmic
+shape-factor fitting rather than clipped. An exact score-path identity and comparisons with
+isotropic, stationary-spectral, and directional-quadratic references explain why retained
+power is informative but cannot be sufficient in general.
 
-A new full-curve audit uses four fixed generated images, three profile families, 20 operators, and four independent Rademacher probes shared across each curve. The three-family-mean across-probe SDs for b∞, A, and q are 0.00240, 0.0954, and 0.0317. Holding the probe fixed, RK45 1e-5 versus 1e-6 changes Λ by at most 5.27 nats and b(u) by at most 0.0342. These are scoped numerical diagnostics, separate from image-bootstrap and smoothing uncertainty.
+## Blind-deconvolution scope
 
-Across 851 operator rows, the full-RGB/full-FFT spectral reference has median absolute ratio |Λ_G/Λ| = 0.789 at t = 0.002 and 4.868 at t = 0.16. It is not uniformly inaccurate or universally underestimating. A directional ODE-potential Taylor test includes two finite-difference spacings, but only one direction per image/noise setting; it is not a full-Hessian evaluation or a theorem about all local methods.
+The application analysis is explicitly exploratory. We distinguish the smoothed-prior MAP
+surrogate from the exact clean-image posterior and give the complete PnP update in the
+Supplementary Material. A denoiser is not generally the proximal map of the corresponding
+potential, so PnP-grid minima are not certified profile-MAP solutions.
 
-**3. A mathematically delimited blind-deconvolution analysis.** We define L = D + q_t and derive E_PnP = Δq_t − Λ_clean(t) + (D_PnP − D_*) by direct substitution. The identity holds for any feasible PnP output. A negative value certifies only that the generating pair is not a global minimiser of the declared smoothed-prior surrogate; it does not certify a profile minimum.
+The Gaussian PnP experiment over-blurs in 79/80 high-noise configurations, but multi-kernel
+and real-BSDS pilots frequently under-blur. The extended direct study completes 1008 three-start
+Adam runs on four generated and four real images; all 16 profiles select the no-blur boundary.
+This zero bias variance makes a clean-preference/kernel-bias correlation unidentified. Matched
+L-BFGS/ODE checks at 48 points obtain lower objectives than Adam in 42 cases, without supplying
+a global certificate. A pre-fixed spectral correction does not consistently improve kernel error.
+Accordingly, the manuscript does not claim a universal causal direction, an improved restoration
+algorithm, PSNR/SSIM gains, or a completed comparison with LADiBI and other recovery baselines.
 
-The manuscript now explicitly distinguishes this surrogate from the exact posterior for the original clean-image process. It also gives the complete implemented Douglas–Rachford-type update and explains why Tweedie's identity supplies a score gradient but does not make the denoiser the proximal map of q_t. Consequently, the 79/80 Gaussian result is reported as a **PnP-grid minimum count**, not a 79/80 exact profile-MAP result. The multi-kernel and real-BSDS pilots frequently under-blur, so neither direction is universal. Fixed-grid and selected-point decompositions remain descriptive rather than causal.
+## Organisation and reproducibility
 
-A direct score-gradient pilot uses the actual gradient of the declared L, 600 Adam steps, two starts, the same 21-point grid, and shared-probe initial/final ODE evaluation. All 336/336 runs decrease L. The score-grid selections under-blur in 4/4 generated and 4/4 real configurations; on those generated configurations, PnP instead over-blurs in 4/4. This directly demonstrates why PnP-grid directions cannot be interpreted as profile-MAP directions. The pilot remains small, approximate, unconstrained, and without a global-optimality certificate; it is not an improved restoration method.
+The main text is organised around measurement, empirical blur preference, direct spectral
+estimation and prediction, theoretical interpretation, and exploratory implications. A unified
+protocol table and an innovation-boundary table replace repeated literature and experiment
+descriptions. Detailed estimator sensitivity, numerical audits, optimisation traces, and the
+corrected-kernel audit are retained in a separate supplement.
 
-All 336 stored endpoints are then re-evaluated with four probes per profile. All 32/32 probe-specific selections and 8/8 four-probe-mean profiles under-blur; maximum endpoint q SD is 64.8 nats. A B1 check reconstructs the original stored q to within 0.0234 nats. Exact low-noise rankings remain confined to near-zero blur, whereas all high-noise probes select 0.375. These replications support direction stability, not an exact global argmin.
+The current public release is
+https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.0. Its reproduction
+package includes the experiment scripts, manuscript and supplement, raw results, saved probes,
+figure sources, exact image splits, PSF configurations, environment versions, and complete
+commands. An 878-file manifest records file hashes and input provenance. The package includes the
+18,960 real-image/direct-PSF measurements, repeated split analyses, the 2000-replicate
+full-pipeline sensitivity analysis, and correction audits. Model weights and credentials are
+excluded; pinned reconstruction commands are supplied for external inputs.
 
-A pre-fixed full-FFT spectral correction changes 3/80 PnP-grid minima on each generated-image pool. Mean absolute relative kernel error changes from 0.5323 to 0.5365 on the main pool and from 0.5615 to 0.5531 on the second, so no consistent algorithmic benefit or downstream restoration improvement is claimed.
+The earlier v1.0.1 release and https://doi.org/10.5281/zenodo.24279314 cover review 2 only and
+are retained for provenance; they are not presented as the archive of the present experiments.
 
-## Model and resolution pilots
-
-We evaluate two official OpenAI ADM checkpoints on real BSDS images using an explicitly defined continuous VP-ODE surrogate, not a discrete DDPM variational bound. The unconditional ImageNet-64 prior is positive in 96/96 tested pairs. The fixed-label conditional native-128 prior is positive in 16/16 pairs at σ = 0.05 but 0/16 at σ = 0.20. The table includes both Λ and Λ/N per scalar intensity. DOP853 checks preserve the reported signs at the tested points. Architecture, training data, conditioning, and resolution differ jointly, and the Gaussian adapter check does not prove equality with the original discrete models' normalised densities. These are exploratory surrogate-prior results, not a general architecture or resolution theorem.
-
-## Relation to prior work and scope
-
-Nguyen, Pauwels and Weiss (*A Morse-Bott Framework for Blind Inverse Problems*) already report the qualitative preference and analyse MAP failure. Karczewski et al. (*Diffusion Models as Cartoonists*, ICLR 2025) find blurry or cartoon-like high-density samples. Our contribution is paired quantitative measurement, empirical spectral scaling, controlled reference comparisons, and precise delimitation of the optimisation interpretation—not discovery of blur preference, a universal law, or an improved restoration algorithm.
-
-The study does not establish real-FFHQ validity, cross-architecture or cross-resolution universality, prior independence, a general failure of second-order methods, or a decided validity boundary for Lemma 12. Clean-pair preference is not noisy-posterior preference. PnP-grid selections are not certified profile-MAP solutions. We disclose a half-pixel kernel-construction error that affected thirteen scripts and retain corrected measurements and the audit trail.
+Held-out cross-domain validation, same-family controlled-resolution comparison, local/global
+optimality certificates, and restoration-quality benchmarks remain open. We retain these
+limitations rather than convert bounded numerical experiments into general claims.
 
 ## Confirmations
 
 - The manuscript is original and has not been published or submitted elsewhere.
 - All authors have approved the manuscript and agree with its submission.
-- The reproducibility package contains scripts, criteria, judges, raw results, figure sources, image indices, random seeds, and checkpoint hashes. Pre-registration records and post-hoc analyses are labelled separately. The public repository is https://github.com/BinNong/diffusion-blur-preference, with immutable release https://github.com/BinNong/diffusion-blur-preference/releases/tag/v1.0.1 and Zenodo archive https://doi.org/10.5281/zenodo.24279314. The SHA-256 manifest has passed integrity and exclusion checks; executable guards cover all eight reference kernels and 69 raw synthetic-operator rows. No model weights or credentials are included.
+- Pre-registration records and post-hoc analyses are distinguished in the source; their
+  self-reported dates are not independent timestamp certificates.
 
 We would be glad to address any questions.
 

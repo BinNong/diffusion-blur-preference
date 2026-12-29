@@ -1,0 +1,1361 @@
+{
+ "cfg": {
+  "analysis": "post-measurement non-exact-anchor correction audit",
+  "script_sha256": "3abb522cde0f67232d36a9df80d233d95f460a828fe583162355bd27fef5adc5",
+  "raw_measurements_changed": false,
+  "correction": "Exponentiate interpolated log full-grid coordinates; exclude both interpolation-source rows from errors.",
+  "pre_correction_script": "results/review5_coordinate_anchor_before_fix.py.txt",
+  "pre_correction_script_sha256": "ef676c60ea2ccf76947b35849172eed10723208c70c0b6c3f31dc9d9124d84b1",
+  "corrected_coordinate_script_sha256": "a70a30becaec85d140f1a114d749dd9fd8ae0f6ae82adbc44a39e68736d9b12e",
+  "pre_correction_physical_analysis_sha256": "3e8c64645e84d5a43df9894f65c6584761b65bb40ff6f585603f45938f36f2b9",
+  "corrected_physical_analysis_sha256": "15261e5a56c96ce26d0c56311d3f24400badf38033261a488c4c6dc1fb24bdce",
+  "scientific_result": "The correction resolves two full-grid numerical failures but does not rescue the large direct-PSF prediction errors."
+ },
+ "checks": {
+  "physical_raw_hashes_unchanged": true,
+  "coordinate_raw_hashes_unchanged": true,
+  "real_image_analysis_byte_identical": true,
+  "exact_anchor_coordinate_predictions_unchanged": true,
+  "exact_anchor_physical_predictions_unchanged": true,
+  "interpolated_sources_excluded": true,
+  "all_corrected_physical_shapes_finite": true
+ },
+ "before_after": {
+  "rfft": {
+   "frozen": {
+    "pooled_before": {
+     "n": 34,
+     "relative_rmse": 0.8144112699129108,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "pooled_after": {
+     "n": 30,
+     "relative_rmse": 0.8600409624363011,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "per_shape": {
+     "R5AO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7962155238710789,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7962155238710789,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5DE": {
+      "before": {
+       "n": 5,
+       "relative_rmse": 0.721358471768873,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 0.864841672005383,
+       "error": null,
+       "calibration_operator_indices": [
+        3,
+        4
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": true
+      }
+     },
+     "R5DO": {
+      "before": {
+       "n": 5,
+       "relative_rmse": 0.9312536029421782,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 1.2018295199386222,
+       "error": null,
+       "calibration_operator_indices": [
+        2,
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": true
+      }
+     },
+     "R5GA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.8211052964608273,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.8211052964608273,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7617750445696594,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7617750445696594,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MD": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7137940306798811,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7137940306798811,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5ML": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.9705197650835299,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.9705197650835299,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7505895176642976,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7505895176642976,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     }
+    }
+   },
+   "category_cv": {
+    "pooled_before": {
+     "n": 94,
+     "relative_rmse": 0.3069654827690688,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "pooled_after": {
+     "n": 90,
+     "relative_rmse": 0.31130304489210914,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "per_shape": {
+     "B1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17643953597847825,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17643953597847825,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "M2": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16881069237770763,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16881069237770763,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R4C": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16984525107979764,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16984525107979764,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R4E": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16132910963890879,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16132910963890879,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R4G": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17133186707230474,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17133186707230474,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R4S": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1731710601438494,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1731710601438494,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5AO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.4303620892218211,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.4303620892218211,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5DE": {
+      "before": {
+       "n": 5,
+       "relative_rmse": 0.41202594208686627,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 0.48844936466242,
+       "error": null,
+       "calibration_operator_indices": [
+        3,
+        4
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": true
+      }
+     },
+     "R5DO": {
+      "before": {
+       "n": 5,
+       "relative_rmse": 0.527649157091461,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 0.680586880803652,
+       "error": null,
+       "calibration_operator_indices": [
+        2,
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": true
+      }
+     },
+     "R5GA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.4381544297031256,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.4381544297031256,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.4404495243412588,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.4404495243412588,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MD": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.3803890059152927,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.3803890059152927,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5ML": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.5799465405593519,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.5799465405593519,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.43129029913494843,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.43129029913494843,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "W1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1817488002287828,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1817488002287828,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "W4": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.18699070219095512,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.18699070219095512,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "airy/4": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.15633470781558875,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.15633470781558875,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "defocus/1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1327034617892381,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1327034617892381,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "defocus/2": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.15393306631992376,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.15393306631992376,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "gaussian/1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16100192345141415,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16100192345141415,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "gaussian/2": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16194073953660695,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16194073953660695,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "motion/3": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1677057120539027,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1677057120539027,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     },
+     "motion/7": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16744193513057035,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16744193513057035,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.4,
+       "calibration_interpolated": false
+      }
+     }
+    }
+   }
+  },
+  "full": {
+   "frozen": {
+    "pooled_before": {
+     "n": 24,
+     "relative_rmse": 0.8079769288174952,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "pooled_after": {
+     "n": 30,
+     "relative_rmse": 0.8613694316035161,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "per_shape": {
+     "R5AO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7957552553672081,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7957552553672081,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39893514903235927,
+       "calibration_interpolated": false
+      }
+     },
+     "R5DE": {
+      "before": {
+       "n": null,
+       "relative_rmse": null,
+       "error": "Nonpositive or nonfinite calibration/prediction",
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 0.8656057015914956,
+       "error": null,
+       "calibration_operator_indices": [
+        3,
+        4
+       ],
+       "anchor_u_coordinate": 0.3989303570982283,
+       "calibration_interpolated": true
+      }
+     },
+     "R5DO": {
+      "before": {
+       "n": null,
+       "relative_rmse": null,
+       "error": "Nonpositive or nonfinite calibration/prediction",
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 1.2031982406782036,
+       "error": null,
+       "calibration_operator_indices": [
+        2,
+        3
+       ],
+       "anchor_u_coordinate": 0.39939281657718373,
+       "calibration_interpolated": true
+      }
+     },
+     "R5GA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.8236208383389703,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.8236208383389703,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3999687809972323,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7621403185806481,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7621403185806481,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3991244454536065,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MD": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.715795891198072,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.715795891198072,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39975683732560724,
+       "calibration_interpolated": false
+      }
+     },
+     "R5ML": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.9732971390628362,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.9732971390628362,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3999930927134875,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.7515674615410349,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.7515674615410349,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3993020681976759,
+       "calibration_interpolated": false
+      }
+     }
+    }
+   },
+   "category_cv": {
+    "pooled_before": {
+     "n": 84,
+     "relative_rmse": 0.2798397967320124,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "pooled_after": {
+     "n": 90,
+     "relative_rmse": 0.3098879468539051,
+     "error": null,
+     "calibration_operator_indices": null,
+     "anchor_u_coordinate": null,
+     "calibration_interpolated": null
+    },
+    "per_shape": {
+     "B1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17658390427885567,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17658390427885567,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39912471091679846,
+       "calibration_interpolated": false
+      }
+     },
+     "M2": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1690396823530687,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1690396823530687,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3992381432178511,
+       "calibration_interpolated": false
+      }
+     },
+     "R4C": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17031394245573003,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17031394245573003,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3987134073091616,
+       "calibration_interpolated": false
+      }
+     },
+     "R4E": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16148251248848022,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16148251248848022,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39911734038644575,
+       "calibration_interpolated": false
+      }
+     },
+     "R4G": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17185488582393382,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17185488582393382,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39899480730782555,
+       "calibration_interpolated": false
+      }
+     },
+     "R4S": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17364549525648496,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17364549525648496,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.398628489516726,
+       "calibration_interpolated": false
+      }
+     },
+     "R5AO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.4264840553941698,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.4264840553941698,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39893514903235927,
+       "calibration_interpolated": false
+      }
+     },
+     "R5DE": {
+      "before": {
+       "n": null,
+       "relative_rmse": null,
+       "error": "Nonpositive or nonfinite calibration/prediction",
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 0.4842973733364956,
+       "error": null,
+       "calibration_operator_indices": [
+        3,
+        4
+       ],
+       "anchor_u_coordinate": 0.3989303570982283,
+       "calibration_interpolated": true
+      }
+     },
+     "R5DO": {
+      "before": {
+       "n": null,
+       "relative_rmse": null,
+       "error": "Nonpositive or nonfinite calibration/prediction",
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 3,
+       "relative_rmse": 0.6735603246620443,
+       "error": null,
+       "calibration_operator_indices": [
+        2,
+        3
+       ],
+       "anchor_u_coordinate": 0.39939281657718373,
+       "calibration_interpolated": true
+      }
+     },
+     "R5GA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.43607831609899333,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.43607831609899333,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3999687809972323,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MA": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.43713799792498703,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.43713799792498703,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3991244454536065,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MD": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.37946496194688484,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.37946496194688484,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39975683732560724,
+       "calibration_interpolated": false
+      }
+     },
+     "R5ML": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.5790073259716801,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.5790073259716801,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3999930927134875,
+       "calibration_interpolated": false
+      }
+     },
+     "R5MO": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.42846860041548707,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.42846860041548707,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3993020681976759,
+       "calibration_interpolated": false
+      }
+     },
+     "W1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1818930465877588,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1818930465877588,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39923879781942706,
+       "calibration_interpolated": false
+      }
+     },
+     "W4": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.18749631149861773,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.18749631149861773,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3985431102210797,
+       "calibration_interpolated": false
+      }
+     },
+     "airy/4": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.15663294860773783,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.15663294860773783,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39889812014201853,
+       "calibration_interpolated": false
+      }
+     },
+     "defocus/1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.13346390094816335,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.13346390094816335,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39871551588093157,
+       "calibration_interpolated": false
+      }
+     },
+     "defocus/2": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.15389857289177475,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.15389857289177475,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39885334327917776,
+       "calibration_interpolated": false
+      }
+     },
+     "gaussian/1": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1615687808870345,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1615687808870345,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39878271116029274,
+       "calibration_interpolated": false
+      }
+     },
+     "gaussian/2": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.1611787310744836,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.1611787310744836,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3990591242679809,
+       "calibration_interpolated": false
+      }
+     },
+     "motion/3": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.16873351636996783,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.16873351636996783,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.39526068345748044,
+       "calibration_interpolated": false
+      }
+     },
+     "motion/7": {
+      "before": {
+       "n": 4,
+       "relative_rmse": 0.17086144752857693,
+       "error": null,
+       "calibration_operator_indices": null,
+       "anchor_u_coordinate": null,
+       "calibration_interpolated": null
+      },
+      "after": {
+       "n": 4,
+       "relative_rmse": 0.17086144752857693,
+       "error": null,
+       "calibration_operator_indices": [
+        3
+       ],
+       "anchor_u_coordinate": 0.3946467649478285,
+       "calibration_interpolated": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "physical_source_sha256": {
+  "review5_physical_kernels.json": "6fb21f2c3c63c81050702283a05e1970114d0903622dcb99e3ec04044b5c18c4",
+  "review5_physical_kernels_operators.npz": "cddae16edb40a993ef36e8abc4028525bd0443e375c4ed05ff8abad16c16307e"
+ }
+}

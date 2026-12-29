@@ -1,0 +1,29 @@
+{
+ "frozen_at_local": "2026-12-24T09:02:37+0800",
+ "status": "Frozen before formal review-5 measurements; this is a self-recorded hash, not an independent timestamp certificate.",
+ "formal_measurements_started": false,
+ "technical_smoke_only": {
+  "bsds": "smoke_review5_bsds_scaling.json",
+  "physical": "smoke_review5_physical_kernels.json",
+  "scientific_use": false,
+  "note": "Two images and two operators only. No aggregate result, model selection, threshold or subgroup conclusion was computed from smoke data."
+ },
+ "protocol": "repro/sweep_review5_scaling.py docstring R1--R6",
+ "files_sha256": {
+  "repro/sweep_review5_scaling.py": "b2a23c692622c7b78535335df77452f6b33a9cfd82ea3b11afd20e42b5b2851b",
+  "repro/review5_operators.py": "99dd30e900b0a013bb8ef2d4efe13ba0911786b7aeac4b4cb915a7ad8c5d8944",
+  "repro/analyze_review5_coordinates.py": "ef676c60ea2ccf76947b35849172eed10723208c70c0b6c3f31dc9d9124d84b1",
+  "repro/analyze_review5_shape.py": "b55e2cba5db1b8c7dbf581b63ab6c02a203a21fad718fa39c6e327238eee4938"
+ },
+ "planned_raw_outputs": {
+  "bsds": {"file": "review5_bsds_scaling.json", "images": 100, "shapes": 11, "operators": 66, "rows": 6600},
+  "cifar10": {"file": "review5_cifar10_scaling.json", "images": 100, "shapes": 11, "operators": 66, "rows": 6600},
+  "physical": {"file": "review5_physical_kernels.json", "images": 120, "shapes": 8, "operators": 48, "rows": 5760}
+ },
+ "image_split": "numpy default_rng(20261224), first 50 permuted indices fit and remaining 50 test, separately within each real dataset",
+ "coordinate_sensitivity": "Identical operators and rFFT-u0=.4 calibration; no reselection based on full-grid results",
+ "posthoc_existing_data_analysis": [
+  "review5_coordinate_analysis.json",
+  "review5_shape_statistics.json"
+ ]
+}

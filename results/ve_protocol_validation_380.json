@@ -1,0 +1,30 @@
+{
+ "cfg": {
+  "criteria": "Validate the continuous VE probability-flow protocol before NCSN++ evaluation.\n\nProtocol fixed on 2026-11-17, using the official score_sde_pytorch VESDE definition:\nsigma(t)=sigma_min*(sigma_max/sigma_min)^t, zero forward drift and diffusion\nsigma*sqrt(2*log(sigma_max/sigma_min)). The reverse probability-flow drift in SDE time is\n-d(sigma)/dt * sigma^2 * score(x,sigma). Because d(sigma)/dt=log_ratio*sigma, the drift with\nrespect to sigma, which is the likelihood integrator's coordinate, is simply -sigma*score.\nTerminal density is N(0,sigma_max^2 I).\nEarlier adapters used the SDE-time drift directly in the sigma coordinate and produced\nnon-finite values. Those outputs are rejected. Every value and difference must now be finite\nbefore V1 can pass.\nV0: use sigma_min=.01,sigma_max=50 and the exact anisotropic Gaussian score from make_S.\nV1: compare the same-probe adaptive DOP853 1e-8 result and geometric RK4 (512 steps) with the\n    analytic log-density at sigma=.01 and .2. The fixed-step error must be no larger than\n    max(1e-4,4*abs(adaptive error)). Record paired differences and do not interpret a finite\n    Hutchinson probe as an exact divergence. This is CPU-only and needs no checkpoint.\nV2: the future real model must use data.centered=False ([0,1]) and EMA weights. This analytic\n    test validates the ODE protocol only, never the availability or correctness of a checkpoint.\n",
+  "sigma_min": 0.01,
+  "sigma_max": 380.0,
+  "source_commit": "cb1f359f4aadf0ff9a5e122fe8fffc9451fd6e44",
+  "script_sha256": "fff78976d8683b52f50d103efc50af37d95884ef77b0b4ab12452b58fe160e97"
+ },
+ "cases": {
+  "0.01": {
+   "analytic_logp": -537.8531849521432,
+   "adaptive_logp": -525.80908203125,
+   "fixed_logp": -525.8086181443487,
+   "adaptive_error": 12.044102920893238,
+   "fixed_error": 12.044566807794581,
+   "fixed_minus_adaptive": 0.00046388690134335775,
+   "pass": true
+  },
+  "0.2": {
+   "analytic_logp": -510.45984021598144,
+   "adaptive_logp": -506.49560546875,
+   "fixed_logp": -506.49588911666524,
+   "adaptive_error": 3.964234747231444,
+   "fixed_error": 3.963951099316205,
+   "fixed_minus_adaptive": -0.00028364791523927124,
+   "pass": true
+  }
+ },
+ "pass": true
+}
