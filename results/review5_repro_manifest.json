@@ -1,12 +1,18 @@
 {
- "version": "v2.0.0",
- "release": "https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.0",
+ "version": "v2.0.1",
+ "release": "https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.1",
  "immutable_release": null,
- "release_status": "public versioned GitHub release v2.0.0; archive-preservation metadata are recorded separately",
+ "release_status": "public versioned GitHub release v2.0.1; archive-preservation metadata are recorded separately",
  "baseline": "review2_reproducibility.zip; every baseline entry is hash-verified before merging",
- "file_count": 878,
- "total_bytes": 137853640,
+ "file_count": 883,
+ "total_bytes": 137700229,
  "files": [
+  {
+   "path": "README.md",
+   "bytes": 4416,
+   "sha256": "c4cb554ccd44b7ae6ec00af45d9512c4c4144acb429d66aa0af31e5f3333f3d2",
+   "origin": "local"
+  },
   {
    "path": "code/blind_deblur_diffusion/README.md",
    "bytes": 2115,
@@ -1610,9 +1616,33 @@
    "origin": "local"
   },
   {
+   "path": "paper/audit.md",
+   "bytes": 10817,
+   "sha256": "61bc0233a6efaa6e187d9b66ae54c42c3483a3d84bb4da4dadfdca9521625e50",
+   "origin": "local"
+  },
+  {
+   "path": "paper/audit1.md",
+   "bytes": 8695,
+   "sha256": "754bfca84340fa1296facd1bf241a0863d0405bcb8b52648cc935b3d7578b5bc",
+   "origin": "local"
+  },
+  {
    "path": "paper/cover_letter.md",
-   "bytes": 7513,
-   "sha256": "bfa03fa3e85776936878228cbb6342ebdd167cfbc646ddaf45eb37135b998018",
+   "bytes": 4300,
+   "sha256": "f1d31386427800826552576cb98c61969bb23f6c4fe0173c4147b47d36377375",
+   "origin": "local"
+  },
+  {
+   "path": "paper/cover_letter.pdf",
+   "bytes": 28561,
+   "sha256": "a3ff61c8395b707162a8ce02f7e759f8b3e27b1a69beb5de3a2ebbf3ed985981",
+   "origin": "local"
+  },
+  {
+   "path": "paper/cover_letter.tex",
+   "bytes": 4230,
+   "sha256": "6c14febe1dea5a43ed54ac12dee39cc87456769d039164c1c4ed00d4fac486b8",
    "origin": "local"
   },
   {
@@ -1731,14 +1761,14 @@
   },
   {
    "path": "paper/main.aux",
-   "bytes": 12573,
-   "sha256": "faf11579035c83c149856466683b86ee6bf81f7092afcb242696ba00af342652",
+   "bytes": 19516,
+   "sha256": "bfe1e3fb7bb9f84c61633801ecb0d95601d537fd3349dfe3fbd6f86a0c4cfbb0",
    "origin": "local"
   },
   {
    "path": "paper/main.bbl",
-   "bytes": 11830,
-   "sha256": "04b19f8148a83755aef1917017db6ff9cf34d568bd4b2f9a84a160359c685c83",
+   "bytes": 11779,
+   "sha256": "0d0df7564a1741057ac0c1ac518fccacca3cfb2fa22e9bbdfe90c9ee28bbcd69",
    "origin": "local"
   },
   {
@@ -1749,32 +1779,32 @@
   },
   {
    "path": "paper/main.log",
-   "bytes": 27367,
-   "sha256": "2b28202b6db10ce6a77a5367d1573faacc9102c1ffc37c5fc19606e1f90de760",
+   "bytes": 29071,
+   "sha256": "2336bd0e77bf450bf694b26946af32dbbc10b563d81e52b80abf038a2cdc4218",
    "origin": "local"
   },
   {
    "path": "paper/main.out",
-   "bytes": 2596,
-   "sha256": "b53bfacab832a9d1f727d92a8c43dfff8e588725071f9eeb71e2cdacf81269ba",
+   "bytes": 6221,
+   "sha256": "42d3682e98035c2602a4b92d344dbea83385bd1977d65ae95a0b9c5ab6e61f0b",
    "origin": "local"
   },
   {
    "path": "paper/main.pdf",
-   "bytes": 593443,
-   "sha256": "2621788e3dfd7ee7a9a5f814ba2e44554ed9fc970f1525023d690bf224a1978b",
+   "bytes": 531860,
+   "sha256": "8524a56d762357c0e3d354f8e06a92e8fe8331c2246e0c986780a62a261dc3d9",
    "origin": "local"
   },
   {
    "path": "paper/main.tex",
-   "bytes": 74206,
-   "sha256": "9683d686ecd16849727846edf27fd55038566c5f9651e08a23753fb750e9e678",
+   "bytes": 45232,
+   "sha256": "be09a66baaf812d26209af62fecfba594a52344c18c484048661600ae7d42051",
    "origin": "local"
   },
   {
    "path": "paper/refs.bib",
-   "bytes": 19628,
-   "sha256": "b9ecf04e1e1d569846c7ab9bb3be1fba53ab76efb1661580117938305d06fc63",
+   "bytes": 20359,
+   "sha256": "f7c2fa575e2fc443c402ce348606866dcb0ac03ed8560dd7a1fcb7569ece1002",
    "origin": "local"
   },
   {
@@ -1863,20 +1893,20 @@
   },
   {
    "path": "paper/supplement.log",
-   "bytes": 43348,
-   "sha256": "d1af5dc0e234ad0fdd6bbdccec8c31d4406072f930b4830e15cba3b59ff98917",
+   "bytes": 28641,
+   "sha256": "1161a698835d58c7994f75f90202a5536e4e3088382d6c83bc98e909450a640c",
    "origin": "local"
   },
   {
    "path": "paper/supplement.pdf",
-   "bytes": 194117,
-   "sha256": "91ecfaac9fcb8237cf01b348785b77bbb2fa8603f505bd840a8d5ca41ed45b87",
+   "bytes": 116941,
+   "sha256": "481c4cfd4ca88a461f394a1ab478fcebe30b5b2cae9e33f5e3c26a981fe3c010",
    "origin": "local"
   },
   {
    "path": "paper/supplement.tex",
-   "bytes": 64036,
-   "sha256": "1f2a0c37ac4dbe3a7c85974dbffa9b13364bcd36dd9792a0b72dfea285c669cf",
+   "bytes": 26397,
+   "sha256": "6aa65dd087ff4bfd5b900d3004fb098d93cb4633d02eec3a3bf8f7970e04ae23",
    "origin": "local"
   },
   {
@@ -2181,8 +2211,8 @@
   },
   {
    "path": "repro/build_review5_manifest.py",
-   "bytes": 15534,
-   "sha256": "980ea02793a07cfb0356c597e184f4cad9cb44e852829f285b401c02513172b0",
+   "bytes": 15744,
+   "sha256": "6c3cf046374a5ca2843bb289f61e6274980bd68dc6fbdb7c5dbcbcbf24f0665d",
    "origin": "local"
   },
   {
@@ -5334,6 +5364,7 @@
    "./venv2/bin/python repro/plot_review5_results.py",
    "cd paper && tectonic -X compile --keep-logs main.tex",
    "cd paper && tectonic -X compile --keep-logs supplement.tex",
+   "cd paper && tectonic -X compile --keep-logs cover_letter.tex",
    "python3 repro/build_review5_manifest.py --archive"
   ]
  },

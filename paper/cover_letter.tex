@@ -1,0 +1,80 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\begin{flushright}
+29 December 2026
+\end{flushright}
+
+\textbf{Cover letter --- IEEE Transactions on Image Processing}
+
+\textbf{Manuscript type:} Regular Paper
+
+\textbf{Title:} Quantifying Blur Preference in Diffusion Image Priors: Spectral Prediction and
+Failure Boundaries
+
+\textbf{Authors:} Bin Nong (corresponding author; \href{mailto:nongbin@tfswufe.edu.cn}{nongbin@tfswufe.edu.cn})
+and Jing Xu (\href{mailto:xujing@tfswufe.edu.cn}{xujing@tfswufe.edu.cn})
+
+\textbf{Affiliation for both authors:} Tianfu College of Southwestern University of Finance and
+Economics, Mianyang, China
+
+Dear Editors,
+
+We submit this manuscript as a Regular Paper to \emph{IEEE Transactions on Image Processing}.
+It presents a quantitative study of diffusion image priors rather than a new restoration
+network. We measure how the diffusion-marginal density of the same image changes under blur,
+predict this change for unseen spectral profiles, and identify conditions under which the
+prediction fails.
+
+\textbf{Contribution and significance.} Blurry high-density regions and maximum-a-posteriori
+pathologies have been established in prior work. Our contribution is a paired measurement in
+nats on a common spectral coordinate, a direct integrated-curve estimator, and a protocol that
+separates reference fitting, one-point calibration, model-selection validation, and frozen final
+testing. This turns a qualitative observation into falsifiable curve predictions rather than
+another demonstration of the sign of blur preference.
+
+All 800 low-noise image--kernel pairs measured on the 100 official BSDS test images have positive
+preference. For smooth positive arithmetic-mean curves, one-calibration prediction gives pooled
+relative root-mean-square errors of 1.466\% on four validation classes and 1.786\% on four
+separately frozen final-test shapes. Complete experiments on 100 BSDS and 100 class-balanced
+CIFAR-10 images use disjoint sets of 50 fitting and 50 test images. Held-out mean errors are
+1.968\% and 4.085\%; target-anchored cross-dataset exponent transfer gives 2.594\% and 4.004\%.
+An independent NCSN++/FFHQ-256 study supports sign and curve-prediction robustness within its
+training-distribution protocol.
+
+The applicability boundary is a central result. Eight direct nonnegative spatial point-spread
+functions produce 86.004\% pooled real-FFT error under the tested $63\times63$-kernel,
+$64\times64$-image circular-convolution conditions. We therefore claim conditional transport
+within the measured smooth zero-phase families, not a universal physical-blur law. Transition
+width and passband support are informative but incomplete shape descriptors, and score-path
+analysis explains why retained power alone cannot determine density preference.
+
+\textbf{Scope and supplementary material.} Blind deconvolution is used only to examine
+implications for an explicitly declared smoothed-prior objective. The experiments do not
+establish a global optimum, posterior operator bias, improved restoration quality, or superiority
+to traditional and learned recovery methods. Detailed estimator sensitivity, joint covariance,
+trace and solver audits, per-shape and alternative-split results, exact point-spread functions,
+optimisation settings, and correction records are supplied in the separate five-page supplement.
+
+\textbf{Reproducibility.} The current source, manuscript, raw measurements, and reproduction
+archive are publicly available at
+\url{https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.1}. Project versions
+are collected under \url{https://doi.org/10.5281/zenodo.24279313}. The archive includes 18,960
+new real-image/direct-PSF measurements, exact splits, 2000 full-pipeline bootstrap replicates,
+figure sources, input and operator hashes, model revisions, and reconstruction commands.
+
+Thank you for considering this manuscript.
+
+Sincerely,
+
+Bin Nong\\
+Tianfu College of Southwestern University of Finance and Economics\\
+Mianyang, China\\
+\href{mailto:nongbin@tfswufe.edu.cn}{nongbin@tfswufe.edu.cn}
+
+\end{document}

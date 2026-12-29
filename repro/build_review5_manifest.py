@@ -90,6 +90,7 @@ COMMANDS = {
         "./venv2/bin/python repro/plot_review5_results.py",
         "cd paper && tectonic -X compile --keep-logs main.tex",
         "cd paper && tectonic -X compile --keep-logs supplement.tex",
+        "cd paper && tectonic -X compile --keep-logs cover_letter.tex",
         "python3 repro/build_review5_manifest.py --archive",
     ],
 }
@@ -170,11 +171,14 @@ def main():
                 relative = os.path.relpath(path, PROJ)
                 if included(relative):
                     sources[relative] = ("local", path)
+    readme = os.path.join(PROJ, "README.md")
+    if os.path.isfile(readme):
+        sources["README.md"] = ("local", readme)
     for filename in ("01_bootstrap.sh", "01b_bootstrap_venv.sh", "02_fetch.sh",
                      "02b_fetch.sh", "03_setup_env.sh"):
         path = os.path.join(PROJ, "tools", filename)
         sources[os.path.relpath(path, PROJ)] = ("local", path)
-    for required in ["results/review5_physical_kernels_probes.pt",
+    for required in ["README.md", "results/review5_physical_kernels_probes.pt",
                      "results/review5_physical_kernels_operators.npz",
                      "results/review5_bsds_scaling_probes.pt",
                      "results/review5_cifar10_scaling_probes.pt",
@@ -201,10 +205,10 @@ def main():
         entry["origin"] = origin
         records.append(entry)
     manifest = {
-        "version": "v2.0.0",
-        "release": "https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.0",
+        "version": "v2.0.1",
+        "release": "https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.1",
         "immutable_release": None,
-        "release_status": "public versioned GitHub release v2.0.0; archive-preservation metadata are recorded separately",
+        "release_status": "public versioned GitHub release v2.0.1; archive-preservation metadata are recorded separately",
         "baseline": "review2_reproducibility.zip; every baseline entry is hash-verified before merging",
         "file_count": len(records), "total_bytes": sum(entry["bytes"] for entry in records),
         "files": records, "commands": COMMANDS,

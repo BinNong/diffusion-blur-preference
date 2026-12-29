@@ -398,121 +398,121 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (supplement.aux)
 \openout1 = `supplement.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-0.
+1.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 20.
+(Font)              using `TU/ptm/bx/n' instead on input line 21.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/it' undefined
-(Font)              using `TU/ptm/bx/it' instead on input line 20.
+(Font)              using `TU/ptm/bx/it' instead on input line 21.
 
 -- Lines per column: 58 (exact).
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Info: Redefining \microtypecontext on input line 20.
-Package microtype Info: Applying patch `item' on input line 20.
-Package microtype Info: Applying patch `toc' on input line 20.
-Package microtype Info: Applying patch `eqnum' on input line 20.
-Package microtype Info: Applying patch `footnote' on input line 20.
+LaTeX Info: Redefining \microtypecontext on input line 21.
+Package microtype Info: Applying patch `item' on input line 21.
+Package microtype Info: Applying patch `toc' on input line 21.
+Package microtype Info: Applying patch `eqnum' on input line 21.
+Package microtype Info: Applying patch `footnote' on input line 21.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -525,7 +525,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ptm' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 20.
+Package hyperref Info: Link coloring OFF on input line 21.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -535,9 +535,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count303
 )
-LaTeX Info: Redefining \ref on input line 20.
-LaTeX Info: Redefining \pageref on input line 20.
-LaTeX Info: Redefining \nameref on input line 20.
+LaTeX Info: Redefining \ref on input line 21.
+LaTeX Info: Redefining \pageref on input line 21.
+LaTeX Info: Redefining \nameref on input line 21.
  (supplement.out) (supplement.out)
 \@outlinefile=\write3
 \openout3 = `supplement.out'.
@@ -545,777 +545,277 @@ LaTeX Info: Redefining \nameref on input line 20.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/m/sc' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 27.
+(Font)              using `TU/ptm/m/n' instead on input line 32.
 
 (mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 31.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 31.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-Underfull \hbox (badness 2142) in paragraph at lines 84--91
-\TU/ptm/bx/it/10 nats RMSE $\OT1/cmr/m/n/10 39\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
- 342$\TU/ptm/bx/it/10 ; this smaller number does not
- []
+LaTeX Font Info:    Trying to load font information for TU+pcr on input line 79
+.
+LaTeX Font Info:    No file TUpcr.fd. on input line 79.
 
-
-Underfull \hbox (badness 2359) in paragraph at lines 98--105
-[]\TU/ptm/bx/it/10 For completeness, the original degree-3–6 polyno-
- []
-
-LaTeX Font Info:    Trying to load font information for TU+pcr on input line 11
-5.
-LaTeX Font Info:    No file TUpcr.fd. on input line 115.
 
 LaTeX Font Warning: Font shape `TU/pcr/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 115.
+(Font)              using `TU/lmr/m/n' instead on input line 79.
 
 (mt-LatinModernRoman.cfg
 File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
 ern Roman (RS)
 )
-Underfull \hbox (badness 3271) in paragraph at lines 107--116
-[]\TU/ptm/bx/it/10 The direct estimator was also rerun with $\OML/cmm/m/it/10 u
-[]$
- []
-
-
-Underfull \hbox (badness 4366) in paragraph at lines 107--116
-\TU/ptm/bx/it/10 on identical stored measurements. Its three-family
- []
-
-
-Underfull \hbox (badness 2772) in paragraph at lines 107--116
-\TU/ptm/bx/it/10 parameter vector is $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1
-/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 748833\OML/cmm/m/it/10 ; \OMS/cm
-sy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 454337\OML/cmm/
-m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 537786)$\TU/ptm/bx
-/it/10 ,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--116
-\TU/ptm/bx/it/10 with log RMSE $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n
-/10 018899$\TU/ptm/bx/it/10 , compared with
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--116
-\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 757860\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm
-/m/it/10 :\OT1/cmr/m/n/10 502125\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 566189)$ \TU/ptm/bx/it/10 and $\OT1/cmr/m/n/10 0\OML/cmm
-/m/it/10 :\OT1/cmr/m/n/10 018694$ \TU/ptm/bx/it/10 on
- []
-
-
-Underfull \hbox (badness 4686) in paragraph at lines 107--116
-\TU/ptm/bx/it/10 the rFFT grid. The corresponding seven-reference
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--116
-\TU/ptm/bx/it/10 vectors are $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n
-/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 622736\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/1
-0 ^^@\OT1/cmr/m/n/10 5\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 437075\OML/cmm/m/it/10 
-; \OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 727486)$ \TU/ptm/bx/it/10 
-and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--116
-\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 637923\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 5\OML/cmm
-/m/it/10 :\OT1/cmr/m/n/10 510164\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 2\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 772489)$\TU/ptm/bx/it/10 . Calibration retains
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [1
-
-
-]
-Underfull \hbox (badness 10000) in paragraph at lines 165--177
-[]\TU/ptm/bx/it/10 For $\OML/cmm/m/it/10 e[] \OT1/cmr/m/n/10 = [] \OMS/cmsy/m/n
-/10 ^^@ []$\TU/ptm/bx/it/10 , we report $[] \OT1/cmr/m/n/10 =
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 165--177
-\OML/cmm/m/it/10 N[] [][] \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 e[]\OMS/cmsy/m/n/1
-0 j$\TU/ptm/bx/it/10 , $[] \OT1/cmr/m/n/10 = []$\TU/ptm/bx/it/10 , relative
- []
-
-
-Underfull \hbox (badness 4366) in paragraph at lines 165--177
-\TU/ptm/bx/it/10 RMSE $\OT1/cmr/m/n/10 = []$\TU/ptm/bx/it/10 , median $\OMS/cms
-y/m/n/10 j\OML/cmm/m/it/10 e[]=[]\OMS/cmsy/m/n/10 j$\TU/ptm/bx/it/10 , and
- []
-
-
-Underfull \hbox (badness 1360) in paragraph at lines 165--177
-[] [] \OT1/cmr/m/n/10 = []$\TU/ptm/bx/it/10 . Pooling is over
- []
-
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 1377) in paragraph at lines 178--181
-\TU/pcr/m/n/10 sults/review3_scaling_law.json; the figure’s numerical
+Underfull \hbox (badness 1584) in paragraph at lines 71--81
+\TU/pcr/m/n/10 anchor determines the intercept. Physical and new-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 208--211
-[]\TU/pcr/m/n/10 The intervals quantify image sampling only.
+Underfull \hbox (badness 1688) in paragraph at lines 71--81
+\TU/pcr/m/n/10 not independent final tests. The frozen R4 shapes
  []
 
 
-Underfull \hbox (badness 2894) in paragraph at lines 208--211
-\TU/pcr/m/n/10 They do not sample new shape families and do
+Underfull \hbox (badness 5274) in paragraph at lines 71--81
+\TU/pcr/m/n/10 are $[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^Y []\OT1/cmr/m/n/10 (
+\OML/cmm/m/it/10 r=r[]; \OT1/cmr/m/n/10 1)\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 2)[
+]$\TU/pcr/m/n/10 , $[]\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OML/cmm/m/it/10 r=r
+[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 (1 + (\OML/cmm/m/it/10 r=r
+[]\OT1/cmr/m/n/10 )[])$\TU/pcr/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 5359) in paragraph at lines 208--211
-\TU/pcr/m/n/10 not include solver or estimator-choice uncertainty.
+Underfull \hbox (badness 1533) in paragraph at lines 71--81
+[]\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 ([](\OML/cmm/m/it/10 r=r
+[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 1))$\TU/pcr/m/n/10 , a
+nd $\OT1/cmr/m/n/10 1 \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 z[]\OT1/cmr/m/n/10 
+(10 \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 15\OML/cmm/m/it/10 z \OT1/cmr/m/n/10 +
+ 6\OML/cmm/m/it/10 z[]\OT1/cmr/m/n/10 )$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 208--211
-\TU/pcr/m/n/10 Sources: results/review4_final_test.json and re-
+Underfull \hbox (badness 4899) in paragraph at lines 71--81
+\TU/pcr/m/n/10 with $\OML/cmm/m/it/10 z \OT1/cmr/m/n/10 = [](\OML/cmm/m/it/10 r
+=r[]; \OT1/cmr/m/n/10 1)$\TU/pcr/m/n/10 . Their per-shape relative
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 233--236
-\TU/pcr/m/n/10 Marginal 95% percentile intervals are
+Underfull \hbox (badness 10000) in paragraph at lines 71--81
+\TU/pcr/m/n/10 whole-image bootstrap intervals are $\OT1/cmr/m/n/10 [1\OML/cmm/
+m/it/10 :\OT1/cmr/m/n/10 213\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 2\OML/cmm/m/it/1
+0 :\OT1/cmr/m/n/10 409]$\TU/pcr/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 233--236
-\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 771193\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm
-/m/it/10 :\OT1/cmr/m/n/10 744764]$\TU/pcr/m/n/10 , $\OT1/cmr/m/n/10 [\OMS/cmsy/
-m/n/10 ^^@\OT1/cmr/m/n/10 8\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 040723\OML/cmm/m/i
-t/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 9
-91493]$\TU/pcr/m/n/10 , and
+Underfull \hbox (badness 10000) in paragraph at lines 71--81
+\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 931\OML/cmm/m/it/10 ; \OT1/
+cmr/m/n/10 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 548]$\TU/pcr/m/n/10 , $\OT1/cmr/m
+/n/10 [1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 418\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10
+ 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 669]$\TU/pcr/m/n/10 , and $\OT1/cmr/m/n/10 
+[1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 302\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 2\OML
+/cmm/m/it/10 :\OT1/cmr/m/n/10 464]%$\TU/pcr/m/n/10 .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 71--81
+\TU/pcr/m/n/10 Sources: results/review3_scaling_law.json and re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 124--131
+\TU/pcr/m/n/10 in the order $\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 b[]; A; q\OT1/cm
+r/m/n/10 )$\TU/pcr/m/n/10 . Correlations are
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 124--131
+[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^T \OT1/cmr/m/n/10 7\OML/cmm/m/it/10 :\OT
+1/cmr/m/n/10 814728$ \TU/pcr/m/n/10 is only a joint large-sample
+ []
+
+
+Underfull \hbox (badness 6526) in paragraph at lines 124--131
+\TU/pcr/m/n/10 normal approximation. It excludes estimator and
+ []
+
+
+Underfull \hbox (badness 6032) in paragraph at lines 124--131
+\TU/pcr/m/n/10 numerical uncertainty; all draws are retained in
+ []
+
+[1
+
+
+]
+Underfull \hbox (badness 3579) in paragraph at lines 142--153
+\TU/pcr/m/n/10 512-step RK4 changes those mean parameters by
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 154--158
+[]\TU/pcr/m/n/10 A four-probe BSDS audit uses images
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--203
+[]\TU/ptm/m/sc/10 The native NCSN++/FFHQ-256
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--203
+\TU/ptm/m/sc/10 VE check uses Diffusers revision
+ []
+
+
+Underfull \hbox (badness 2951) in paragraph at lines 192--203
+\TU/ptm/m/sc/10 3a2a14b6226883d6ce5458738898d989dcc343eb, 100 real
+ []
+
+
+Underfull \hbox (badness 4518) in paragraph at lines 192--203
+\TU/ptm/m/sc/10 intervals $\OT1/cmr/m/n/10 [363374\OML/cmm/m/it/10 :\OT1/cmr/m/
+n/10 23\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 368890\OML/cmm/m/it/10 :\OT1/cmr/m/n/
+10 26]$\TU/ptm/m/sc/10 , $\OT1/cmr/m/n/10 [355192\OML/cmm/m/it/10 :\OT1/cmr/m/n
+/10 86\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 360746\OML/cmm/m/it/10 :\OT1/cmr/m/n/1
+0 27]$\TU/ptm/m/sc/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--203
+\TU/ptm/m/sc/10 and $\OT1/cmr/m/n/10 [332530\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1
+6\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 338269\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 49]
+$\TU/ptm/m/sc/10 . Its 18000-row scaling
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 192--203
+\TU/ptm/m/sc/10 fits are $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 
+0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 717680\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^
+@\OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 129636\OML/cmm/m/it/10 ; \O
+T1/cmr/m/n/10 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 053333)$ \TU/ptm/m/sc/10 and
+ []
+
+
+Underfull \hbox (badness 3579) in paragraph at lines 192--203
+\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 709817\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm
+/m/it/10 :\OT1/cmr/m/n/10 067923\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/
+it/10 :\OT1/cmr/m/n/10 025739)$ \TU/ptm/m/sc/10 at $\OML/cmm/m/it/10 ^^[ \OT1/c
+mr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 01\OML/cmm/m/it/10 =\OT1/cmr/m/n
+/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 20$\TU/ptm/m/sc/10 ,
+ []
+
+
+Underfull \hbox (badness 7540) in paragraph at lines 192--203
+\TU/ptm/m/sc/10 Sources: results/score_sde_ffhq100_analysis.json and
+ []
+
+
+Underfull \hbox (badness 2020) in paragraph at lines 204--209
+[]\TU/ptm/m/sc/10 EDM/FFHQ versus EDM/AFHQv2 generated-pool
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 211--217
+[]\TU/ptm/m/sc/10 The primary split was frozen with de-
+ []
+
+
+Underfull \hbox (badness 2197) in paragraph at lines 211--217
+\TU/ptm/m/sc/10 contains 6600 complete rows. Fitting images alone
  []
 
 [2]
 File: fig_operator_construction.pdf Graphic file (type pdf)
 <use fig_operator_construction.pdf>
 
-Underfull \hbox (badness 6658) in paragraph at lines 323--328
-\TU/ptm/m/sc/10 Eight averaged Gaussian probes differ from the
+Underfull \hbox (badness 1454) in paragraph at lines 386--394
+[]\TU/ptm/m/sc/10 A post-measurement implementation correction ex-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 323--328
-\TU/ptm/m/sc/10 DOP853 reference by $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/
-cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 00283\OML/cmm/m/it/10 ; \OT1/cmr/
-m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 03031\OML/cmm/m/it/10 ; \OMS/cmsy/m/n
-/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 00533)$\TU/ptm/m/sc/1
-0 .
+Underfull \hbox (badness 1824) in paragraph at lines 386--394
+\TU/ptm/m/sc/10 ponentiates the interpolated log full-grid coordinate
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 323--328
-\TU/ptm/m/sc/10 These are numerical variability summaries, not
+Underfull \hbox (badness 5064) in paragraph at lines 386--394
+\TU/ptm/m/sc/10 Corrected rFFT/full pooled direct-PSF errors are
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 323--328
-\TU/ptm/m/sc/10 joint confidence intervals over images, probes
+Underfull \hbox (badness 1803) in paragraph at lines 430--438
+[]\TU/ptm/m/sc/10 Category-CV fits one affine $[] \OMS/cmsy/m/n/10 M$ \TU/ptm/m
+/sc/10 model on all
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 323--328
-\TU/ptm/m/sc/10 and solvers. Sources: results/ode_closure.json and
+Underfull \hbox (badness 3168) in paragraph at lines 430--438
+\TU/ptm/m/sc/10 placement changes $\OMS/cmsy/m/n/10 M$ \TU/ptm/m/sc/10 by $\OT1
+/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 47\OMS/cmsy/m/n/10 ^^B$\TU/ptm/m
+/sc/10 , while $\OML/cmm/m/it/10 tw[]$ \TU/ptm/m/sc/10 pre-
  []
 
-[3]
-Underfull \hbox (badness 10000) in paragraph at lines 357--365
-[]\TU/ptm/m/sc/10 The two-checkpoint EDM/AFHQv2 comparison
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 367--381
-[]\TU/ptm/m/sc/10 The independent model is google/ncsnpp-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 367--381
-\TU/ptm/m/sc/10 ffhq-256 at Diffusers revision 3a2a14b6226883d6
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 367--381
-\TU/ptm/m/sc/10 ce5458738898d989dcc343eb; the weight SHA-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 367--381
-\TU/ptm/m/sc/10 256 is 086d81c850a2470b8049ba38f922b23b43b0c9
- []
-
-
-Underfull \hbox (badness 2717) in paragraph at lines 367--381
-\TU/ptm/m/sc/10 c78810fdef5a9644abf524f535. It uses the official VE
- []
-
-
-Underfull \hbox (badness 2547) in paragraph at lines 367--381
-\OT1/cmr/m/n/10 [355192\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 86\OML/cmm/m/it/10 ; \
-OT1/cmr/m/n/10 360746\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 27]$\TU/ptm/m/sc/10 , an
-d $\OT1/cmr/m/n/10 [332530\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 16\OML/cmm/m/it/10 
-; \OT1/cmr/m/n/10 338269\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 49]$\TU/ptm/m/sc/10 .
- No
- []
-
-
-Underfull \hbox (badness 3333) in paragraph at lines 367--381
-\TU/ptm/m/sc/10 tested noise. Sources: results/score_sde_ffhq100.json,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 367--381
-\TU/ptm/m/sc/10 results/score_sde_ffhq100_analysis.json, and re-
- []
-
-
-Underfull \hbox (badness 4995) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 operators per shape, 100 images and two noise
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 levels, giving 18000 finite rows. The one-power
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 model and train/validation/test split are fixed
- []
-
-
-Underfull \hbox (badness 3635) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 before measurement. At $\OML/cmm/m/it/10 ^^[ \OT1/cmr/m/n/10 = 
-0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 01\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 0\OML/cm
-m/m/it/10 :\OT1/cmr/m/n/10 20$\TU/ptm/m/sc/10 , training
- []
-
-
-Underfull \hbox (badness 4316) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 fits are respectively $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT
-1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 717680\OML/cmm/m/it/10 ; \OMS/c
-msy/m/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 129636\OML/cmm
-/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 053333)$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 and $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML
-/cmm/m/it/10 :\OT1/cmr/m/n/10 709817\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1
-/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 067923\OML/cmm/m/it/10 ; \OT1/cm
-r/m/n/10 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 025739)$\TU/ptm/m/sc/10 , with log
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 RMSE $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 007598
-\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 007649$\TU
-/ptm/m/sc/10 . The fitted exponent
- []
-
-
-Underfull \hbox (badness 4872) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 is nonincreasing throughout the declared grid at
- []
-
-
-Underfull \hbox (badness 6063) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 both levels. Validation pooled relative RMSE is
- []
-
-
-Underfull \hbox (badness 3396) in paragraph at lines 382--394
-\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 189%\OML/cmm/m/it/10 =\OT1/c
-mr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 124%$\TU/ptm/m/sc/10 ; final-test 
-pooled relative RMSE is
- []
-
-
-Underfull \hbox (badness 1831) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 drift is $\OT1/cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0
-07863\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 0617
-14\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT
-1/cmr/m/n/10 027594)$\TU/ptm/m/sc/10 . These values
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 establish cross-model qualitative and predictive
- []
-
-
-Underfull \hbox (badness 4108) in paragraph at lines 382--394
-\TU/ptm/m/sc/10 not identical parameters or a controlled-resolution
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 395--403
-[]\TU/ptm/m/sc/10 The BSDS trace audit selects images
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 395--403
-\OT1/cmr/m/n/10 [93\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 43\OML/cmm/m/it/10 ; \OT1
-/cmr/m/n/10 54\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 85\OML/cmm/m/it/10 ; \OT1/cmr/
-m/n/10 28\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 40\OML/cmm/m/it/10 ; \OT1/cmr/m/n/1
-0 1\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 32]$ \TU/ptm/m/sc/10 using torch.randperm
-(100)
- []
-
-
-Underfull \hbox (badness 2277) in paragraph at lines 395--403
-\TU/ptm/m/sc/10 with seed 20261124. Four independent probes give
- []
-
-
-Underfull \hbox (badness 1571) in paragraph at lines 395--403
-\TU/ptm/m/sc/10 Two of 96 cells change sign: image 28, Gaussian1
- []
-
-
-Underfull \hbox (badness 2126) in paragraph at lines 395--403
-\TU/ptm/m/sc/10 has repeat values $\OT1/cmr/m/n/10 54\OML/cmm/m/it/10 :\OT1/cmr
-/m/n/10 42\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it
-/10 :\OT1/cmr/m/n/10 83\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 27\OML/cmm/m/it/10 :\
-OT1/cmr/m/n/10 63\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 40\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 92$\TU/ptm/m/sc/10 ; Defocus1
- []
-
-
-Underfull \hbox (badness 5105) in paragraph at lines 395--403
-\TU/ptm/m/sc/10 has $\OT1/cmr/m/n/10 40\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 52\OML
-/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 17\OML/cmm/m/it/10 :\OT1/cmr
-/m/n/10 98\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 13\OML/cmm/m/it/10 :\OT1/cmr/m/n/1
-0 62\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 26\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 30$\
-TU/ptm/m/sc/10 . No sign flip occurs
- []
-
-
-Underfull \hbox (badness 2343) in paragraph at lines 395--403
-\TU/ptm/m/sc/10 guarantees. Sources: results/review4_bsds_probes.json
- []
-
-
-Underfull \vbox (badness 6268) has occurred while \output is active []
-
- [4]
-Underfull \hbox (badness 5908) in paragraph at lines 483--491
-\TU/ptm/m/sc/10 Passband and stopband fractions are respectively
- []
-
-
-Underfull \hbox (badness 5741) in paragraph at lines 483--491
-\OMS/cmsy/m/n/10 h\OT1/cmr/bx/n/10 1\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 r[] \OMS/
-cmsy/m/n/10 ^^U \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 99]\OMS/cmsy
-/m/n/10 i[]$ \TU/ptm/m/sc/10 and $\OMS/cmsy/m/n/10 h\OT1/cmr/bx/n/10 1\OT1/cmr/
-m/n/10 [\OML/cmm/m/it/10 r[] \OMS/cmsy/m/n/10 ^^T \OT1/cmr/m/n/10 0\OML/cmm/m/i
-t/10 :\OT1/cmr/m/n/10 01]\OMS/cmsy/m/n/10 i[]$\TU/ptm/m/sc/10 . These
- []
-
-
-Underfull \hbox (badness 5548) in paragraph at lines 483--491
-\TU/ptm/m/sc/10 definitions match repro/hunt_descriptor.py and re-
- []
-
-[5]
-Underfull \hbox (badness 1616) in paragraph at lines 545--552
-[]\TU/ptm/m/sc/10 For the controlled low-pass/high-pass/band-pass B
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 The rFFT/full-grid fitting-half parameter vectors
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 are respectively $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr
-/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 664185\OML/cmm/m/it/10 ; \OMS/cmsy/m
-/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 119444\OML/cmm/m/it
-/10 ; \OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 960306)$\TU/ptm/m/sc/1
-0 /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 649871\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 6\OML/cmm
-/m/it/10 :\OT1/cmr/m/n/10 040076\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 2\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 916875)$ \TU/ptm/m/sc/10 on BSDS
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 and $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML
-/cmm/m/it/10 :\OT1/cmr/m/n/10 635699\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1
-/cmr/m/n/10 5\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 931998\OML/cmm/m/it/10 ; \OT1/cm
-r/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 878355)$\TU/ptm/m/sc/10 /
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
-r/m/n/10 621798\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 5\OML/cmm
-/m/it/10 :\OT1/cmr/m/n/10 853134\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 2\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 835703)$ \TU/ptm/m/sc/10 on CIFAR-10. All
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 fits converge with positive finite fitting means.
- []
-
-
-Underfull \hbox (badness 6380) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 Both coordinate systems use the same operator
- []
-
-
-Underfull \hbox (badness 1668) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 rows and the same exact rFFT-$\OML/cmm/m/it/10 u[] \OT1/cmr/m/n
-/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 4$ \TU/ptm/m/sc/10 anchor.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 Table []S5[] gives every primary per-shape result,
- []
-
-
-Underfull \hbox (badness 5548) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 including shapes used to estimate the exponent;
- []
-
-
-Underfull \hbox (badness 3646) in paragraph at lines 556--568
-\TU/ptm/m/sc/10 their evaluation images remain held out. Sources:
- []
-
-[6]
-Underfull \hbox (badness 10000) in paragraph at lines 721--731
-[]\TU/ptm/m/sc/10 All direct PSFs are constructed on $\OMS/cmsy/m/n/10 G \OT1/c
-mr/m/n/10 =
- []
-
-[7]
-Underfull \hbox (badness 10000) in paragraph at lines 805--805
-[]|\TU/ptm/bx/it/7 Exponential-
- []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 807--807
-[]|\TU/ptm/bx/it/7 Compact
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 887--896
-[]\TU/ptm/m/sc/10 The exact constructions and audits are in
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 887--896
-\TU/ptm/m/sc/10 repro/review5_operators.py; raw measurements,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 887--896
-\TU/ptm/m/sc/10 per-shape errors and category-fold outputs are
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 887--896
-\TU/ptm/m/sc/10 in results/review5_physical_kernels.json and re-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 887--896
-\TU/ptm/m/sc/10 sults/review5_physical_analysis.json. The latter is
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 887--896
-\TU/ptm/m/sc/10 description alone. The independent CPU guard
- []
-
-
-Underfull \hbox (badness 1874) in paragraph at lines 887--896
-\TU/ptm/m/sc/10 spatial-versus-FFT circular-convolution discrepancy is
- []
-
-[8]
-File: fig_overblur_terms.pdf Graphic file (type pdf)
-<use fig_overblur_terms.pdf>
-
-Underfull \hbox (badness 1681) in paragraph at lines 962--968
-[]\TU/ptm/m/sc/10 Relative to the true-strength grid point, selected
- []
-
-[9] [10]
-Underfull \hbox (badness 10000) in paragraph at lines 1040--1051
-[]\TU/ptm/m/sc/10 The 13 original scripts enumerated by the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1040--1051
-\TU/ptm/m/sc/10 pre-fix audit in repro/sweep_evidence4.py are:
- []
-
-
-Underfull \hbox (badness 4673) in paragraph at lines 1040--1051
-\TU/ptm/m/sc/10 check_baseline, check_tdependence, diag_gauss_bias,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1040--1051
-\TU/ptm/m/sc/10 diag_phaseC, diag_theta0, evidence_scale, evi-
- []
-
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 1054.
-See the caption package documentation for explanation.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1060--1060
-[]|\TU/ptm/bx/it/7 Experiment
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1063--1065
-\TU/ptm/bx/it/7 with library Gaussian;
- []
-
-
-Underfull \hbox (badness 2213) in paragraph at lines 1063--1065
-\TU/ptm/bx/it/7 corrected value $\OT1/cmr/m/n/7 31965\OML/cmm/m/it/7 :\OT1/cmr/
-m/n/7 8$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1065--1065
-[]|\TU/ptm/bx/it/7 Clean/noisy-
- []
-
-
-Underfull \hbox (badness 2573) in paragraph at lines 1065--1065
-\TU/ptm/bx/it/7 pair sign and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1066--1068
-[]|\TU/ptm/bx/it/7 Corrected sign and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1066--1068
-\TU/ptm/bx/it/7 ordering outcomes
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1066--1068
-\TU/ptm/bx/it/7 retained; threshold-
- []
-
-
-Underfull \hbox (badness 3657) in paragraph at lines 1066--1068
-\TU/ptm/bx/it/7 dependent check is 75
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1068--1068
-[]|\TU/ptm/bx/it/7 Phase-C PnP
- []
-
-
-Underfull \hbox (badness 4403) in paragraph at lines 1068--1069
-\TU/ptm/bx/it/7 kernel factor changed
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1069--1071
-[]|\TU/ptm/bx/it/7 Main twenty-image
- []
-
-
-Underfull \hbox (badness 3815) in paragraph at lines 1069--1071
-\TU/ptm/bx/it/7 study and later multi-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1069--1071
-\TU/ptm/bx/it/7 kernel/real pilots use
- []
-
-
-Underfull \hbox (badness 1472) in paragraph at lines 1069--1071
-\TU/ptm/bx/it/7 corrected measurements;
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1069--1071
-\TU/ptm/bx/it/7 no universal direction
- []
-
-
-Underfull \hbox (badness 6094) in paragraph at lines 1071--1071
-[]|\TU/ptm/bx/it/7 Phase-D spec-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1071--1071
-\TU/ptm/bx/it/7 tral/variance
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1072--1074
-[]|\TU/ptm/bx/it/7 Corrected comparisons
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1072--1074
-\TU/ptm/bx/it/7 retired reduced-grid
- []
-
-
-Underfull \hbox (badness 2418) in paragraph at lines 1072--1074
-\TU/ptm/bx/it/7 approximations are not
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
-[]|\TU/ptm/bx/it/7 Zero-phase
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
-\TU/ptm/bx/it/7 scaling gates
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1074
-\TU/ptm/bx/it/7 and library-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1074--1075
-\TU/ptm/bx/it/7 handwritten Gaussian
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1075--1077
-[]|\TU/ptm/bx/it/7 Main spectral law
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1075--1077
-\TU/ptm/bx/it/7 construction is
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1075--1077
-\TU/ptm/bx/it/7 outside this bug’s
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1075--1077
-\TU/ptm/bx/it/7 implementation checks
+Underfull \hbox (badness 1817) in paragraph at lines 430--438
+\TU/ptm/m/sc/10 Sources: results/review5_shape_statistics.json and re-
  []
-
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 1085.
-See the caption package documentation for explanation.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1111--1119
-[]\TU/ptm/m/sc/10 Current physical guards in re-
- []
-
-
-Underfull \hbox (badness 3514) in paragraph at lines 1111--1119
-\TU/ptm/m/sc/10 kernels and 69 raw synthetic rows: normalisation,
- []
-
 
-Underfull \hbox (badness 10000) in paragraph at lines 1111--1119
-\TU/ptm/m/sc/10 symmetry, conjugate-complete coordinates, circular
+[3] [4]
+Underfull \hbox (badness 3965) in paragraph at lines 468--478
+\TU/ptm/m/sc/10 The main Gaussian grid has 21 strengths $\OML/cmm/m/it/10 ^^R \
+OMS/cmsy/m/n/10 2
  []
 
 
-Underfull \hbox (badness 6725) in paragraph at lines 1111--1119
-\TU/ptm/m/sc/10 filtering, and Parseval consistency. The corrected
+Underfull \hbox (badness 10000) in paragraph at lines 507--514
+\TU/ptm/m/sc/10 hashes, PSF guards, input provenance, model
  []
 
 
-Underfull \hbox (badness 2726) in paragraph at lines 1120--1126
-\TU/ptm/m/sc/10 They use stored measurements and do not rerun
+Underfull \hbox (badness 2591) in paragraph at lines 507--514
+\TU/ptm/m/sc/10 revisions, and ZIP CRCs. The current manuscript
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1120--1126
+Underfull \hbox (badness 10000) in paragraph at lines 507--514
 []$[][][][][] [] [] [] [][][][][][] [] [][][] [] [][][][][][][] [] [][][][][][]
 [][][][][][][][][][][][][][][][][][][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1127--1132
-[]\TU/ptm/m/sc/10 The current reproduction package uses
+Underfull \hbox (badness 10000) in paragraph at lines 507--514
+\TU/ptm/m/sc/10 python3 repro/build_review5_manifest.py –archive.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1127--1132
-\TU/ptm/m/sc/10 results/review5_repro_manifest.json and re-
+Underfull \hbox (badness 3590) in paragraph at lines 507--514
+\TU/ptm/m/sc/10 Integrity checks are not independent reproduction;
  []
 
-
-Underfull \hbox (badness 7963) in paragraph at lines 1127--1132
-\TU/ptm/m/sc/10 sults/review5_environment.txt, with the new real-
- []
-
-
-Underfull \hbox (badness 5592) in paragraph at lines 1127--1132
-\TU/ptm/m/sc/10 figures, and correction audits. Strict JSON, per-
- []
-
-(supplement.bbl
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [11])
-[12
+[5
 
 ] (supplement.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `supplement.out' has not changed.
-(rerunfilecheck)             Checksum: 0F2AA49FB63D49D2E1307B8013AF51A1;7724.
+(rerunfilecheck)             Checksum: 594FAB90D77C39CC2BD266946FD42658;3178.
  )
-Output written on supplement.xdv (12 pages, 497068 bytes).
+Output written on supplement.xdv (5 pages, 198468 bytes).

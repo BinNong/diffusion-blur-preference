@@ -553,136 +553,152 @@ Underfull \hbox (badness 1460) in paragraph at lines 32--32
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
 (Font)              using `TU/ptm/bx/n' instead on input line 33.
 
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 56.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/m/sc' undefined
+(Font)              using `TU/ptm/m/n' instead on input line 60.
+
 (mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 73.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 73.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-)
-
-LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 61.
-
-
-LaTeX Font Warning: Font shape `TU/ptm/m/sc' undefined
-(Font)              using `TU/ptm/m/n' instead on input line 66.
-
-
-Underfull \hbox (badness 2173) in paragraph at lines 113--119
-\TU/ptm/bx/it/10 and image-holdout protocols. Each shape con-
- []
-
-[1
+) [1
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 123--127
-\TU/ptm/bx/it/10 deconvolution analysis. We distinguish the
- []
-
-
-Underfull \hbox (badness 2197) in paragraph at lines 123--127
-\TU/ptm/bx/it/10 smoothed-prior surrogate from the clean-image
- []
-
-
-Underfull \hbox (badness 2538) in paragraph at lines 123--127
-\TU/ptm/bx/it/10 posterior, PnP fixed points from profile-MAP
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 204--210
+Underfull \hbox (badness 10000) in paragraph at lines 159--167
 []\TU/ptm/m/sc/10 Let $\OML/cmm/m/it/10 q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 z\
 OT1/cmr/m/n/10 ) = \OMS/cmsy/m/n/10 ^^@ [] \OML/cmm/m/it/10 p[]\OT1/cmr/m/n/10 
-(\OML/cmm/m/it/10 z\OT1/cmr/m/n/10 )$\TU/ptm/m/sc/10 , with $\OML/cmm/m/it/10 p
-[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 ) =
+(\OML/cmm/m/it/10 z\OT1/cmr/m/n/10 )$\TU/ptm/m/sc/10 , where $\OML/cmm/m/it/10 
+p[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x\OT1/cmr/m/n/10 ) =
  []
 
-LaTeX Font Info:    Trying to load font information for TU+pcr on input line 25
-2.
-LaTeX Font Info:    No file TUpcr.fd. on input line 252.
+
+Underfull \hbox (badness 1460) in paragraph at lines 159--167
+\TU/ptm/m/sc/10 added again. The Supplementary Material gives its
+ []
+
+LaTeX Font Info:    Trying to load font information for TU+pcr on input line 18
+7.
+LaTeX Font Info:    No file TUpcr.fd. on input line 187.
 
 LaTeX Font Warning: Font shape `TU/pcr/m/n' undefined
-(Font)              using `TU/lmr/m/n' instead on input line 252.
+(Font)              using `TU/lmr/m/n' instead on input line 187.
 
 (mt-LatinModernRoman.cfg
 File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
 ern Roman (RS)
-) [2]
+)
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+
+Underfull \hbox (badness 1472) in paragraph at lines 191--199
+[]\TU/pcr/m/n/10 Log-densities are probability-flow ODE evaluations
+ []
+
+
+Underfull \hbox (badness 3503) in paragraph at lines 191--199
+\TU/pcr/m/n/10 of edm-ffhq-64x64-uncond-vp [[]] using a Skilling–
+ []
+
 File: fig_protocol.pdf Graphic file (type pdf)
 <use fig_protocol.pdf>
+
+Underfull \hbox (badness 5260) in paragraph at lines 252--258
+[]\TU/pcr/m/n/10 Thirty-two independent trace pairs at one im-
+ []
+
+[2]
 File: fig_phenomenon.pdf Graphic file (type pdf)
 <use fig_phenomenon.pdf>
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 374.
+(Font)              using `TU/ptm/bx/n' instead on input line 275.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 374.
+(Font)              using `TU/ptm/bx/n' instead on input line 275.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 374.
+(Font)              using `TU/ptm/bx/n' instead on input line 275.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 374.
+(Font)              using `TU/ptm/bx/n' instead on input line 275.
 
+File: fig_real_bsds.pdf Graphic file (type pdf)
+<use fig_real_bsds.pdf>
 [3]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \hbox (badness 3954) in paragraph at lines 321--327
+\TU/pcr/m/n/10 checkpoints [[]], [[]] provide only limited model-
+ []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4]
-File: fig_real_bsds.pdf Graphic file (type pdf)
-<use fig_real_bsds.pdf>
 
-Underfull \hbox (badness 1824) in paragraph at lines 456--467
-\TU/pcr/m/n/10 scription and one-point calibrated prediction within
- []
+LaTeX Warning: Text page 5 contains only floats.
 
 [5]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
-Underfull \hbox (badness 10000) in paragraph at lines 586--592
-\TU/pcr/m/n/10 The old polynomial-based vector was
+Underfull \hbox (badness 10000) in paragraph at lines 397--405
+\TU/pcr/m/n/10 A polynomial-derivative sensitivity fit gives
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 586--592
+Underfull \hbox (badness 10000) in paragraph at lines 397--405
 \OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
 r/m/n/10 729757\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm
 /m/it/10 :\OT1/cmr/m/n/10 224773\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/
-it/10 :\OT1/cmr/m/n/10 421660)$\TU/pcr/m/n/10 . The direct and
+it/10 :\OT1/cmr/m/n/10 421660)$\TU/pcr/m/n/10 . Other losses,
  []
 
-[7]
-Underfull \hbox (badness 5403) in paragraph at lines 683--695
+
+Underfull \hbox (badness 4569) in paragraph at lines 397--405
+\TU/pcr/m/n/10 derivatives, windows, and grid coordinates change
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 397--405
+\TU/pcr/m/n/10 Refitting identical measurements with $\OML/cmm/m/it/10 u[]$ \TU
+/pcr/m/n/10 gives
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 397--405
+\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 748833\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 7\OML/cmm
+/m/it/10 :\OT1/cmr/m/n/10 454337\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 3\OML/cmm/m/
+it/10 :\OT1/cmr/m/n/10 537786)$ \TU/pcr/m/n/10 and validation/final-
+ []
+
+
+Underfull \hbox (badness 5403) in paragraph at lines 462--474
 []\TU/pcr/m/n/10 For W1/W4/B1/M2, relative RMSE values are
  []
 
 
-Underfull \hbox (badness 2401) in paragraph at lines 683--695
+Underfull \hbox (badness 2401) in paragraph at lines 462--474
 \TU/pcr/m/n/10 relative RMSE values are $\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT
 1/cmr/m/n/10 559\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m
 /n/10 107\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 7
@@ -694,112 +710,149 @@ File: fig_scaling_law.pdf Graphic file (type pdf)
 <use fig_scaling_law.pdf>
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 707.
+(Font)              using `TU/ptm/bx/n' instead on input line 486.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 707.
+(Font)              using `TU/ptm/bx/n' instead on input line 486.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 707.
+(Font)              using `TU/ptm/bx/n' instead on input line 486.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 707.
+(Font)              using `TU/ptm/bx/n' instead on input line 486.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 707.
+(Font)              using `TU/ptm/bx/n' instead on input line 486.
 
 
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
-(Font)              using `TU/ptm/bx/n' instead on input line 707.
+(Font)              using `TU/ptm/bx/n' instead on input line 486.
 
 
-Underfull \hbox (badness 6125) in paragraph at lines 713--720
-\TU/pcr/m/n/10 measurements on each dataset, with no missing
+Underfull \hbox (badness 6445) in paragraph at lines 492--496
+[]\TU/pcr/m/n/10 Each dataset has 6600 complete measurements
  []
 
 
-Underfull \hbox (badness 3428) in paragraph at lines 713--720
-\TU/pcr/m/n/10 not only the four R4 examples in Fig. []5[]. The
+Underfull \hbox (badness 2165) in paragraph at lines 492--496
+\TU/pcr/m/n/10 over 11 shapes. The fitting-image rFFT exponents
+ []
+
+
+Underfull \hbox (badness 4096) in paragraph at lines 492--496
+\TU/pcr/m/n/10 are $\OT1/cmr/m/n/10 (\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 0\OML/
+cmm/m/it/10 :\OT1/cmr/m/n/10 664185\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 ^^@\OT1/
+cmr/m/n/10 6\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 119444\OML/cmm/m/it/10 ; \OT1/cmr
+/m/n/10 2\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 960306)$ \TU/pcr/m/n/10 for BSDS and
+
  []
 
 File: fig_review5_real_results.pdf Graphic file (type pdf)
 <use fig_review5_real_results.pdf>
-[8]
-Underfull \vbox (badness 2020) has occurred while \output is active []
+[6]
+Underfull \hbox (badness 4341) in paragraph at lines 552--560
+\TU/pcr/m/n/10 ments on the same 120 generated images: eight
+ []
 
- [9]
+
+Underfull \hbox (badness 1448) in paragraph at lines 552--560
+\TU/pcr/m/n/10 nonnegative spatial kernels with six scale-tuned op-
+ []
+
+
+Underfull \hbox (badness 2717) in paragraph at lines 552--560
+\TU/pcr/m/n/10 erators each. The original seven-reference exponent
+ []
+
 File: fig_review5_physical_results.pdf Graphic file (type pdf)
 <use fig_review5_physical_results.pdf>
 
+Underfull \hbox (badness 1796) in paragraph at lines 585--590
+\TU/pcr/m/n/10 rect estimator gives marginal 95% intervals $\OML/cmm/m/it/10 b[
+] \OMS/cmsy/m/n/10 2
+ []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10]
+ [7]
+
+LaTeX Warning: Text page 8 contains only floats.
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [11]
-Underfull \hbox (badness 1484) in paragraph at lines 1041--1046
-\TU/pcr/m/n/10 where $[]$ is the channel-averaged sharp-image peri-
- []
-
-[12] [13]
-Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
-[]\TU/pcr/m/n/10 The current source, manuscript, raw results,
- []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
-\TU/pcr/m/n/10 and reproduction archive are publicly available
- []
+LaTeX Warning: Text page 8 contains only floats.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
-\TU/pcr/m/n/10 in release v2.0.0 at []$[][][][][] [] [] [] [][][][][][] [] [][]
-[] [] [][][][][][][] []
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8]
+[9]
+Underfull \hbox (badness 3826) in paragraph at lines 740--748
+\TU/pcr/m/n/10 numerical audits. It does not provide population-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
-[][][][][][][][][][][][][][][][][][][][][][][][][][][] [] [][][][][][][][] [] [
-][][] [] [][] [] [] [] []$[]\TU/pcr/m/n/10 . The
+Underfull \hbox (badness 10000) in paragraph at lines 769--778
+[]$[][][][][] [] [] [] [][][][][][] [] [][][] [] [][][][][][][] [] [][][][][][]
+[][][][][][][][][][][][][][][][][][][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1236--1251
-\TU/pcr/m/n/10 results/review5_repro_manifest.json record current
+Underfull \hbox (badness 4454) in paragraph at lines 769--778
+[]$[][][][][] [] [] [] [][][] [] [][][] [] [][] [] [][][][] [] [][][][][][] [] 
+[][][][][][][][]$[]\TU/pcr/m/n/10 . The archive
  []
 
 
-Underfull \hbox (badness 7649) in paragraph at lines 1236--1251
-\TU/pcr/m/n/10 results/review5_archive_validation.json records strict
+Underfull \hbox (badness 10000) in paragraph at lines 769--778
+\TU/pcr/m/n/10 PSF configurations, input/operator hashes, model
  []
 
-(main.bbl [14]
-Underfull \hbox (badness 10000) in paragraph at lines 78--83
+
+Underfull \hbox (badness 10000) in paragraph at lines 769--778
+\TU/pcr/m/n/10 revisions, environment, and commands, including
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 769--778
+\TU/pcr/m/n/10 18,960 new real-image/direct-PSF rows, repeated
+ []
+
+
+Underfull \hbox (badness 6625) in paragraph at lines 769--778
+\TU/pcr/m/n/10 splits, and 2000 full-pipeline bootstrap replicates.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 769--778
+\TU/pcr/m/n/10 repro/build_review5_manifest.py –archive. Model
+ []
+
+(main.bbl [10]
+Underfull \hbox (badness 10000) in paragraph at lines 92--97
 []$[][][][][] [] [] [] [][][][][][][][][][][] [] [][][][] [] [][] [] [][][][][]
  [] [][][][][] [] [][][][][] [] [][][][] [] [][][][] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 78--83
+Underfull \hbox (badness 10000) in paragraph at lines 92--97
 [][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
 ][][][][][][][][][][][][][][] []
  []
 
-
-Underfull \vbox (badness 1028) has occurred while \output is active []
-
- [15])
-[16
-
-] (main.aux)
+) [11] (main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 91236656FE305182F274B626EB0D2F77;7807.
+(rerunfilecheck)             Checksum: 4A224D63962261B01F64FFA2653FDA49;6221.
  )
-Output written on main.xdv (16 pages, 700708 bytes).
+Output written on main.xdv (11 pages, 474624 bytes).

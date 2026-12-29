@@ -17,8 +17,6 @@
 \providecommand*\HyPL@Entry[1]{}
 \citation{ho2020ddpm}
 \citation{song2021score}
-\citation{nichol2021improved}
-\citation{song2020improved}
 \citation{chung2023bdm}
 \citation{murata2023gibbsddrm}
 \citation{laroche2024fastdiffusionem}
@@ -26,10 +24,17 @@
 \citation{song2023resample}
 \citation{wang2022ddsm}
 \citation{kawar2022ddrm}
+\citation{nguyen2025morsebott}
+\citation{karczewski2025cartoonists}
+\citation{perrone2016logarithmic}
 \HyPL@Entry{0<</S/D>>}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{I}{1}{Introduction}{section.1}{}}
 \newlabel{eq:lam}{{1}{1}{Introduction}{equation.1.1}{}}
+\newlabel{eq:law_intro}{{2}{1}{Introduction}{equation.1.2}{}}
+\citation{nguyen2025morsebott}
+\citation{karczewski2025cartoonists}
+\citation{perrone2016logarithmic}
 \citation{chung2023bdm}
 \citation{murata2023gibbsddrm}
 \citation{laroche2024fastdiffusionem}
@@ -37,14 +42,9 @@
 \citation{song2023resample}
 \citation{wang2022ddsm}
 \citation{kawar2022ddrm}
-\citation{chung2022dps}
-\citation{chung2023prompttuning}
 \citation{venkatakrishnan2013pnp}
 \citation{sreehari2016pnp}
 \citation{zhu2023dpnp}
-\citation{daras2024survey}
-\citation{luo2025taming}
-\citation{zhang2025survey}
 \citation{levin2009understanding}
 \citation{levin2011understanding}
 \citation{levin2011efficient}
@@ -53,123 +53,133 @@
 \citation{ren2020neural}
 \citation{zamir2022restormer}
 \citation{chen2022nafnet}
-\citation{perrone2016logarithmic}
-\citation{nguyen2025morsebott}
-\citation{chihaoui2025diip}
-\citation{laumont2022bayesian}
-\citation{kemajou2024marginal}
-\citation{murphy2000profile}
-\citation{nguyen2025morsebott}
-\citation{debarnot2023blind}
-\citation{debortoli2022manifold}
-\citation{pidstrigach2022manifolds}
-\citation{karczewski2025cartoonists}
-\citation{nguyen2025morsebott}
-\citation{karczewski2025cartoonists}
-\citation{karczewski2025cartoonists}
-\citation{karczewski2025cartoonists}
-\citation{karras2022edm}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{2}{section.2}\protected@file@percent }
-\newlabel{sec:relwork}{{2}{2}{Related work}{section.2}{}}
 \citation{wang2025spectralbias}
 \citation{urfin2026spectralbias}
 \citation{hoogeboom2023blurring}
-\citation{nguyen2025morsebott}
+\citation{debortoli2022manifold}
+\citation{pidstrigach2022manifolds}
+\citation{laumont2022bayesian}
+\citation{kemajou2024marginal}
+\citation{murphy2000profile}
+\citation{buskulic2026maplmmse}
+\citation{martin2001bsds}
+\citation{krizhevsky2009cifar}
 \citation{karras2022edm}
 \citation{skilling1989eigenvalues}
 \citation{hutchinson1990stochastic}
-\citation{nguyen2025morsebott}
-\citation{nguyen2025morsebott}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Measurement}{3}{section.3}\protected@file@percent }
-\newlabel{sec:measurement}{{3}{3}{Measurement}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}The quantity}{3}{subsection.3.1}\protected@file@percent }
-\newlabel{eq:kunif}{{2}{3}{The quantity}{equation.3.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Numerical evaluation}{3}{subsection.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Noise floor}{3}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Blur preference is large, positive, and monotone}{3}{section.4}\protected@file@percent }
-\newlabel{sec:phen}{{4}{3}{Blur preference is large, positive, and monotone}{section.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Blur preference $\Lambda $ against diffusion noise level $t$, single held-out image, Gaussian $\sigma =1.5$, corrected kernel (Section\nobreakspace  {}\ref  {sec:bug}); $\mathrm  {sd}(\Lambda )$ from four Hutchinson repeats is $388$ nats ($424$ with the incorrect kernel). $\Lambda _{\rm  Gauss}$ is the same log-ratio evaluated under a Gaussian reference whose per-frequency variance is the radially binned power spectrum of the sharp image plus $t^2$---i.e.\ a second-order model matched to the image's own spectrum. Source: \texttt  {results/tdep\_kfix.json}.\relax }}{4}{table.caption.9}\protected@file@percent }
-\newlabel{tab:lamt}{{1}{4}{Blur preference $\Lam $ against diffusion noise level $t$, single held-out image, Gaussian $\sigma =1.5$, corrected kernel (Section~\ref {sec:bug}); $\mathrm {sd}(\Lam )$ from four Hutchinson repeats is $388$ nats ($424$ with the incorrect kernel). $\Lam _{\rm Gauss}$ is the same log-ratio evaluated under a Gaussian reference whose per-frequency variance is the radially binned power spectrum of the sharp image plus $t^2$---i.e.\ a second-order model matched to the image's own spectrum. Source: \texttt {results/tdep\_kfix.json}.\relax }{table.caption.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}What is \emph  {not} claimed}{4}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}A single law across profile shapes}{4}{section.5}\protected@file@percent }
-\newlabel{sec:law}{{5}{4}{A single law across profile shapes}{section.5}{}}
-\newlabel{eq:mix}{{3}{4}{A single law across profile shapes}{equation.5.3}{}}
-\newlabel{eq:law}{{4}{4}{A single law across profile shapes}{equation.5.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {(a)} Blur preference $\Lambda $ against retained spectral power $u$ at $t=0.002$, mean\nobreakspace  {}$\pm $\nobreakspace  {}s.d.\ over 120 images, for four representative kernels (colour, markers with error bars) and four further kernels (grey). The dashed line is the measured estimator noise floor, $\mathrm  {sd}(\Lambda )=388$ nats. \textbf  {(b)} Radially binned power spectra $\langle |\hat  h|^2\rangle $ of the four coloured kernels: the shapes are genuinely very different, which is what makes the near-coincidence in (a) a result rather than a tautology. At matched $u$ the eight kernels agree to within $1.42$--$1.77\times $.\relax }}{5}{figure.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related work and innovation boundary}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{II}{2}{Related work and innovation boundary}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Paired density measurement and experimental protocol}{2}{section.3}\protected@file@percent }
+\newlabel{sec:measurement}{{III}{2}{Paired density measurement and experimental protocol}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Definition and spectral coordinates}{2}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:ucoordinate}{{3}{2}{Definition and spectral coordinates}{equation.3.3}{}}
+\newlabel{eq:ufull}{{4}{2}{Definition and spectral coordinates}{equation.3.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Inputs and probability-flow evaluation}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Real-image calibration and transfer estimands}{2}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:real_estimand}{{5}{2}{Real-image calibration and transfer estimands}{equation.3.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Inputs, fitting roles, and evaluation units. Validation is separate from four frozen final tests. Real-image curves use disjoint 50-image fitting and test sets. Direct spatial PSFs are an operator stress test, not a random sample of all blur kernels.\relax }}{3}{figure.caption.2}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:phen}{{1}{5}{\textbf {(a)} Blur preference $\Lam $ against retained spectral power $u$ at $t=0.002$, mean~$\pm $~s.d.\ over 120 images, for four representative kernels (colour, markers with error bars) and four further kernels (grey). The dashed line is the measured estimator noise floor, $\mathrm {sd}(\Lam )=388$ nats. \textbf {(b)} Radially binned power spectra $\langle |\hat h|^2\rangle $ of the four coloured kernels: the shapes are genuinely very different, which is what makes the near-coincidence in (a) a result rather than a tautology. At matched $u$ the eight kernels agree to within $1.42$--$1.77\times $.\relax }{figure.caption.8}{}}
-\citation{nguyen2025morsebott}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {(a)} The prefix $C(u)=\Lambda (u)\,u^{-b(u)}$ with $b(u)$ the exponent of panel\nobreakspace  {}(b), normalised so that the geometric mean of the seven smooth blur kernels is $1$ at each $u$; the shaded band is their min--max. The frozen-exponent definition is used only to compare operators \emph  {at fixed $u$}; it is not the law of Eq.\nobreakspace  {}\textup  {\hbox {\mathsurround \z@ \normalfont  (\ignorespaces \ref  {eq:law}\unskip \@@italiccorr )}}, whose $u$-dependence is the integrated form. Four profile families that had not been measured before the test, plus a fifth kept as an internal control against the real library kernel (colour), all fall \emph  {inside} that band, to within $1.13\times $ of its mean. The one profile that escapes is the ideal low-pass with a hard cut, whose attenuation has no passband. \textbf  {(b)} The local exponent $b(u)=\mathrm  {d}\qopname  \relax o{log}\Lambda /\mathrm  {d}\qopname  \relax o{log}u$ measured on the three $u$ segments: the seven-kernel mean with its min--max band, the five new families, and the closed form $b(u)\approx -0.70-6.4\,u^{3.1}$. All five new families land on the same exponent.\relax }}{6}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:law}{{2}{6}{\textbf {(a)} The prefix $C(u)=\Lambda (u)\,u^{-b(u)}$ with $b(u)$ the exponent of panel~(b), normalised so that the geometric mean of the seven smooth blur kernels is $1$ at each $u$; the shaded band is their min--max. The frozen-exponent definition is used only to compare operators \emph {at fixed $u$}; it is not the law of Eq.~\eqref {eq:law}, whose $u$-dependence is the integrated form. Four profile families that had not been measured before the test, plus a fifth kept as an internal control against the real library kernel (colour), all fall \emph {inside} that band, to within $1.13\times $ of its mean. The one profile that escapes is the ideal low-pass with a hard cut, whose attenuation has no passband. \textbf {(b)} The local exponent $b(u)=\mathrm {d}\log \Lambda /\mathrm {d}\log u$ measured on the three $u$ segments: the seven-kernel mean with its min--max band, the five new families, and the closed form $b(u)\approx -0.70-6.4\,u^{3.1}$. All five new families land on the same exponent.\relax }{figure.caption.10}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Why second-order methods fail}{6}{section.6}\protected@file@percent }
-\newlabel{sec:mech}{{6}{6}{Why second-order methods fail}{section.6}{}}
-\newlabel{eq:lgauss}{{5}{6}{Reference 0: the Gaussian limit}{equation.6.5}{}}
-\citation{nguyen2025morsebott}
-\citation{banyaga2004morsebott}
-\citation{rebjock2024nonisolated}
-\citation{lee2016gradient}
-\newlabel{eq:lamg}{{6}{7}{Reference 1: a spectral functional}{equation.6.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}An exact MAP-degradation identity}{7}{section.7}\protected@file@percent }
-\newlabel{sec:map}{{7}{7}{An exact MAP-degradation identity}{section.7}{}}
-\newlabel{eq:profile}{{7}{7}{An exact MAP-degradation identity}{equation.7.7}{}}
-\newlabel{eq:identity}{{8}{7}{An exact MAP-degradation identity}{equation.7.8}{}}
-\citation{buskulic2026maplmmse}
-\@writefile{toc}{\contentsline {section}{\numberline {8}An over-blur failure mode}{8}{section.8}\protected@file@percent }
-\newlabel{sec:overblur}{{8}{8}{An over-blur failure mode}{section.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}A kernel bug, and what it did and did not corrupt}{8}{section.9}\protected@file@percent }
-\newlabel{sec:bug}{{9}{8}{A kernel bug, and what it did and did not corrupt}{section.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {10}Limitations}{8}{section.10}\protected@file@percent }
-\newlabel{sec:limits}{{10}{8}{Limitations}{section.10}{}}
+\newlabel{fig:protocol}{{1}{3}{Inputs, fitting roles, and evaluation units. Validation is separate from four frozen final tests. Real-image curves use disjoint 50-image fitting and test sets. Direct spatial PSFs are an operator stress test, not a random sample of all blur kernels.\relax }{figure.caption.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Core experimental protocol. ``Generated'' denotes model samples, not real images from the named dataset. Full settings and audits are in the Supplementary Material.\relax }}{3}{table.caption.3}\protected@file@percent }
+\newlabel{tab:protocol}{{I}{3}{Core experimental protocol. ``Generated'' denotes model samples, not real images from the named dataset. Full settings and audits are in the Supplementary Material.\relax }{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Separate uncertainty sources}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Measured blur preference}{3}{section.4}\protected@file@percent }
+\newlabel{sec:phenomenon}{{IV}{3}{Measured blur preference}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Operator and noise dependence}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Real natural images}{3}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:real}{{\mbox  {IV-B}}{3}{Real natural images}{subsection.4.2}{}}
+\citation{nichol2021improved}
+\citation{dhariwal2021diffusion}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {(a)} Paired preference $\Lambda $ against retained rFFT-grid power $u$ at $t=0.002$: mean $\pm $ s.d.\ over 120 generated images for four coloured kernels and four additional grey kernels. Error bars are across-image SDs, not numerical error bounds. \textbf  {(b)} Radially binned operator power spectra. At matched $u$, the eight curves differ by $1.36$--$1.63\times $.\relax }}{4}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:phen}{{2}{4}{\textbf {(a)} Paired preference $\Lam $ against retained rFFT-grid power $u$ at $t=0.002$: mean $\pm $ s.d.\ over 120 generated images for four coloured kernels and four additional grey kernels. Error bars are across-image SDs, not numerical error bounds. \textbf {(b)} Radially binned operator power spectra. At matched $u$, the eight curves differ by $1.36$--$1.63\times $.\relax }{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Independent continuous-VE model on real FFHQ}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Spectral scaling: direct estimation and held-out prediction}{4}{section.5}\protected@file@percent }
+\newlabel{sec:law}{{V}{4}{Spectral scaling: direct estimation and held-out prediction}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Controlled paths and the integrated model}{4}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:mix}{{6}{4}{Controlled paths and the integrated model}{equation.5.6}{}}
+\newlabel{eq:zero_phase}{{7}{4}{Controlled paths and the integrated model}{equation.5.7}{}}
+\newlabel{eq:integration}{{8}{4}{Controlled paths and the integrated model}{equation.5.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Actual BSDS inputs and measurements at $t=0.002$. The first four sorted test images are shown without outcome-based selection, followed by circular filtering under three kernels. Panels report rFFT-grid $u$ and measured $\Lambda $; display enlargement is not restoration. These examples add no samples to the 100-image analysis. Sources: \texttt  {results/real\_bsds100\_edm.json} and \texttt  {results/fig\_real\_bsds.json}.\relax }}{5}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:real}{{3}{5}{Actual BSDS inputs and measurements at $t=0.002$. The first four sorted test images are shown without outcome-based selection, followed by circular filtering under three kernels. Panels report rFFT-grid $u$ and measured $\Lam $; display enlargement is not restoration. These examples add no samples to the 100-image analysis. Sources: \texttt {results/real\_bsds100\_edm.json} and \texttt {results/fig\_real\_bsds.json}.\relax }{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Direct curve fitting and model selection}{5}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:directfit}{{9}{5}{Direct curve fitting and model selection}{equation.5.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Candidate-model comparison on 57 dense-curve points. Validation uses the same four shapes used to select the model. Information criteria include shape intercepts and residual variance, and are descriptive because operator points are dependent.\relax }}{5}{table.caption.6}\protected@file@percent }
+\newlabel{tab:candidates}{{II}{5}{Candidate-model comparison on 57 dense-curve points. Validation uses the same four shapes used to select the model. Information criteria include shape intercepts and residual variance, and are descriptive because operator points are dependent.\relax }{table.caption.6}{}}
+\newlabel{eq:direct_parameters}{{10}{6}{Direct curve fitting and model selection}{equation.5.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}What is actually predicted out of sample}{6}{subsection.5.3}\protected@file@percent }
+\newlabel{eq:heldout}{{11}{6}{What is actually predicted out of sample}{equation.5.11}{}}
+\newlabel{eq:relative_rmse}{{12}{6}{What is actually predicted out of sample}{equation.5.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Held-out prediction errors for the direct one-power model. LOO means leave-one-shape-out. Every shape's other points are predicted after one calibration value. Relative RMSE is the root-mean-square relative prediction error.\relax }}{6}{table.caption.7}\protected@file@percent }
+\newlabel{tab:prediction}{{III}{6}{Held-out prediction errors for the direct one-power model. LOO means leave-one-shape-out. Every shape's other points are predicted after one calibration value. Relative RMSE is the root-mean-square relative prediction error.\relax }{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Real-image held-out curves and cross-dataset transfer}{6}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:real_curve_results}{{\mbox  {V-D}}{6}{Real-image held-out curves and cross-dataset transfer}{subsection.5.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {(a)} The frozen-exponent diagnostic $C(u)=\Lambda u^{-b(u)}$, normalised by the seven-reference geometric mean, is distinct from $\mathcal  M$ in\nobreakspace  {}\textup  {\hbox {\mathsurround \z@ \normalfont  (\ignorespaces \ref  {eq:law_intro}\unskip \@@italiccorr )}}. Four validation classes remain near the band; ideal low-pass deviates. \textbf  {(b)} Reference segment exponents and the direct integrated fit. Integrating the negative, steepening $b(u)$ produces the curve in\nobreakspace  {}\textup  {\hbox {\mathsurround \z@ \normalfont  (\ignorespaces \ref  {eq:integration}\unskip \@@italiccorr )}}; it is not a pointwise frozen-exponent reconstruction. \textbf  {(c)} Prediction error after fitting only reference shapes and calibrating each validation shape once at $u_0=0.4$. The anchor is excluded. Sources: \texttt  {results/review3\_scaling\_law.json} and \texttt  {results/fig\_scaling\_law.json}.\relax }}{7}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:law}{{4}{7}{\textbf {(a)} The frozen-exponent diagnostic $C(u)=\Lam u^{-b(u)}$, normalised by the seven-reference geometric mean, is distinct from $\mathcal M$ in~\eqref {eq:law_intro}. Four validation classes remain near the band; ideal low-pass deviates. \textbf {(b)} Reference segment exponents and the direct integrated fit. Integrating the negative, steepening $b(u)$ produces the curve in~\eqref {eq:integration}; it is not a pointwise frozen-exponent reconstruction. \textbf {(c)} Prediction error after fitting only reference shapes and calibrating each validation shape once at $u_0=0.4$. The anchor is excluded. Sources: \texttt {results/review3\_scaling\_law.json} and \texttt {results/fig\_scaling\_law.json}.\relax }{figure.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Held-out real-image mean prediction: pooled relative RMSE (\%) and 2000-replicate test-image bootstrap 95\% intervals. Each row uses disjoint sets of 50 fitting and 50 test images. Transfer uses the source exponent and target fitting anchor. Intervals hold exponent and anchor fixed, excluding fitting, calibration, trace, solver, and model-form variability.\relax }}{7}{table.caption.9}\protected@file@percent }
+\newlabel{tab:real_curve_results}{{IV}{7}{Held-out real-image mean prediction: pooled relative RMSE (\%) and 2000-replicate test-image bootstrap 95\% intervals. Each row uses disjoint sets of 50 fitting and 50 test images. Transfer uses the source exponent and target fitting anchor. Intervals hold exponent and anchor fixed, excluding fitting, calibration, trace, solver, and model-form variability.\relax }{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Direct spatial PSFs delimit the shared-exponent model}{7}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:physical_results}{{\mbox  {V-E}}{7}{Direct spatial PSFs delimit the shared-exponent model}{subsection.5.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Measured and predicted held-out 50-image mean curves for two frozen R4 shapes per dataset. Predictions use seven fitting-image reference curves and one fitting-image anchor; the exact rFFT anchor is excluded. Titles report per-shape relative RMSE. Lines join discrete measurements. Source: \texttt  {results/review5\_real\_scaling\_analysis.json}.\relax }}{8}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:real_curve_results}{{5}{8}{Measured and predicted held-out 50-image mean curves for two frozen R4 shapes per dataset. Predictions use seven fitting-image reference curves and one fitting-image anchor; the exact rFFT anchor is excluded. Titles report per-shape relative RMSE. Lines join discrete measurements. Source: \texttt {results/review5\_real\_scaling\_analysis.json}.\relax }{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Direct-PSF curves and frozen-exponent predictions; titles give rFFT relative RMSE. Insets are central display crops, while analysis uses complete $63\times 63$ kernels and complex FFT responses. R5DO/R5DE exclude both interpolation sources; others exclude one exact anchor. Points are image means. Sources: \texttt  {results/review5\_physical\_analysis.json} and \texttt  {results/review5\_physical\_kernels\_operators.npz}.\relax }}{8}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:physical_results}{{6}{8}{Direct-PSF curves and frozen-exponent predictions; titles give rFFT relative RMSE. Insets are central display crops, while analysis uses complete $63\times 63$ kernels and complex FFT responses. R5DO/R5DE exclude both interpolation sources; others exclude one exact anchor. Points are image means. Sources: \texttt {results/review5\_physical\_analysis.json} and \texttt {results/review5\_physical\_kernels\_operators.npz}.\relax }{figure.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Spectral descriptors versus $\qopname  \relax o{log}\mathcal  M$ on 14 shapes. Category-CV trains on all other categories. Two-sided permutation tests use 10000 permutations (seed 20261124); Holm correction covers all nine descriptors. Associations are exploratory, not causal or universal.\relax }}{9}{table.caption.12}\protected@file@percent }
+\newlabel{tab:shape}{{V}{9}{Spectral descriptors versus $\log \mathcal M$ on 14 shapes. Category-CV trains on all other categories. Two-sided permutation tests use 10000 permutations (seed 20261124); Holm correction covers all nine descriptors. Associations are exploratory, not causal or universal.\relax }{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Noise dependence and what sets the shape factor}{9}{subsection.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Theoretical interpretation: useful coordinate, insufficient mechanism}{9}{section.6}\protected@file@percent }
+\newlabel{sec:mechanism}{{VI}{9}{Theoretical interpretation: useful coordinate, insufficient mechanism}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}An exact score-path identity}{9}{subsection.6.1}\protected@file@percent }
+\newlabel{eq:scorepath}{{13}{9}{An exact score-path identity}{equation.6.13}{}}
+\newlabel{eq:local}{{14}{9}{An exact score-path identity}{equation.6.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Reference approximations and their failures}{9}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Exploratory implications for blind deconvolution}{9}{section.7}\protected@file@percent }
+\newlabel{sec:deconvolution}{{VII}{9}{Exploratory implications for blind deconvolution}{section.7}{}}
+\newlabel{eq:objective}{{15}{9}{Exploratory implications for blind deconvolution}{equation.7.15}{}}
 \bibstyle{IEEEtran}
 \bibdata{refs}
 \bibcite{ho2020ddpm}{1}
 \bibcite{song2021score}{2}
-\bibcite{nichol2021improved}{3}
-\bibcite{song2020improved}{4}
-\bibcite{chung2023bdm}{5}
-\bibcite{murata2023gibbsddrm}{6}
-\bibcite{laroche2024fastdiffusionem}{7}
-\bibcite{bai2026ladibi}{8}
-\bibcite{song2023resample}{9}
-\bibcite{wang2022ddsm}{10}
-\bibcite{kawar2022ddrm}{11}
-\bibcite{chung2022dps}{12}
-\bibcite{chung2023prompttuning}{13}
-\bibcite{venkatakrishnan2013pnp}{14}
-\bibcite{sreehari2016pnp}{15}
-\bibcite{zhu2023dpnp}{16}
-\bibcite{daras2024survey}{17}
-\bibcite{luo2025taming}{18}
-\bibcite{zhang2025survey}{19}
-\bibcite{levin2009understanding}{20}
-\bibcite{levin2011understanding}{21}
-\bibcite{levin2011efficient}{22}
-\bibcite{ahmed2014blind}{23}
-\bibcite{xu2018motion}{24}
-\@writefile{toc}{\contentsline {section}{\numberline {11}Conclusion}{9}{section.11}\protected@file@percent }
-\newlabel{sec:concl}{{11}{9}{Conclusion}{section.11}{}}
-\@writefile{toc}{\contentsline {section}{References}{9}{section*.28}\protected@file@percent }
-\bibcite{ren2020neural}{25}
-\bibcite{zamir2022restormer}{26}
-\bibcite{chen2022nafnet}{27}
-\bibcite{perrone2016logarithmic}{28}
-\bibcite{nguyen2025morsebott}{29}
-\bibcite{chihaoui2025diip}{30}
-\bibcite{laumont2022bayesian}{31}
-\bibcite{kemajou2024marginal}{32}
-\bibcite{murphy2000profile}{33}
-\bibcite{debarnot2023blind}{34}
-\bibcite{debortoli2022manifold}{35}
-\bibcite{pidstrigach2022manifolds}{36}
-\bibcite{karczewski2025cartoonists}{37}
-\bibcite{karras2022edm}{38}
-\bibcite{wang2025spectralbias}{39}
-\bibcite{urfin2026spectralbias}{40}
-\bibcite{hoogeboom2023blurring}{41}
-\bibcite{skilling1989eigenvalues}{42}
-\bibcite{hutchinson1990stochastic}{43}
-\bibcite{banyaga2004morsebott}{44}
-\bibcite{rebjock2024nonisolated}{45}
-\bibcite{lee2016gradient}{46}
-\bibcite{buskulic2026maplmmse}{47}
-\gdef \@abspage@last{10}
+\bibcite{chung2023bdm}{3}
+\bibcite{murata2023gibbsddrm}{4}
+\bibcite{laroche2024fastdiffusionem}{5}
+\bibcite{bai2026ladibi}{6}
+\bibcite{song2023resample}{7}
+\newlabel{eq:identity}{{16}{10}{Exploratory implications for blind deconvolution}{equation.7.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Discussion and limitations}{10}{section.8}\protected@file@percent }
+\newlabel{sec:limitations}{{VIII}{10}{Discussion and limitations}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Conclusion}{10}{section.9}\protected@file@percent }
+\newlabel{sec:conclusion}{{IX}{10}{Conclusion}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{References}{10}{section*.14}\protected@file@percent }
+\bibcite{wang2022ddsm}{8}
+\bibcite{kawar2022ddrm}{9}
+\bibcite{nguyen2025morsebott}{10}
+\bibcite{karczewski2025cartoonists}{11}
+\bibcite{perrone2016logarithmic}{12}
+\bibcite{venkatakrishnan2013pnp}{13}
+\bibcite{sreehari2016pnp}{14}
+\bibcite{zhu2023dpnp}{15}
+\bibcite{levin2009understanding}{16}
+\bibcite{levin2011understanding}{17}
+\bibcite{levin2011efficient}{18}
+\bibcite{ahmed2014blind}{19}
+\bibcite{xu2018motion}{20}
+\bibcite{ren2020neural}{21}
+\bibcite{zamir2022restormer}{22}
+\bibcite{chen2022nafnet}{23}
+\bibcite{wang2025spectralbias}{24}
+\bibcite{urfin2026spectralbias}{25}
+\bibcite{hoogeboom2023blurring}{26}
+\bibcite{debortoli2022manifold}{27}
+\bibcite{pidstrigach2022manifolds}{28}
+\bibcite{laumont2022bayesian}{29}
+\bibcite{kemajou2024marginal}{30}
+\bibcite{murphy2000profile}{31}
+\bibcite{buskulic2026maplmmse}{32}
+\bibcite{martin2001bsds}{33}
+\bibcite{krizhevsky2009cifar}{34}
+\bibcite{karras2022edm}{35}
+\bibcite{skilling1989eigenvalues}{36}
+\bibcite{hutchinson1990stochastic}{37}
+\bibcite{nichol2021improved}{38}
+\bibcite{dhariwal2021diffusion}{39}
+\gdef \@abspage@last{11}

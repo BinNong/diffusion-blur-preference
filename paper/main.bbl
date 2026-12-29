@@ -32,26 +32,21 @@ Y.~Song, J.~Sohl-Dickstein, D.~P. Kingma, A.~Kumar, S.~Ermon, and B.~Poole,
   ``Score-based generative modeling through stochastic differential
   equations,'' 2021, arXiv:v2, latest version; ICLR 2021 (Oral).
 
-\bibitem{nichol2021improved}
-A.~Q. Nichol and P.~Dhariwal, ``Improved denoising diffusion probabilistic
-  models,'' in \emph{Proceedings of the 38th International Conference on
-  Machine Learning (ICML)}, ser. PMLR, vol. 139, 2021, pp. 8162--8171.
-
-\bibitem{song2020improved}
-Y.~Song and S.~Ermon, ``Improved techniques for training score-based generative
-  models,'' in \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, vol.~33.\hskip 1em plus 0.5em minus 0.4em\relax Curran
-  Associates, Inc., 2020, pp. 12\,438--12\,448.
-
 \bibitem{chung2023bdm}
 H.~Chung, J.~Kim, S.~Kim, and J.~C. Ye, ``Parallel diffusion models of operator
   and image for blind inverse problems,'' in \emph{2023 IEEE/CVF Conference on
   Computer Vision and Pattern Recognition (CVPR)}, 2023, pp. 6059--6069.
 
 \bibitem{murata2023gibbsddrm}
+\BIBentryALTinterwordspacing
 N.~Murata, K.~Saito, C.-H. Lai, Y.~Takida, T.~Uesaka, Y.~Mitsufuji, and
   S.~Ermon, ``{GibbsDDRM}: A partially collapsed gibbs sampler for solving
-  blind inverse problems with denoising diffusion restoration,'' 2023.
+  blind inverse problems with denoising diffusion restoration,'' in
+  \emph{Proceedings of the 40th International Conference on Machine Learning},
+  ser. Proceedings of Machine Learning Research, vol. 202.\hskip 1em plus 0.5em
+  minus 0.4em\relax PMLR, 2023, pp. 25\,501--25\,522. [Online]. Available:
+  \url{https://proceedings.mlr.press/v202/murata23a.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{laroche2024fastdiffusionem}
 C.~Laroche, A.~Almansa, and E.~Coupete, ``Fast diffusion {EM}: A diffusion
@@ -65,26 +60,45 @@ W.~Bai, S.~Chen, W.~Chen, and H.~Sun, ``Blind inversion using latent diffusion
   1582--1594, 2026.
 
 \bibitem{song2023resample}
+\BIBentryALTinterwordspacing
 B.~Song, S.~M. Kwon, Z.~Zhang, X.~Hu, Q.~Qu, and L.~Shen, ``Solving inverse
-  problems with latent diffusion models via hard data consistency,'' 2023,
-  arXiv:v3, latest version; preprint only.
+  problems with latent diffusion models via hard data consistency,'' in
+  \emph{The Twelfth International Conference on Learning Representations
+  (ICLR)}, 2024. [Online]. Available:
+  \url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/1f09e1ee5035a4c3fe38a5681cae5815-Abstract-Conference.html}
+\BIBentrySTDinterwordspacing
 
 \bibitem{wang2022ddsm}
+\BIBentryALTinterwordspacing
 Y.~Wang, J.~Yu, and J.~Zhang, ``Zero-shot image restoration using denoising
-  diffusion null-space model,'' 2022, arXiv:v2, latest version; preprint only.
+  diffusion null-space model,'' in \emph{The Eleventh International Conference
+  on Learning Representations (ICLR)}, 2023. [Online]. Available:
+  \url{https://iclr.cc/virtual/2023/poster/12016}
+\BIBentrySTDinterwordspacing
 
 \bibitem{kawar2022ddrm}
 B.~Kawar, M.~Elad, S.~Ermon, and J.~Song, ``Denoising diffusion restoration
   models,'' in \emph{Advances in Neural Information Processing Systems 35},
   2022, pp. 23\,593--23\,606.
 
-\bibitem{chung2022dps}
-H.~Chung, J.~Kim, M.~T. McCann, M.~Klasky, and J.~C. Ye, ``Diffusion posterior
-  sampling for general noisy inverse problems,'' 2022.
+\bibitem{nguyen2025morsebott}
+M.-H. Nguyen, E.~Pauwels, and P.~Weiss, ``A morse-bott framework for blind
+  inverse problems: Local recovery guarantees and the failure of the {MAP},''
+  \emph{SIAM Journal on Imaging Sciences}, vol.~19, no.~4, pp. 2670--2700,
+  2026, published online 2 December 2026.
 
-\bibitem{chung2023prompttuning}
-H.~Chung, J.~C. Ye, P.~Milanfar, and M.~Delbracio, ``Prompt-tuning latent
-  diffusion models for inverse problems,'' 2023.
+\bibitem{karczewski2025cartoonists}
+\BIBentryALTinterwordspacing
+R.~Karczewski, M.~Heinonen, and V.~Garg, ``Diffusion models as cartoonists: The
+  curious case of high density regions,'' in \emph{13th International
+  Conference on Learning Representations (ICLR)}, 2025. [Online]. Available:
+  \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/22650d2b38807c88a7226eb1fed31e43-Abstract-Conference.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{perrone2016logarithmic}
+D.~Perrone and P.~Favaro, ``A logarithmic image prior for blind
+  deconvolution,'' \emph{International Journal of Computer Vision}, vol. 117,
+  no.~2, pp. 159--172, 2016, online first 2015-09-22; print issue April 2016.
 
 \bibitem{venkatakrishnan2013pnp}
 S.~V. Venkatakrishnan, C.~A. Bouman, and B.~E. Wohlberg, ``Plug-and-play priors
@@ -102,22 +116,6 @@ Y.~Zhu, K.~Zhang, J.~Liang, J.~Cao, B.~Wen, R.~Timofte, and L.~Van~Gool,
   ``Denoising diffusion models for plug-and-play image restoration,'' in
   \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition
   Workshops (CVPRW)}, 2023, pp. 1219--1229.
-
-\bibitem{daras2024survey}
-G.~Daras, H.~Chung, C.-H. Lai, Y.~Mitsufuji, J.~C. Ye, P.~Milanfar, A.~G.
-  Dimakis, and M.~Delbracio, ``A survey on diffusion models for inverse
-  problems,'' 2024.
-
-\bibitem{luo2025taming}
-Z.~Luo, F.~K. Gustafsson, Z.~Zhao, J.~Sj{\"o}lund, and T.~B. Sch{\"o}n,
-  ``Taming diffusion models for image restoration: a review,''
-  \emph{Philosophical Transactions of the Royal Society A: Mathematical,
-  Physical and Engineering Sciences}, vol. 383, no. 2299, p. 20240358, 2025.
-
-\bibitem{zhang2025survey}
-T.~Zhang, J.~Lu, Q.~Jin, and T.~Zeng, ``A survey of single image blind motion
-  deblurring from traditional to deep learning,'' \emph{ACM Computing Surveys},
-  vol.~58, no.~9, pp. 1--38, 2025.
 
 \bibitem{levin2009understanding}
 A.~Levin, Y.~Weiss, F.~Durand, and W.~T. Freeman, ``Understanding and
@@ -162,20 +160,33 @@ L.~Chen, X.~Chu, X.~Zhang, and J.~Sun, ``Simple baselines for image
   Computer Science.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2022, pp.
   17--33.
 
-\bibitem{perrone2016logarithmic}
-D.~Perrone and P.~Favaro, ``A logarithmic image prior for blind
-  deconvolution,'' \emph{International Journal of Computer Vision}, vol. 117,
-  no.~2, pp. 159--172, 2016, online first 2015-09-22; print issue April 2016.
+\bibitem{wang2025spectralbias}
+B.~Wang and C.~Pehlevan, ``An analytical theory of spectral bias in the
+  learning dynamics of diffusion models,'' in \emph{Advances in Neural
+  Information Processing Systems 38}, 2025, pp. 106\,270--106\,368.
 
-\bibitem{nguyen2025morsebott}
-M.-H. Nguyen, E.~Pauwels, and P.~Weiss, ``A morse-bott framework for blind
-  inverse problems: Local recovery guarantees and the failure of the {MAP},''
-  2025, arXiv:v3, latest version (last updated 2026-06-28); no published venue
-  found.
+\bibitem{urfin2026spectralbias}
+R.~Urfin, T.~Bonnaire, G.~Biroli, and M.~M{\'e}zard, ``First learn, then
+  memorize: The spectral bias of diffusion models,'' 2026, arXiv:2609.35377.
 
-\bibitem{chihaoui2025diip}
-H.~Chihaoui and P.~Favaro, ``Diffusion image prior,'' in \emph{Proceedings of
-  the IEEE/CVF International Conference on Computer Vision (ICCV)}, 2025.
+\bibitem{hoogeboom2023blurring}
+\BIBentryALTinterwordspacing
+E.~Hoogeboom and T.~Salimans, ``Blurring diffusion models,'' in \emph{The
+  Eleventh International Conference on Learning Representations (ICLR)}, 2023.
+  [Online]. Available: \url{https://iclr.cc/virtual/2023/poster/11631}
+\BIBentrySTDinterwordspacing
+
+\bibitem{debortoli2022manifold}
+\BIBentryALTinterwordspacing
+V.~De~Bortoli, ``Convergence of denoising diffusion models under the manifold
+  hypothesis,'' \emph{Transactions on Machine Learning Research}, 2022.
+  [Online]. Available: \url{https://openreview.net/forum?id=MhK5aXo3gB}
+\BIBentrySTDinterwordspacing
+
+\bibitem{pidstrigach2022manifolds}
+J.~Pidstrigach, ``Score-based generative models detect manifolds,'' in
+  \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35,
+  2022, pp. 35\,852--35\,865.
 
 \bibitem{laumont2022bayesian}
 R.~Laumont, V.~De~Bortoli, A.~Almansa, J.~Delon, A.~Durmus, and M.~Pereyra,
@@ -194,41 +205,30 @@ S.~A. Murphy and A.~W. van~der Vaart, ``On profile likelihood,'' \emph{Journal
   of the American Statistical Association}, vol.~95, no. 450, pp. 449--465,
   2000.
 
-\bibitem{debarnot2023blind}
-V.~Debarnot and P.~Weiss, ``Blind inverse problems with isolated spikes,''
-  \emph{Information and Inference: A Journal of the IMA}, vol.~12, no.~1, pp.
-  26--71, 2023.
+\bibitem{buskulic2026maplmmse}
+N.~Buskulic and L.~Calatroni, ``A comparative study of {MAP} and {LMMSE}
+  estimators for blind inverse problems,'' in \emph{2026 European Signal
+  Processing Conference (EUSIPCO)}, 2026, paper 1505, session TMTSP-P5.1.
 
-\bibitem{debortoli2022manifold}
-V.~De~Bortoli, ``Convergence of denoising diffusion models under the manifold
-  hypothesis,'' 2022.
+\bibitem{martin2001bsds}
+D.~Martin, C.~Fowlkes, D.~Tal, and J.~Malik, ``A database of human segmented
+  natural images and its application to evaluating segmentation algorithms and
+  measuring ecological statistics,'' in \emph{Proceedings of the IEEE
+  International Conference on Computer Vision (ICCV)}, vol.~2, 2001, pp.
+  416--423.
 
-\bibitem{pidstrigach2022manifolds}
-J.~Pidstrigach, ``Score-based generative models detect manifolds,'' in
-  \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35,
-  2022, pp. 35\,852--35\,865.
-
-\bibitem{karczewski2025cartoonists}
-R.~Karczewski, M.~Heinonen, and V.~Garg, ``Diffusion models as cartoonists: The
-  curious case of high density regions,'' 2025, iCLR 2025 (confirmed from the
-  arXiv comment field of arXiv:2411.01293, i.e.\ the authors' own metadata).
+\bibitem{krizhevsky2009cifar}
+\BIBentryALTinterwordspacing
+A.~Krizhevsky, ``Learning multiple layers of features from tiny images,''
+  University of Toronto, Tech. Rep., 2009, technical report; CIFAR-10 dataset
+  description in Chapter 3. [Online]. Available:
+  \url{https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf}
+\BIBentrySTDinterwordspacing
 
 \bibitem{karras2022edm}
 T.~Karras, M.~Aittala, T.~Aila, and S.~Laine, ``Elucidating the design space of
   diffusion-based generative models,'' in \emph{Advances in Neural Information
   Processing Systems 35}, 2022, pp. 26\,565--26\,577.
-
-\bibitem{wang2025spectralbias}
-B.~Wang and C.~Pehlevan, ``An analytical theory of spectral bias in the
-  learning dynamics of diffusion models,'' in \emph{Advances in Neural
-  Information Processing Systems 38}, 2025, pp. 106\,270--106\,368.
-
-\bibitem{urfin2026spectralbias}
-R.~Urfin, T.~Bonnaire, G.~Biroli, and M.~M{\'e}zard, ``First learn, then
-  memorize: The spectral bias of diffusion models,'' 2026.
-
-\bibitem{hoogeboom2023blurring}
-E.~Hoogeboom and T.~Salimans, ``Blurring diffusion models,'' 2022.
 
 \bibitem{skilling1989eigenvalues}
 J.~Skilling, ``The eigenvalues of mega-dimensional matrices,'' in \emph{Maximum
@@ -241,23 +241,14 @@ M.~F. Hutchinson, ``A stochastic estimator of the trace of the influence matrix
   for {Laplacian} smoothing splines,'' \emph{Communications in Statistics --
   Simulation and Computation}, vol.~19, no.~2, pp. 433--450, 1990.
 
-\bibitem{banyaga2004morsebott}
-A.~Banyaga and D.~E. Hurtubise, ``A proof of the {Morse--Bott} lemma,''
-  \emph{Expositiones Mathematicae}, vol.~22, no.~4, pp. 365--373, 2004.
+\bibitem{nichol2021improved}
+A.~Q. Nichol and P.~Dhariwal, ``Improved denoising diffusion probabilistic
+  models,'' in \emph{Proceedings of the 38th International Conference on
+  Machine Learning (ICML)}, ser. PMLR, vol. 139, 2021, pp. 8162--8171.
 
-\bibitem{rebjock2024nonisolated}
-Q.~Rebjock and N.~Boumal, ``Fast convergence to non-isolated minima: Four
-  equivalent conditions for {$C^2$} functions,'' \emph{Mathematical
-  Programming}, vol. 213, no. 1--2, pp. 151--199, 2024.
-
-\bibitem{lee2016gradient}
-J.~D. Lee, M.~Simchowitz, M.~I. Jordan, and B.~Recht, ``Gradient descent only
-  converges to minimizers,'' in \emph{Proceedings of the 29th Annual Conference
-  on Learning Theory (COLT)}, ser. PMLR, vol.~49, 2016, pp. 1246--1257.
-
-\bibitem{buskulic2026maplmmse}
-N.~Buskulic and L.~Calatroni, ``A comparative study of {MAP} and {LMMSE}
-  estimators for blind inverse problems,'' 2026, arXiv:2602.11814 (2026-02-12);
-  no venue listed yet.
+\bibitem{dhariwal2021diffusion}
+P.~Dhariwal and A.~Nichol, ``Diffusion models beat {GAN}s on image synthesis,''
+  in \emph{Advances in Neural Information Processing Systems 34}, 2021, pp.
+  8780--8794.
 
 \end{thebibliography}

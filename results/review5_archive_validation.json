@@ -1,0 +1,28 @@
+{
+ "manifest": {
+  "file_count": 883,
+  "total_bytes": 137700229
+ },
+ "strict_json": {
+  "review5_bsds_scaling.json": true,
+  "review5_cifar10_scaling.json": true,
+  "review5_physical_kernels.json": true,
+  "review5_real_scaling_analysis.json": true,
+  "review5_physical_analysis.json": true,
+  "review5_coordinate_analysis.json": true,
+  "review5_shape_statistics.json": true,
+  "review5_operator_validation.json": true,
+  "review6_split_sensitivity.json": true,
+  "review7_full_pipeline_bootstrap.json": true,
+  "review5_anchor_fix_audit.json": true,
+  "review5_real_scaling_analysis_before_anchor_fix.json": true,
+  "review5_physical_analysis_before_anchor_fix.json": true,
+  "review5_coordinate_analysis_before_anchor_fix.json": true,
+  "review5_protocol_frozen.json": true
+ },
+ "archive_created": true,
+ "archive_crc": true,
+ "archive_sha256": "6c3bb727f10e9aaa1d2b7c1ceeeef394d2d7bc60fd9fffa5ebb1a035d545e55a",
+ "archive_bytes": 65887165,
+ "archive_entry_count": 884
+}

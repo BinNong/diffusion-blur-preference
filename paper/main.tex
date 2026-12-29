@@ -18,8 +18,8 @@
 
 \begin{document}
 
-\title{Quantifying Blur Preference in Diffusion Priors: Spectral Characterization and
-an Exploratory Analysis of Blind Image Deconvolution}
+\title{Quantifying Blur Preference in Diffusion Image Priors:\\
+Spectral Prediction and Failure Boundaries}
 
 \author{Bin~Nong~and~Jing~Xu%
 \thanks{B.~Nong is with the Tianfu College of Southwestern University of Finance
@@ -31,329 +31,230 @@ and Economics, Mianyang, China (e-mail: xujing@tfswufe.edu.cn).}}
 \maketitle
 
 \begin{abstract}
-Diffusion priors can assign higher density to a blurred image than to the same sharp image.
-Rather than rediscovering this effect or proposing a restoration network, we quantify its
-spectral dependence using $\Lam(t,u)=\log p_t(h\blur x)-\log p_t(x)$, where $u$ is retained
-spectral power. On all 100 official BSDS test images evaluated with EDM/FFHQ-64, all 800
-low-noise image--kernel pairs have positive preference ($100/100$ image-level successes;
-exact 95\% interval $[0.9638,1]$). A continuous-VE NCSN++ pilot on real, training-distribution
-FFHQ images supports density-sign and mean-curve robustness, not a held-out FFHQ test.
-For seven smooth profiles, an empirical model
-$\bar\Lam\approx\mathcal M(\mathrm{shape})u^{b_\infty}\exp((A/q)u^q)$ describes arithmetic-mean
-curves. A direct integrated fit gives $(b_\infty,A,q)=(-0.758,-7.502,3.566)$ at $t=0.002$,
-but these parameters remain estimator-dependent. One-calibration prediction gives 1.466\%
-pooled relative RMSE on four model-selection validation classes and 1.786\% on four separate,
-frozen final-test shapes. Complete experiments on 100 BSDS and 100 class-balanced CIFAR-10
-images then separate 50 fitting images from 50 test images. Held-out-image mean errors are
-1.968\% and 4.085\%, respectively. Transferring only the shared exponent between datasets,
-while retaining the target's fitting-image anchor, gives 2.594\% from CIFAR-10 to BSDS and
-4.004\% in the reverse direction. In contrast, the same exponent fails on eight direct,
-nonnegative spatial PSFs: pooled rFFT error is 86.004\%, with per-shape errors of
-71.379--120.183\%. The positive result is therefore conditional curve transport within the
-tested spectral families, not a universal physical-kernel law. Shape-factor analysis implicates
-transition width and passband support, while a unified descriptor remains unresolved.
-Score-path and Gaussian analyses explain why total attenuation cannot generally be sufficient.
-Blind-deconvolution experiments remain exploratory numerical observations, without a
-global-optimality, operator-bias, or restoration-quality claim. Broader independent datasets,
-physical operators, and recovery benchmarks remain necessary.
+Diffusion image priors can assign higher density to a blurred image than to its sharp
+counterpart. We quantify this effect using the paired log-density difference between blurred
+and sharp inputs at a fixed diffusion noise level, indexed by mean retained spectral power.
+All 800 low-noise image--kernel pairs measured on the 100 Berkeley Segmentation Dataset test
+images have positive preference. For smooth spectral profiles, an empirical curve combines a
+shape-specific amplitude with a shared nonlinear power-law exponent. With one scalar
+calibration value per shape, pooled relative root-mean-square errors are 1.466\% on four
+model-selection validation classes and 1.786\% on four separately frozen final-test shapes.
+Disjoint 50-image fitting and test sets yield held-out mean errors of 1.968\% on Berkeley
+images and 4.085\% on a second class-balanced natural-image dataset. Cross-dataset exponent
+transfer gives errors of 2.594\% and 4.004\%, while retaining a target-domain calibration
+anchor. In contrast, the same exponent yields 86.004\% pooled error on eight direct
+nonnegative spatial point-spread functions under the tested near-image-support,
+circular-convolution conditions. The positive result is therefore conditional curve transport
+within tested spectral families, not a universal physical-blur law. Shape analyses identify
+transition width and passband support as useful but incomplete descriptors. Score-path
+analysis explains why retained power alone cannot determine density preference.
+Blind-deconvolution experiments are exploratory only, without claims of global optimality,
+operator bias, or improved restoration. This framework yields falsifiable predictions with
+explicit failure boundaries.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Blind deconvolution, diffusion models, score-based generative models, inverse problems,
-image priors, spectral analysis, blur estimation.
+Diffusion models, image priors, inverse problems, spectral analysis, blind deconvolution.
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:intro}
 
-Blind image deconvolution seeks a sharp image and an unknown blur operator from a degraded
-observation. Diffusion and score-based priors are now common in alternating image/operator
-updates and joint inverse samplers
+Diffusion and score-based priors are used in alternating image/operator updates and joint
+inverse samplers
 \cite{ho2020ddpm,song2021score,chung2023bdm,murata2023gibbsddrm,laroche2024fastdiffusionem,bai2026ladibi,song2023resample,wang2022ddsm,kawar2022ddrm}.
-The prior in such a method is not necessarily a neutral referee: if it systematically prefers
-one image--blur pair over another, that preference enters the objective being optimised.
+The prior is not necessarily a neutral referee: a systematic preference for one image--blur
+pair enters the objective being optimised. Blurry high-density regions and maximum-a-posteriori
+pathologies are already established
+\cite{nguyen2025morsebott,karczewski2025cartoonists,perrone2016logarithmic}. We instead ask how
+to measure this preference on a common spectral axis, predict it for unseen profiles, and
+identify where the prediction fails.
 
-Prior work has already established both blurry high-density regions and MAP pathologies
-\cite{nguyen2025morsebott,karczewski2025cartoonists,perrone2016logarithmic}. Our question is
-therefore not whether the phenomenon exists, but how to measure it on a common spectral axis,
-how far an empirical description predicts unseen profiles, and what cannot be inferred about
-an inverse problem. We study the paired contrast
+For diffusion marginal $p_t$ at noise level $t$, the paired contrast is
 \begin{equation}
   \Lam(t,u)=\log p_t(h\blur x)-\log p_t(x),
   \label{eq:lam}
 \end{equation}
-where $p_t$ is the diffusion marginal at noise level $t$ and $u$ is the mean retained power of
-$h$ on the implemented rFFT grid. For example, $\Lam=1$ nat means that the blurred image has
-$e$ times the density of the sharp image at the same $t$, for this particular pair. The
-paired definition removes image-independent integration constants but not image-dependent
-estimation error.
-
-The main scientific object is the spectral characterization. Along a controlled fixed-shape
-path, we test whether
+where $u$ is mean retained power of $h$ on the implemented real-FFT grid. Pairing removes
+image-independent integration constants, but not image-dependent estimation error. Along a
+controlled fixed-shape path, we test the empirical description
 \begin{equation}
  \begin{aligned}
  b(u)&:=\frac{\mathrm d\log\bar\Lam}{\mathrm d\log u}\approx b_\infty+Au^q,\\
  \bar\Lam&\approx\mathcal M(\mathrm{shape})u^{b_\infty}
- \exp\!\left(\frac{A}{q}u^q\right),\qquad \bar\Lam:=\frac1N\sum_{i=1}^N\Lam_i.
+ \exp\!\left(\frac{A}{q}u^q\right),\qquad \bar\Lam:=\frac1N\sum_{i=1}^N\Lam_i .
  \end{aligned}
  \label{eq:law_intro}
 \end{equation}
-provides a useful description of the \emph{arithmetic image-mean} curve, not a law for each image.
-The approximation is empirical, restricted to positive $\bar\Lam$ and $0.13\le u\le0.86$ for the
-primary fit. Here the prior is EDM/FFHQ-64, inputs are generated $64\times64$ images, and $t=0.002$.
-Its content is not the algebraic integration of an assumed derivative, but whether the same curve
-transfers to shapes omitted from fitting.
+This is a model of the \emph{arithmetic image mean}, not a law for each image. The primary fit
+uses positive $\bar\Lam$, $0.13\le u\le0.86$, generated $64\times64$ inputs, EDM/FFHQ-64, and
+$t=0.002$. Its scientific content is prediction on omitted shapes, not algebraic integration
+of an assumed derivative.
 
 \paragraph*{Contributions}
+This work turns a qualitative density pathology into an operator-comparison and prediction
+problem. Rather than measure a complete new curve for every profile, the framework fits a
+shared exponent on reference shapes, calibrates an unseen shape once, and scores only its
+remaining measurements. The same protocol exposes failure on direct spatial kernels, making
+the applicability boundary part of the result.
 \begin{enumerate}
- \item A paired, normalised density measurement with explicit rFFT/full-FFT conventions,
-       image-level statistics on selected real natural images, and separately scoped trace,
-       image-sampling, and integration checks (Sections~\ref{sec:measurement} and
-       \ref{sec:phenomenon}).
- \item A direct integrated-curve estimator, candidate-form comparison, joint parameter
-       covariance, and shape- and image-holdout protocols. Each shape contributes one scalar
-       calibration value; only measurements unused by that calibration are scored. Frozen
-       real-image splits, cross-dataset exponent transfer, and a direct-PSF failure analysis
-       distinguish conditional curve transport from a universal-kernel claim
-       (Section~\ref{sec:law}).
- \item A spectral-shape analysis covering transition location and width, anisotropy, spectral
-       zeros, and passband support, together with an exact score-path identity and explicit
-       limits on what $u$ and local Taylor approximations can explain
-       (Section~\ref{sec:mechanism}).
- \item An exploratory, rather than algorithmic, blind-deconvolution analysis. We distinguish
-       the smoothed-prior surrogate from the clean-image posterior, PnP fixed points from
-       profile-MAP solutions, and clean-pair preference from posterior operator bias
-       (Section~\ref{sec:deconvolution}).
+ \item We introduce a paired density measurement in nats with explicit spectral-grid
+       conventions, complete test-set and image-level statistics, and separate numerical and
+       image-sampling checks (Sections~\ref{sec:measurement} and~\ref{sec:phenomenon}).
+ \item We develop a direct integrated-curve estimator and shape- and image-holdout protocols.
+       Frozen real-image splits, cross-dataset exponent transfer, and direct point-spread
+       function (PSF) tests distinguish conditional curve transport from a universal-kernel
+       claim (Section~\ref{sec:law}).
+ \item We relate shape factors to transition width and passband support, and use an exact
+       score-path identity to explain why retained power is useful but insufficient.
+       Blind deconvolution is examined only to delimit implications for inverse-problem
+       objectives, not to claim a recovery algorithm
+       (Sections~\ref{sec:mechanism} and~\ref{sec:deconvolution}).
 \end{enumerate}
 
-The paper does not establish a universal law across architectures or resolutions, a unified
-shape mechanism, a certified MAP solution, or an improved restoration algorithm. Detailed
-estimator sensitivity, numerical audits, optimisation traces, and the corrected-kernel audit
-are collected in the Supplementary Material so that the main text can focus on the scientific
-claims and their boundaries.
+Detailed estimator sensitivity, numerical audits, optimisation traces, and implementation
+corrections are in the Supplementary Material.
+
+For image restoration, the practical value is diagnostic rather than algorithmic. Before
+attributing a restoration outcome to an optimiser, researchers can measure whether a trained
+prior prefers a candidate image--operator pair, predict how that preference varies with
+attenuation in the tested families, and check whether the description survives a change in
+operator construction. This separates prior preference from optimiser behaviour and supplies
+a controlled baseline for comparing priors and operator parameterisations. The direct-PSF
+failure identifies where such spectral reasoning is unjustified; neither restoration quality
+nor universal transport across architectures or resolutions is thereby established.
 
 \section{Related work and innovation boundary}
 \label{sec:related}
 
-Diffusion-based blind methods diffuse the operator and image jointly
-\cite{chung2023bdm,murata2023gibbsddrm}, use an EM or latent formulation
-\cite{laroche2024fastdiffusionem,bai2026ladibi}, or impose measurement/null-space consistency
-\cite{song2023resample,wang2022ddsm,kawar2022ddrm}. Plug-and-play and diffusion-PnP methods
+Nguyen et al.\ prove local recovery results under Morse--Bott hypotheses and measure persistent
+blurry traps on four one-dimensional families \cite{nguyen2025morsebott}. Karczewski et al.\
+steer sampling toward blurry or cartoon-like high-density regions \cite{karczewski2025cartoonists},
+while Perrone and Favaro analyse blur preference under classical logarithmic and Cauchy-type
+priors \cite{perrone2016logarithmic}. Our distinction is a prescribed operator applied to the
+same image, a contrast measured in nats on a shared spectral coordinate, and calibrated
+prediction with explicit image and shape holdouts. We claim neither discovery of the phenomenon
+nor a recovery theorem or algorithm.
+
+Diffusion blind methods jointly diffuse image and operator
+\cite{chung2023bdm,murata2023gibbsddrm}, use EM or latent formulations
+\cite{laroche2024fastdiffusionem,bai2026ladibi}, or impose measurement consistency
+\cite{song2023resample,wang2022ddsm,kawar2022ddrm}. Plug-and-play methods
 \cite{venkatakrishnan2013pnp,sreehari2016pnp,zhu2023dpnp} motivate our numerical comparison,
-but their denoiser fixed points need not minimise the declared prior objective. Classical
-alternating MAP and marginal-likelihood analyses
+but denoiser fixed points need not minimise a declared prior objective. Classical MAP and
+marginal-likelihood analyses
 \cite{levin2009understanding,levin2011understanding,levin2011efficient}, convex relaxations
-\cite{ahmed2014blind}, and learned restoration methods
-\cite{xu2018motion,ren2020neural,zamir2022restormer,chen2022nafnet} provide important recovery
-baselines; this paper does not claim to replace them.
-
-Table~\ref{tab:innovation} states the closest distinctions directly. In particular,
-Nguyen et al.\ analyse local recovery under Morse--Bott hypotheses and show that a blurry trap
-can persist with learned priors, with blur-path measurements on four one-dimensional families
-\cite{nguyen2025morsebott}; Karczewski et al.\ steer sampling toward high-density
-regions and observe blurry or cartoon-like samples \cite{karczewski2025cartoonists}; Perrone
-and Favaro analyse blur preference under classical logarithmic and Cauchy-type priors
-\cite{perrone2016logarithmic}. None of these discoveries is claimed as ours.
-
-\begin{table*}[!t]
- \centering
- \caption{Innovation boundary relative to the closest work.}
- \label{tab:innovation}
- \footnotesize
- \setlength{\tabcolsep}{4pt}
- \begin{tabular}{L{0.17\textwidth}L{0.31\textwidth}L{0.43\textwidth}}
-  \toprule
-  Work & Established object and conclusion & What this study adds---and does not add \\
-  \midrule
-  Perrone and Favaro \cite{perrone2016logarithmic}
-   & Blur preference under classical image priors and a blind-deconvolution method
-   & Normalised diffusion-marginal contrast in nats on a shared spectral coordinate; no claim
-     of discovering the preference or of a better recovery method. \\
-  Nguyen et al.\ \cite{nguyen2025morsebott}
-   & Local recovery guarantees and a Morse--Bott analysis of the persistent blurry trap
-   & Paired magnitude, noise dependence, direct curve prediction, and numerical error separation;
-     no reproduction of their local recovery theorem or initialisation strategy. \\
-  Karczewski et al.\ \cite{karczewski2025cartoonists}
-   & Blurry/cartoon-like high-density regions reached by high-density sampling
-   & A prescribed blur applied to the same image, rather than a sampler seeking high density;
-     no competing high-density sampler. \\
-  \bottomrule
- \end{tabular}
-\end{table*}
-
-The adjacent literature on \emph{spectral bias during training} asks which frequencies are
-learned first \cite{wang2025spectralbias,urfin2026spectralbias}; we instead probe a fixed
-trained prior at inference. Blurring diffusion models place blur in the generative forward
-process \cite{hoogeboom2023blurring}, whereas we leave the model and forward process unchanged.
-Diffusion manifold analyses \cite{debortoli2022manifold,pidstrigach2022manifolds} motivate the
-score-geometry questions in Section~\ref{sec:mechanism}, but do not supply a proof of the
-present empirical form. Bayesian PnP analyses
-\cite{laumont2022bayesian,kemajou2024marginal,murphy2000profile} and MAP/LMMSE comparisons
-\cite{buskulic2026maplmmse} similarly delimit, rather than validate, our exploratory objective
-analysis.
-
-Our literature search used OpenAlex/arXiv keyword queries, citation and similarity expansion
-from \cite{nguyen2025morsebott,karczewski2025cartoonists,karras2022edm}, and ordinary web
-search. We did not find the present paired $\Lam(t,u)$ characterization in those sources;
-this is a scoped search, not a systematic priority guarantee.
+\cite{ahmed2014blind}, and learned restoration
+\cite{xu2018motion,ren2020neural,zamir2022restormer,chen2022nafnet} remain recovery baselines
+outside our claimed contribution. Unlike spectral-bias studies of training
+\cite{wang2025spectralbias,urfin2026spectralbias} or blurring generative forward processes
+\cite{hoogeboom2023blurring}, we probe a fixed trained prior at inference. Manifold and Bayesian
+PnP analyses \cite{debortoli2022manifold,pidstrigach2022manifolds,laumont2022bayesian,kemajou2024marginal,murphy2000profile,buskulic2026maplmmse}
+motivate the geometric questions but do not derive our empirical form.
 
 \section{Paired density measurement and experimental protocol}
 \label{sec:measurement}
 
-\subsection{Definition, terminal term, and spectral coordinates}
-Let $q_t(z)=-\log p_t(z)$, with
+\subsection{Definition and spectral coordinates}
+Let $q_t(z)=-\log p_t(z)$, where
 $p_t(x)=\int p_{\rm data}(x_0)\mathcal N(x;x_0,t^2I)\,\mathrm dx_0$.
-The two terms of~\eqref{eq:lam} use the same image, solver, integration grid, and trace
-estimator. Pairing removes image-independent offsets, not image-dependent terminal terms or
-stochastic error. At the EDM terminal $\sigma_{\max}=80$, the Gaussian contribution to the
-log-ratio is exactly
-\begin{equation}
- T(x,h)=\frac{\|x\|^2-\|h\blur x\|^2}{2\sigma_{\max}^2}
- =\frac{\sum_f(1-|\hat h(f)|^2)|\hat x(f)|^2}{2\sigma_{\max}^2},
- \label{eq:terminal}
-\end{equation}
-using one consistent FFT normalisation. It depends on the image spectrum, not just $u$.
-For every contractive operator and $N=12288$ RGB values in $[-1,1]$,
-$0\le T\le N/(2\sigma_{\max}^2)=0.96$ nats. Direct evaluation on 960 image--kernel pairs
-gave $0.0066$--$0.2436$ nats; the ODE estimate already includes this term, so no additional
-$u$-based terminal correction is applied.
+Both terms of~\eqref{eq:lam} use the same image, solver, integration grid, and trace estimator.
+The EDM terminal $\sigma_{\max}=80$ contributes the exact image-dependent energy difference
+$(\|x\|^2-\|h\blur x\|^2)/(2\sigma_{\max}^2)$, not a function of $u$ alone. It lies in
+$[0,0.96]$ nats for contractive operators and 12288 RGB values in $[-1,1]$; direct evaluation
+on 960 pairs gave $0.0066$--$0.2436$ nats. This term is already in the ODE estimate and is not
+added again. The Supplementary Material gives its spectral derivation and guards.
 
-Let $g_2(f)=|\hat h(f)|^2$ and $\mathcal R$ be the $64\times33$ non-redundant rFFT grid.
-The empirical coordinate is
-\begin{equation}
- u=\langle g_2\rangle_{\mathcal R}=1-\kunif.
- \label{eq:ucoordinate}
-\end{equation}
-It is an \emph{unweighted} mean, not a Parseval energy ratio for an arbitrary image. For real
-images, $c_f=1$ in rFFT columns $0$ and $32$, and $c_f=2$ otherwise. The distinct full-grid
-coordinate is
-\begin{equation}
- u_{\rm full}=\frac{\sum_{f\in\mathcal R}c_fg_2(f)}{\sum_{f\in\mathcal R}c_f},
+Let $g_2(f)=|\hat h(f)|^2$ and $\mathcal R$ be the $64\times33$ non-redundant real-FFT
+(rFFT) grid. The primary coordinate and its conjugate-complete counterpart are
+\begin{align}
+ u&=\langle g_2\rangle_{\mathcal R}=1-\kunif, \label{eq:ucoordinate}\\
+ u_{\rm full}&=\frac{\sum_{f\in\mathcal R}c_fg_2(f)}{\sum_{f\in\mathcal R}c_f},
  \label{eq:ufull}
-\end{equation}
-which is used for full-spectrum Gaussian expectations. Across the eight raw references,
-$u-u_{\rm full}=0.0015$--$0.0085$. The unweighted rFFT mean is retained for continuity with
-the original experiments, not claimed to be physically optimal. The conjugate-complete mean is
-the natural full-grid operator average; their difference can be operator dependent, especially
-when a spectrum is not radial. We therefore refit and evaluate both coordinates below rather
-than treating their near-coincidence on eight references as a general equivalence. Axes labelled
-$u$ use~\eqref{eq:ucoordinate} unless explicitly marked $u_{\rm full}$. Neither discrete average
-is asserted to be resolution invariant: transport to another $H\times W$ requires an explicit
-frequency-sampling convention and a new check. A stronger blur along a fixed-shape path has
-smaller $u$.
+\end{align}
+where $c_f=1$ in rFFT columns 0 and 32 and $c_f=2$ otherwise. The unweighted $u$ is not an
+arbitrary image's Parseval energy ratio; $u_{\rm full}$ is used for full-spectrum Gaussian
+expectations. Across eight raw references, $u-u_{\rm full}=0.0015$--$0.0085$, but this does not
+establish general equivalence. We therefore refit and evaluate both. Neither discrete average
+is asserted to be resolution invariant; another image size requires a frequency-sampling
+convention and a new check. Stronger blur along a fixed-shape path has smaller $u$.
 
 \subsection{Inputs and probability-flow evaluation}
-The principal FFHQ-labelled inputs are 256 images \emph{generated by} the released
-EDM/FFHQ-64 checkpoint; they are not a real FFHQ split. The dense law experiments use samples
-0--119; the PnP pools use disjoint generated-image subsets described in
-Table~\ref{tab:protocol}. The AFHQv2 pool is also generated. Independent real-image checks
-use all 100 official BSDS test images \cite{martin2001bsds}, converted to RGB, resized with
-Lanczos on the short side, centre-cropped to $64\times64$, and mapped to $[-1,1]$. A second
-natural-image set uses the official CIFAR-10 \texttt{test\_batch} \cite{krizhevsky2009cifar},
-selecting its first ten images per class in original index order, without outcome-based selection;
-these 100 images are Lanczos-resized to $64\times64$ and mapped to $[-1,1]$. This is an
-out-of-domain input test for the face-trained prior, not a controlled resolution comparison.
+The principal inputs are 256 images \emph{generated by} the released EDM/FFHQ-64 checkpoint,
+not a real FFHQ split; dense experiments use samples 0--119. Real-image checks use all 100
+official BSDS test images \cite{martin2001bsds}, Lanczos-resized on the short side,
+centre-cropped to $64\times64$, and mapped to $[-1,1]$. A second set selects the first ten
+images per class, in original index order, from the official CIFAR-10 \texttt{test\_batch}
+\cite{krizhevsky2009cifar}; these 100 images are Lanczos-resized to $64\times64$. This is an
+out-of-domain test for a face-trained prior, not a controlled resolution comparison.
 
-A separate continuous-VE pilot uses the official Diffusers \texttt{google/ncsnpp-ffhq-256}
-checkpoint and 100 real FFHQ-256 images from files 04567--04666. Those images are
-training-distribution inputs, not a claimed held-out split. Native inputs are in $[0,1]$ and
-$\sigma\in\{0.01,0.05,0.20\}$. Log-densities are probability-flow ODE evaluations of the released
-\texttt{edm-ffhq-64x64-uncond-vp} checkpoint \cite{karras2022edm}, with a
-Skilling--Hutchinson divergence estimator
-\cite{skilling1989eigenvalues,hutchinson1990stochastic}. A Gaussian analytic guard checks the
-absolute density scale, Tweedie identity, and drift; the terminal calculation uses the actual
-full RGB spectrum. All EDM evaluations keep $t\ge0.002$, the model's training noise floor.
-The default integration is RK45 with matched tolerance for the sharp/blurred pair. These are
-estimated densities, not exact evaluations of a discrete DDPM variational bound.
+Log-densities are probability-flow ODE evaluations of
+\texttt{edm-ffhq-64x64-uncond-vp} \cite{karras2022edm} using a Skilling--Hutchinson divergence
+estimator \cite{skilling1989eigenvalues,hutchinson1990stochastic}. A Gaussian analytic guard
+checks density scale, Tweedie identity, and drift. EDM evaluations keep $t\ge0.002$, and paired
+RK45 integrations use matched tolerances. These are estimated continuous-model densities, not
+a discrete DDPM variational bound. A separate native continuous-VE check uses the official
+Diffusers \texttt{google/ncsnpp-ffhq-256} checkpoint and 100 real, training-distribution
+FFHQ-256 images (files 04567--04666), not a held-out FFHQ split.
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=\textwidth]{fig_protocol.pdf}
- \caption{Experimental inputs, fitting roles, and evaluation units. Model-selection validation
- is separated from the four frozen R4 tests. The real-image protocol measures complete curves,
- fits exponents and calibration anchors on one 50-image half, and evaluates the other half;
- CIFAR-10 classes and BSDS input-spectrum strata remain distinct reporting units. Direct spatial
- PSFs expand the operator stress test, but do not create a random sample of all blur kernels.}
+ \caption{Inputs, fitting roles, and evaluation units. Validation is separate from four frozen
+ final tests. Real-image curves use disjoint 50-image fitting and test sets. Direct spatial
+ PSFs are an operator stress test, not a random sample of all blur kernels.}
  \label{fig:protocol}
 \end{figure*}
 
 \begin{table*}[!t]
  \centering
- \caption{Unified experimental protocol. ``Generated'' means sampled from the corresponding
- EDM checkpoint, not drawn from the named real dataset. Full numerical settings and audit
- results are given in the Supplementary Material.}
+ \caption{Core experimental protocol. ``Generated'' denotes model samples, not real images
+ from the named dataset. Full settings and audits are in the Supplementary Material.}
  \label{tab:protocol}
  \footnotesize
- \setlength{\tabcolsep}{3.5pt}
- \begin{tabular}{L{0.17\textwidth}L{0.19\textwidth}L{0.29\textwidth}L{0.25\textwidth}}
+ \setlength{\tabcolsep}{4pt}
+ \begin{tabular}{L{0.18\textwidth}L{0.27\textwidth}L{0.43\textwidth}}
   \toprule
-  Experiment & Prior and inputs & Operators and settings & Estimand and scope \\
+  Experiment & Prior and inputs & Measurements and scope \\
   \midrule
   Spectral characterization & EDM/FFHQ-64; 120 generated images
-   & Eight physical references; dense W2/W8/TK50 at 20 common $u$; $t=0.002$
-   & Arithmetic image mean $\bar\Lam(u)$; direct curve fit and shape holdout. \\
-  Real-image density signs & EDM/FFHQ-64; all 100 BSDS test images
-   & Eight kernels at $t=0.002$; four at $t=0.20$
-   & Per-image signs and image-cluster summaries, not curve accuracy. \\
-  Real-image curve transport & EDM/FFHQ-64; 100 BSDS and 100 class-balanced CIFAR-10 test images
-   & Seven smooth references and four R4 shapes, six operators each, at $t=0.002$;
-   frozen 50/50 image split and one fitting-image anchor
-   & Held-out-image curve prediction, per-class/shape errors, and cross-dataset exponent transfer. \\
-  Direct-PSF stress test & EDM/FFHQ-64; the same 120 generated images
-   & Eight nonnegative spatial PSFs: Moffat, anisotropic Gaussian, defocus, motion and Airy;
-   six scale-tuned operators per shape
-   & Phase-preserving circular convolution; per-shape and leave-one-category-out errors. \\
-  Continuous-VE checks & Official NCSN++/FFHQ-256; 100 real training-distribution FFHQ images
-   & Three-kernel sign pilot plus 15-shape/six-operator scaling at $\sigma=0.01,0.20$
-   & Density-sign and mean-curve robustness; not a held-out FFHQ test. \\
-  Checkpoint/ADM pilots & EDM/FFHQ versus EDM/AFHQv2; two ImageNet ADM checkpoints on real images
-   & Dense synthetic profiles or Gaussian blur; constructed continuous VP-ODE for ADM
-   & Limited model dependence; architecture, data, conditioning and resolution are not isolated. \\
-  Deconvolution numerics & EDM/FFHQ-64; small generated and real pools
-   & PnP grid profiles, unconstrained Adam, and selected-point L-BFGS checks
-   & Numerical observations on a declared surrogate; no certified minimum, operator-bias
-   mechanism, or restoration-quality result. \\
+   & Eight references and dense W2/W8/TK50 at $t=0.002$; arithmetic-mean curves and shape holdout. \\
+  Real-image sign and transport & EDM/FFHQ-64; 100 BSDS and 100 class-balanced CIFAR-10 images
+   & Complete sign tests on BSDS; 11 shapes per dataset, disjoint 50/50 image roles,
+     one fitting-image anchor, and cross-dataset exponent transfer. \\
+  Direct-PSF stress test & Same 120 generated images
+   & Eight nonnegative spatial PSFs, six operators each; phase-preserving circular convolution
+     and category holdout. \\
+  Independent-model checks & NCSN++/FFHQ-256; 100 real training-distribution FFHQ images
+   & Three-kernel sign pilot and 15-shape scaling at two noise levels; no held-out-FFHQ or
+     controlled-resolution claim. \\
   \bottomrule
  \end{tabular}
 \end{table*}
 
 \subsection{Real-image calibration and transfer estimands}
-For shape $s$ and operator $i$, define the fitting- and test-image arithmetic means
+For shape $s$ and operator $i$, define
 \begin{equation}
  \bar\Lam^{\rm fit}_{s,i}=\frac1{50}\sum_{j\in\mathcal I_{\rm fit}}\Lam_{j,s,i},\qquad
  \bar\Lam^{\rm test}_{s,i}=\frac1{50}\sum_{j\in\mathcal I_{\rm test}}\Lam_{j,s,i}.
  \label{eq:real_estimand}
 \end{equation}
-The seven reference curves $\bar\Lam^{\rm fit}$ determine the shared exponent. Every shape's sole
-calibration value is $\bar\Lam^{\rm fit}_s(u_0)$, not a measurement from one selected image. The
-prediction target is $\bar\Lam^{\rm test}_{s,i}$, not an individual image's density contrast. The
-50 test images do not influence exponent estimation or calibration. Test-image bootstrap intervals
-resample those 50 images and recompute their mean while holding the exponent and fitting anchor
-fixed; they are not shape-population intervals.
+Seven fitting-image reference curves determine the shared exponent. Each target shape's sole
+calibration is $\bar\Lam^{\rm fit}_s(u_0)$; the prediction target is
+$\bar\Lam^{\rm test}_{s,i}$, not an individual image. Test images affect neither exponent nor
+anchor. Primary test-image intervals hold those quantities fixed and resample only the 50 test
+images. Cross-dataset transfer estimates the exponent on the source fitting half but retains
+the target fitting-half anchor; it is not zero-calibration transport. Five alternative
+class-stratified CIFAR-10 and input-spectrum-stratified BSDS splits refit both exponent and
+anchors without new density measurements.
 
-For source-to-target transfer, only the shared exponent is estimated on the source dataset's
-fitting half. The target contributes its protocol-allowed scalar anchor
-$\bar\Lam^{\rm fit,target}_s(u_0)$; its exponent is not re-estimated. Thus this is one-anchor
-cross-dataset exponent transfer, not a separate within-dataset fit and not zero-calibration
-transport. We additionally evaluate five class-stratified CIFAR-10 splits and five
-input-spectrum-stratified BSDS splits as sensitivity analyses, refitting the exponent and anchor
-within each split without any new density measurements.
-
-\subsection{Uncertainty is not a single error bar}
-Thirty-two independent Hutchinson pairs at one image/operator give mean $\Lam=31851.9$
-nats, SD $306.5$, mean SE $54.2$ at $t=0.002$, and $195.3$, $58.0$, $10.3$ at $t=0.20$.
-They do not define a universal tolerance. A separate full-curve audit shares one probe across
-all $u$ within each of four independent replicates, on four images and three shape families.
-Image bootstrap, probe variability, integration tolerance, and curve-smoothing sensitivity
-are reported separately in Section~\ref{sec:law} and the Supplementary Material; they are not
-collapsed into a purported total confidence interval. A further four-probe audit uses eight
-BSDS images sampled without replacement (seed 20261124), eight kernels at $t=0.002$ and four
-at $t=0.20$. All 256 low-noise repeats remain positive (median/max repeat SD $149.1/415.4$ nats);
-122/128 high-noise repeats are positive (median/max SD $32.43/66.39$). Two of 96 cells change sign
-across probes, both on image 28 at high noise with small mean preference (Gaussian1 $30.04\pm24.49$,
-Defocus1 $15.62\pm24.94$ nats). This is direct evidence that sign robustness is setting-dependent
-and is not a certificate of parameter precision. Sources: \texttt{results/review4\_bsds\_probes.json}
-and \texttt{results/review4\_bsds\_probes\_analysis.json}.
+\subsection{Separate uncertainty sources}
+Thirty-two independent trace pairs at one image/operator give mean $\Lam=31851.9$ nats and
+mean standard error $54.2$ at $t=0.002$, versus $195.3$ and $10.3$ at $t=0.20$. In a separate
+four-probe audit on eight BSDS images, all 256 low-noise repeats are positive, while 122/128
+high-noise repeats are positive and two small-mean cells change sign. Trace variability,
+integration error, image sampling, calibration, and estimator choice are therefore reported
+separately in Section~\ref{sec:law} and the Supplement, rather than as a universal error bar.
 
 \section{Measured blur preference}
 \label{sec:phenomenon}
@@ -376,190 +277,102 @@ collapse for these operators, not evidence that an arbitrary spectral functional
 \end{figure*}
 
 For one generated image and Gaussian $\sigma=1.5$, point estimates decline from about
-$3.2\times10^4$ nats at $t=0.002$ to $1.6\times10^2$ at $t=0.20$. Independent repeats resolve
-the high-noise mean as $195.3\pm10.3$ nats (SE), so the trajectory is not interpreted using
-the old 388-nat pilot as a threshold. A full-RGB/full-FFT spectrum-matched Gaussian gives
-$2542.6$ versus $31965.8$ nats at low noise in this example, but exceeds the measured point
-estimates at $t=0.10$ and $0.20$; its failure is noise dependent, not a uniform underestimate.
-
-The clean-pair sign must not be confused with noisy-posterior preference. With observation
-noise added, the blurred observation instead has lower estimated density in $85/100$ tested
-pairs. Nor does positive $\Lam$ by itself identify the direction of an operator estimate.
+$3.2\times10^4$ nats at $t=0.002$ to $1.6\times10^2$ at $t=0.20$. A spectrum-matched Gaussian
+reference gives $2542.6$ versus measured $31965.8$ nats at low noise, but overestimates at
+$t=0.10$ and $0.20$; its discrepancy is noise dependent. Clean-pair sign also differs from
+noisy-observation preference: with observation noise, the blurred observation has lower
+estimated density in 85/100 tested pairs. Neither sign identifies an operator-estimate direction.
 
 \subsection{Real natural images}
 \label{sec:real}
-On all 100 official BSDS test images, all 800 low-noise image--kernel pairs have $\Lam>0$,
-with image-cluster 95\% interval $[25445.66,26550.08]$ nats for the mean $26012.37$. Since every
-kernel is positive on every image, the image-level count is $100/100$, with exact two-sided
-Clopper--Pearson interval $[0.9638,1]$. At $t=0.20$, $359/400$ raw pairs are positive; all
-four tested kernels are simultaneously positive on $84/100$ images, whose exact interval is
-$[0.7532,0.9057]$. The high-noise mean is $1047.22$ nats (cluster interval
-$[884.35,1215.84]$). Pairs from the same image are dependent and are not treated as 800 or 400
-independent Bernoulli trials. The earlier 32-image measurements are retained as an independent
-implementation comparison; their maximum discrepancy is 11.60 nats and fails the predeclared
-0.05-nat bitwise-reproduction guard. Three fresh deterministic-CUDA runs agree exactly, so the
-old values are not described as bit-reproduced.
+On all 100 official BSDS test images, all 800 low-noise image--kernel pairs have $\Lam>0$.
+The mean is $26012.37$ nats with image-cluster 95\% interval $[25445.66,26550.08]$. The
+image-level count is 100/100, with exact Clopper--Pearson interval $[0.9638,1]$. At $t=0.20$,
+359/400 raw pairs are positive, and all four tested kernels are simultaneously positive on
+84/100 images (exact interval $[0.7532,0.9057]$). Pairs from one image are dependent and are
+not counted as independent Bernoulli trials. Per-kernel values and trace-repeat checks are in
+the Supplement.
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=\textwidth]{fig_real_bsds.pdf}
- \caption{Actual real-BSDS inputs and measurements at $t=0.002$. The rows are the first four
- sorted test images, fixed without selection by appearance or outcome. Columns show the sharp
- input and circularly filtered versions under three reference kernels. Display uses only RGB
- mapping and nearest-neighbour enlargement, not restoration. Each filtered panel gives the
- rFFT-grid $u$ and measured $\Lam$ in nats. These examples add no independent samples to the
- 100-image analysis. Sources: \texttt{results/real\_bsds100\_edm.json} and
- \texttt{results/fig\_real\_bsds.json}.}
+ \caption{Actual BSDS inputs and measurements at $t=0.002$. The first four sorted test images
+ are shown without outcome-based selection, followed by circular filtering under three kernels.
+ Panels report rFFT-grid $u$ and measured $\Lam$; display enlargement is not restoration. These
+ examples add no samples to the 100-image analysis. Sources: \texttt{results/real\_bsds100\_edm.json}
+ and \texttt{results/fig\_real\_bsds.json}.}
  \label{fig:real}
 \end{figure*}
 
-\begin{table}[!t]
- \centering
- \caption{Real-BSDS $\Lam$ (nats): mean and positive count over 100 images per cell.
- A dash denotes an unmeasured configuration.}
- \label{tab:real}
- \small
- \setlength{\tabcolsep}{3pt}
- \begin{tabular}{lcccc}
-  \toprule
-  Kernel & \multicolumn{2}{c}{$t=0.002$} & \multicolumn{2}{c}{$t=0.20$} \\
-  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-  & Mean & Positive & Mean & Positive \\
-  \midrule
-  Gaussian 1 & 24432.5 & 100/100 & 933.4 & 89/100 \\
-  Gaussian 2 & 44109.7 & 100/100 & 1233.2 & 91/100 \\
-  Defocus 1 & 19825.9 & 100/100 & 923.8 & 86/100 \\
-  Defocus 2 & 25857.5 & 100/100 & --- & --- \\
-  Airy 4 & 26011.9 & 100/100 & --- & --- \\
-  Motion 3 & 18568.0 & 100/100 & 1098.5 & 93/100 \\
-  Motion 7 & 22877.4 & 100/100 & --- & --- \\
-  Ideal low-pass & 26416.2 & 100/100 & --- & --- \\
-  \bottomrule
- \end{tabular}
-\end{table}
-
-Figure~\ref{fig:real} shows the actual filtered inputs and individual measurements for four
-fixed examples. The experiment establishes positivity on this complete natural-image test set,
-not a universal sign or coverage of multiple independent natural-image datasets.
+Figure~\ref{fig:real} displays the actual filtered inputs and individual measurements. The
+experiment establishes positivity on this complete test set, not a universal sign.
 
 \subsection{Independent continuous-VE model on real FFHQ}
-To remove the EDM-specific VP construction from the central cross-model check, we evaluate the
-official NCSN++/FFHQ-256 VE model using its native scheduler and score convention. All 900
-image--kernel--noise measurements are positive. The mean $\Lam$ is $366223.54$, $358018.91$, and
-$335396.05$ nats at $\sigma=0.01,0.05,0.20$, with whole-image cluster 95\% intervals
-$[363374.23,368890.26]$, $[355192.86,360746.27]$, and $[332530.16,338269.49]$. Every image is
-positive for all three kernels at all three noise levels (100/100; exact interval
-$[0.9638,1]$), and no kernel shows a sign reversal across noise. This supports robustness to an
-independent continuous-time score model and native $256^2$ real inputs, while remaining a
-training-distribution, one-model pilot rather than a universal or held-out claim.
+The official NCSN++/FFHQ-256 model uses its native VE scheduler and score convention. All 900
+image--kernel--noise measurements are positive, and every image is positive for all three
+kernels and noise levels (100/100; exact interval $[0.9638,1]$). A scaling experiment adds
+15 shapes and six operators per shape, with 18000 rows at $\sigma=0.01,0.20$. The frozen
+one-power fit gives final-test pooled relative RMSE $1.180\%/1.174\%$, with per-shape errors
+$0.346\%$--$1.845\%$. This supports sign and mean-curve robustness for an independent
+continuous-time model, but remains a training-distribution, one-model study; it establishes
+neither held-out-FFHQ performance nor controlled resolution transport. Parameters and
+intervals are given in the Supplement.
 
-The complete NCSN++ scaling experiment adds 15 shapes and six operators per shape on the same
-100 images, with 18000 rows over $\sigma=0.01,0.20$. The frozen one-power arithmetic-mean fit on
-seven training references gives $(b_\infty,A,q)=(-0.71768,-6.12964,3.05333)$ at $\sigma=0.01$
-and $(-0.70982,-6.06792,3.02574)$ at $0.20$; training log RMSE is $0.00760/0.00765$, and the
-fitted exponent is nonincreasing on the tested grid at both levels. Final-test pooled relative
-RMSE is $1.180\%$ and $1.174\%$, respectively; per-shape values range from $0.346\%$ to $1.845\%$.
-The noise-induced parameter change is $(0.00786,0.06171,-0.02759)$. Thus this independent model
-supports the same qualitative mean-curve description and one-point calibrated prediction within
-the tested protocol, without implying identical parameters, a held-out dataset, or controlled
-resolution transport. Sources: \texttt{results/review4\_ncsn\_scaling.json} and
-\texttt{results/review4\_ncsn\_scaling\_analysis.json}.
-
-\subsection{Limited non-EDM surrogate pilots}
-We also construct continuous VP-ODE surrogates for two OpenAI ADM checkpoints
-\cite{nichol2021improved,dhariwal2021diffusion}. The native-128 model is evaluated at fixed
-label 0 without classifier guidance; it is not an unconditional prior. Continuous cumulative
-alphas are log-linearly interpolated and the network is evaluated with its continuous timestep
-embedding. This construction is not the original discrete DDPM likelihood.
-
-\begin{table}[!t]
- \centering
- \caption{ADM continuous-VP-ODE surrogate pilots on real BSDS images. $\Lam/N$ is nats per
- scalar intensity, $N=3HW$.}
- \label{tab:adm}
- \footnotesize
- \setlength{\tabcolsep}{3pt}
- \begin{tabular}{llccc}
-  \toprule
-  Model / resolution & $\sigma$ & Mean $\Lam$ & Mean $\Lam/N$ & Positive \\
-  \midrule
-  ADM ImageNet / 64 & 0.005 & 29941.2 & 2.437 & 32/32 \\
-  (unconditional) & 0.05 & 25321.9 & 2.061 & 32/32 \\
-  & 0.20 & 24741.4 & 2.013 & 32/32 \\
-  \midrule
-  ADM ImageNet / 128 & 0.05 & 33866.2 & 0.689 & 16/16 \\
-  (conditional label 0) & 0.20 & $-12810.9$ & $-0.261$ & 0/16 \\
-  \bottomrule
- \end{tabular}
-\end{table}
-
-Table~\ref{tab:adm} establishes model/noise dependence only for these constructed surrogates.
-Architecture, training data, conditioning, and resolution differ jointly, so the sign reversal
-is not a controlled resolution effect. The NCSN++ experiment below supplies a genuine
-continuous-time non-EDM check, but a same-family multi-resolution comparison remains open.
+Continuous-VP-ODE surrogates for two OpenAI ADM checkpoints
+\cite{nichol2021improved,dhariwal2021diffusion} provide only limited model-dependence checks.
+The native-128 surrogate is class-conditional at label 0, and its mean contrast changes from
+$33866.2$ nats at $\sigma=0.05$ to $-12810.9$ at $0.20$. Architecture, data, conditioning, and
+resolution differ jointly; this is neither the original discrete likelihood nor a controlled
+resolution effect.
 
 \section{Spectral scaling: direct estimation and held-out prediction}
 \label{sec:law}
 
 \subsection{Controlled paths and the integrated model}
-To separate total attenuation from shape, each reference power spectrum $r_2$ defines
+Each reference power spectrum $r_2$ defines a fixed-shape path
 \begin{equation}
  g_2(f;\beta)=(1-\beta)+\beta r_2(f),\qquad \beta\in[0,1],
  \label{eq:mix}
 \end{equation}
-with the explicitly implemented \emph{zero-phase} frequency response and circular filter
+with zero-phase circular filter
 \begin{equation}
  \hat h_\beta(f)=\sqrt{g_2(f;\beta)},\qquad
  (h_\beta\blur x)_{c}=\mathcal F^{-1}(\hat h_\beta\,\mathcal F(x_c)).
  \label{eq:zero_phase}
 \end{equation}
-Thus $\phi_\beta(f)=0$ everywhere; the implementation does not preserve a physical reference
-kernel's phase. On the rFFT half-grid, $\hat h_\beta$ is real and nonnegative and the missing
-half is the Hermitian conjugate, so the spatial operator is real. DC has $\hat h_\beta(0)=1$
-and $\beta\le1$ keeps $0\le g_2\le1$. FFT multiplication implements circular convolution with
-wraparound, not zero-padded linear convolution. Its inverse FFT generally has negative sidelobes
-and full image-grid support: these are spectral attenuation operators, not asserted nonnegative,
-finite-support physical blur kernels. Supplementary Fig.~S1 displays the
-resulting centred spatial operators.
+This preserves the power profile but not a physical kernel's phase. The inverse FFT generally
+has negative sidelobes and image-grid support, and filtering uses circular wraparound. These
+are spectral attenuation operators, not nonnegative finite-support PSFs; Supplementary Fig.~7
+displays their spatial form. Eight references comprise Gaussian, defocus, Airy, motion, and
+ideal-low-pass profiles. Dense W2/W8/TK50 fits use 20 common coordinates, 19 within
+$0.13\le u\le0.86$.
 
-This preserves the power profile while changing $u$, but changing $\phi_\beta$ would define a
-different operator and is outside this study. The eight physical references are Gaussian at two
-widths, defocus at two radii, Airy, motion at two lengths, and an ideal low-pass. The dense
-fits use three distinct synthetic families, W2, W8 and TK50, at 20 common $u$ values; 19 lie
-in the declared fit interval $0.13\le u\le0.86$.
-
-Equation~\eqref{eq:law_intro} follows formally by integrating the assumed local exponent:
+Integrating the assumed local exponent gives
 \begin{align}
  \log\bar\Lam(u)-\log\bar\Lam(u_0)
  &\approx\int_{u_0}^{u}(b_\infty+As^q)\,\mathrm d\log s\nonumber\\
  &=b_\infty\log\frac{u}{u_0}+\frac Aq(u^q-u_0^q).
  \label{eq:integration}
 \end{align}
-Thus $A/q$, not $-A/q$, appears in the exponent. Writing $\bar\Lam=C(u)u^{b(u)}$ with the local
-exponent frozen at each $u$ is a different diagnostic and is not the integrated mean-curve law.
+The pointwise frozen-exponent diagnostic $C(u)u^{b(u)}$ is distinct from this integrated law.
 
-\subsection{Direct curve fitting instead of polynomial differentiation}
-The previous estimator fitted a degree-five polynomial to $\log\bar\Lam$ versus $\log u$,
-differentiated it, and then fitted $b_\infty+Au^q$. That estimator is retained as a sensitivity
-reference, not as the primary evidence. The new estimator directly minimises
+\subsection{Direct curve fitting and model selection}
+Rather than differentiate a polynomial smoother, we directly minimise
 \begin{equation}
  \sum_{s}\sum_{i\in\mathcal I_s}
  \left[\log\bar\Lam_{s,i}-m_s-b_\infty\log\frac{u_{s,i}}{u_0}
  -\frac Aq(u_{s,i}^q-u_0^q)\right]^2,
  \label{eq:directfit}
 \end{equation}
-where $\bar\Lam$ is the arithmetic mean over the same 120 images and $m_s$ is one intercept
-per shape. The shared parameters and intercepts are fitted jointly; non-target operators
-retain their own measured $u_{s,i}$. The reference point is $u_0=0.4$, making the intercept
-and $\mathcal M$ convention explicit. Equal weighting in log space prevents the strongest
-blur from dominating model-form selection. A secondary unweighted-nats fit is reported in the
-Supplementary Material, not confused with this different objective.
+over shared parameters and one intercept $m_s$ per shape. Here $\bar\Lam$ averages the same
+120 images, $u_0=0.4$, and each non-target operator retains its measured coordinate. Equal
+log-space weights prevent the strongest blur from dominating model-form selection.
 
 \begin{table}[!t]
  \centering
- \caption{Direct candidate-model comparison on 57 dense-curve points. Validation error is
- relative RMSE on W1/W4/B1/M2, the same shapes used to select the model form. Information
- criteria count shape intercepts and one residual variance; AIC/BIC are descriptive.}
+ \caption{Candidate-model comparison on 57 dense-curve points. Validation uses the same four
+ shapes used to select the model. Information criteria include shape intercepts and residual
+ variance, and are descriptive because operator points are dependent.}
  \label{tab:candidates}
  \scriptsize
  \setlength{\tabcolsep}{3pt}
@@ -575,54 +388,20 @@ Supplementary Material, not confused with this different objective.
  \end{tabular}
 \end{table}
 
-Table~\ref{tab:candidates} motivates the one-power form as a compact description of curvature
-and saturation, not as a derived physical law. The second power reduces training error and
-information criteria, but changes validation relative RMSE only from $0.014664$ to $0.014574$.
-It therefore supplies no material predictive gain in this experiment and no uniqueness proof.
-For the direct one-power dense fit at $t=0.002$,
+The one-power form compactly describes curvature and saturation; the second power changes
+validation relative RMSE only from 1.466\% to 1.457\%, so it provides no material predictive
+gain or uniqueness proof. The direct dense fit at $t=0.002$ gives
 \begin{equation}
  (b_\infty,A,q)=(-0.757860,-7.502125,3.566188).
  \label{eq:direct_parameters}
 \end{equation}
-The old polynomial-based vector was $(-0.729757,-7.224773,3.421660)$. The direct and
-polynomial $b$ curves differ by $0.0744$ RMS and at most $0.1980$ on the fit grid. A
-shape-preserving spline derivative differs more, especially near endpoints ($0.4701$ RMS,
-maximum $2.3653$), demonstrating why derivative-based parameter values are not fundamental
-constants.
-
-\subsection{Coordinate sensitivity}
-We repeated the direct fits on identical stored $\Lam$ rows using $u_{\rm full}$. Calibration
-uses the same operator (rFFT $u_0=0.4$), and error is evaluated at the same non-anchor rows;
-there is no reselection of the more favourable coordinate. Table~\ref{tab:coordinates} shows
-a small but non-negligible change in parameters and slightly larger held-out errors with the
-full-grid coordinate. The seven-reference exponent changes from
-$(-0.637923,-5.510164,2.772489)$ to $(-0.622736,-5.437075,2.727486)$.
-These are sensitivity comparisons at $64\times64$, not evidence that either choice transports
-unchanged to another resolution or to an arbitrary anisotropic kernel. The rFFT coordinate and
-its evaluation protocol were frozen in the original experiments, before this full-grid comparison;
-we do not retain it because it happens to give lower error here. Nor does the full-grid average's
-correct conjugate weighting make the empirical model mathematically superior. Reporting both
-avoids converting a historical implementation choice into a post-hoc accuracy preference.
-
-\begin{table}[!t]
- \centering
- \caption{Paired rFFT/full-grid coordinate comparison using identical measurements.}
- \label{tab:coordinates}
- \scriptsize
- \setlength{\tabcolsep}{2.5pt}
- \begin{tabular}{lccc}
-  \toprule
-  Quantity & rFFT $u$ & Full-grid $u_{\rm full}$ & Full minus rFFT \\
-  \midrule
-  Dense $b_\infty$ & $-0.757860$ & $-0.748833$ & $+0.009027$ \\
-  Dense $A$ & $-7.502125$ & $-7.454337$ & $+0.047788$ \\
-  Dense $q$ & $3.566189$ & $3.537786$ & $-0.028403$ \\
-  Dense log RMSE & $0.018694$ & $0.018899$ & $+0.000206$ \\
-  Four validation shapes & $1.466\%$ & $1.538\%$ & $+0.072$ pp \\
-  Four R4 final shapes & $1.786\%$ & $1.940\%$ & $+0.154$ pp \\
-  \bottomrule
- \end{tabular}
-\end{table}
+A polynomial-derivative sensitivity fit gives $(-0.729757,-7.224773,3.421660)$. Other losses,
+derivatives, windows, and grid coordinates change parameters further; they are not fundamental
+constants. Refitting identical measurements with $u_{\rm full}$ gives
+$(-0.748833,-7.454337,3.537786)$ and validation/final-test errors $1.538\%/1.940\%$, versus
+$1.466\%/1.786\%$ for rFFT. Both use the same calibration operator and scored rows; neither
+coordinate is claimed to transport unchanged to another resolution. Complete comparisons and
+joint parameter covariance are in the Supplement.
 
 \subsection{What is actually predicted out of sample}
 For an unseen shape $s$, we first fit the shared exponent \emph{without that shape}. Its single
@@ -654,11 +433,11 @@ $u_0=0.4$; all other in-domain points are predicted.
  leave-one-shape-out. Every shape's other points are predicted after one calibration value.
  Relative RMSE is the root-mean-square relative prediction error.}
  \label{tab:prediction}
- \tiny
+ \scriptsize
  \setlength{\tabcolsep}{1.5pt}
  \begin{tabular}{lcccc}
   \toprule
-  Evaluation & Points & MAE (nats) & RMSE (nats) & Relative RMSE \\
+  Evaluation & Points & MAE (nats) & RMSE (nats) & Rel. RMSE \\
   \midrule
   Dense LOO & 57 & 56.39 & 70.00 & 2.858\% \\
   Physical LOO & 28 & 115.62 & 199.36 & 2.446\% \\
@@ -710,22 +489,17 @@ or a zero-measurement prediction.
 
 \subsection{Real-image held-out curves and cross-dataset transfer}
 \label{sec:real_curve_results}
-The completed real-image experiment contains 6600 measurements on each dataset, with no missing
-shape/operator cells. Table~\ref{tab:real_curve_results} reports all 11 shapes, not only the four
-R4 examples in Fig.~\ref{fig:real_curve_results}. The rFFT exponent vectors fitted on the 50
-fitting images are $(-0.664185,-6.119444,2.960306)$ for BSDS and
-$(-0.635699,-5.931998,2.878355)$ for CIFAR-10. Full-grid exponents are refitted independently
-on the same fitting-image measurements; calibration uses the same operator in both coordinates.
-Each arm scores 44 points: four non-anchor operators on each of 11 shapes.
+Each dataset has 6600 complete measurements over 11 shapes. The fitting-image rFFT exponents
+are $(-0.664185,-6.119444,2.960306)$ for BSDS and $(-0.635699,-5.931998,2.878355)$ for
+CIFAR-10; full-grid exponents are independently refitted. Every arm scores 44 non-anchor
+points, and Table~\ref{tab:real_curve_results} pools all shapes.
 
 \begin{table*}[!t]
  \centering
- \caption{Real-image held-out-mean prediction. Entries are pooled relative RMSE (\%) with
- 2000-replicate test-image bootstrap 95\% intervals in brackets. Every row uses 50 fitting images
- for the exponent and a different 50 images for the target mean. In transfer rows, the target's
- fitting half supplies its scalar anchor but does not re-estimate the exponent. Intervals cover
- test-image sampling only, with exponent and fitting anchor fixed. They exclude fitting-image,
- calibration-anchor, Hutchinson-probe, solver, and model-form variability.}
+ \caption{Held-out real-image mean prediction: pooled relative RMSE (\%) and 2000-replicate
+ test-image bootstrap 95\% intervals. Each row uses disjoint sets of 50 fitting and 50 test
+ images. Transfer uses the source exponent and target fitting anchor. Intervals hold exponent
+ and anchor fixed, excluding fitting, calibration, trace, solver, and model-form variability.}
  \label{tab:real_curve_results}
  \footnotesize
  \setlength{\tabcolsep}{5pt}
@@ -744,178 +518,75 @@ Each arm scores 44 points: four non-anchor operators on each of 11 shapes.
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=\textwidth]{fig_review5_real_results.pdf}
- \caption{Measured and predicted curves on the held-out 50-image means. Two frozen R4 shapes
- are displayed per dataset; Table~\ref{tab:real_curve_results} pools all 11 shapes. Blue circles
- are measured test-image arithmetic means and orange squares are predictions from the seven
- fitting-image reference curves and one fitting-image anchor per shape. The exact rFFT anchor
- $u_0=0.4$ is excluded. Titles give per-shape relative RMSE; lines join discrete measured points
- and do not imply extra measurements. Source: \texttt{results/review5\_real\_scaling\_analysis.json}.}
+ \caption{Measured and predicted held-out 50-image mean curves for two frozen R4 shapes per
+ dataset. Predictions use seven fitting-image reference curves and one fitting-image anchor;
+ the exact rFFT anchor is excluded. Titles report per-shape relative RMSE. Lines join discrete
+ measurements. Source: \texttt{results/review5\_real\_scaling\_analysis.json}.}
  \label{fig:real_curve_results}
 \end{figure*}
 
-All per-shape rFFT errors are positive and finite, ranging from $0.689\%$ to $2.807\%$ on BSDS
-and from $3.410\%$ to $4.705\%$ on CIFAR-10. No test-image bootstrap replicate is excluded for a
-nonpositive mean. Thus the empirical exponent transfers to these real-image means within the
-same zero-phase operator constructions, with a larger error on out-of-domain CIFAR-10. The
-cross-dataset rows add genuine exponent transfer, but each still uses the target's fitting-image
-calibration mean; neither is zero-calibration or arbitrary-operator prediction.
+Per-shape rFFT errors range from $0.689\%$ to $2.807\%$ on BSDS and $3.410\%$ to $4.705\%$ on
+CIFAR-10. Thus exponents transfer to these real-image means within the same zero-phase
+constructions, with larger out-of-domain CIFAR-10 error. Transfer remains target-anchored,
+not zero-calibration or arbitrary-operator prediction.
 
-Table~\ref{tab:real_subgroups} resolves the primary split by class and input-spectrum stratum.
-The primary unstratified CIFAR-10 split has three to eight test images per class, so these are
-small descriptive groups, not a class ranking. BSDS strata are tertiles of the luminance AC
-radial spectral centroid, not semantic labels. Complete per-shape and repeated-split subgroup
-values are given in the Supplement.
+Five alternative class-stratified CIFAR-10 splits give pooled rFFT errors
+$1.362$--$2.687\%$ (mean $\pm$ sample SD $1.861\pm0.637\%$); five input-spectrum-stratified
+BSDS splits give $1.624$--$3.024\%$ ($2.118\pm0.531\%$). Every split refits exponents and
+anchors. The primary CIFAR-10 error $4.085\%$ lies above this alternative range and remains
+primary. Small subgroups are less stable: automobile and horse reach $11.401\%/13.433\%$, and
+the low-spectrum BSDS stratum $8.147\%$. Splits reuse the same selected 100 images and are not
+independent datasets or population intervals. Complete split and subgroup values are in the
+Supplement.
 
-\begin{table}[!t]
- \centering
- \caption{Primary-split subgroup relative RMSE (\%), using the rFFT within-dataset fits.
- $n$ is the number of held-out images contributing to each arithmetic mean.}
- \label{tab:real_subgroups}
- \scriptsize
- \setlength{\tabcolsep}{2.5pt}
- \begin{tabular}{lrrlrr}
-  \toprule
-  CIFAR-10 class & $n$ & Error & BSDS stratum & $n$ & Error \\
-  \midrule
-  Airplane & 3 & 1.370 & Low spectrum & 15 & 2.602 \\
-  Automobile & 4 & 3.275 & Medium spectrum & 17 & 1.891 \\
-  Bird & 4 & 5.399 & High spectrum & 18 & 3.747 \\
-  Cat & 7 & 4.547 & & & \\
-  Deer & 8 & 5.607 & & & \\
-  Dog & 6 & 3.583 & & & \\
-  Frog & 4 & 6.494 & & & \\
-  Horse & 3 & 1.850 & & & \\
-  Ship & 5 & 2.963 & & & \\
-  Truck & 6 & 3.917 & & & \\
-  \bottomrule
- \end{tabular}
-\end{table}
-
-The five additional class-stratified CIFAR-10 splits give pooled rFFT errors of
-$1.362$--$2.687\%$ (mean $\pm$ sample SD $1.861\pm0.637\%$); the five input-spectrum-stratified
-BSDS splits give $1.624$--$3.024\%$ ($2.118\pm0.531\%$). Every individual value and both
-full-grid summaries are tabulated in the Supplement. Every split refits its exponent and anchors,
-and all fits have positive finite means. These are stratified alternatives, not repetitions of the
-original unstratified assignment. The primary CIFAR-10 value, $4.085\%$, lies above the
-additional-split range and remains primary. We therefore report split sensitivity rather than
-claiming that the primary point estimate is stable across partitions. Small subgroup means are
-still less stable: across the additional splits, automobile and horse reach $11.401\%$ and
-$13.433\%$, and the low-spectrum BSDS stratum reaches $8.147\%$. All splits reuse the same selected
-100 images per dataset; an image can occur in multiple splits and can change fit/test roles across
-splits, although the two roles remain disjoint within each split. They are neither independent
-datasets nor confidence intervals over all natural images.
-
-A separate full-pipeline sensitivity analysis uses 2000 paired replicates (seed 20261229).
-Within each original disjoint role, it resamples 50 fitting and 50 test images independently with
-replacement, refits the seven-reference exponent, recomputes every target anchor, and evaluates
-all 44 points. Both coordinates share the same resampled indices, and each source fit is reused
-for its transfer arm. The rFFT 95\% percentile intervals are $[1.762,4.035]\%$ for BSDS,
-$[1.800,7.260]\%$ for CIFAR-10, $[2.279,4.296]\%$ for CIFAR-10$\to$BSDS, and
-$[1.804,7.194]\%$ for BSDS$\to$CIFAR-10. All 2000 replicates per arm are valid. These intervals
-include fitting/test image and calibration variation, unlike Table~\ref{tab:real_curve_results},
-but remain conditional on the same selected images, fixed measured numerical traces, model form,
-and solver protocol; they do not capture complete density-estimation uncertainty. Full-grid and
-per-shape summaries are supplied in the Supplement.
+A separate 2000-replicate full-pipeline bootstrap resamples fitting and test images within
+their original disjoint roles, refits the exponent and every anchor, and scores all 44 points.
+The rFFT 95\% percentile intervals are $[1.762,4.035]\%$ for BSDS, $[1.800,7.260]\%$ for
+CIFAR-10, $[2.279,4.296]\%$ for CIFAR-10$\to$BSDS, and $[1.804,7.194]\%$ for
+BSDS$\to$CIFAR-10. All replicates are valid. These intervals add fitting and calibration
+variation to test-image sampling, but remain conditional on selected images, fixed numerical
+traces, model form, and solver protocol; they are not complete density-estimation uncertainty.
 
 \subsection{Direct spatial PSFs delimit the shared-exponent model}
 \label{sec:physical_results}
-The direct-PSF experiment changes the operator construction, not the input images or model.
-It contains 5760 measurements on the same 120 generated EDM images, covering eight nonnegative
-spatial kernels and six scale-tuned operators each. Applying the original seven-reference
-exponent $(-0.637923,-5.510164,2.772489)$ to these curves produces the large errors in
-Table~\ref{tab:physical_results}. The pooled rFFT relative RMSE is $86.004\%$ over 30 scored
-points, with per-shape values from $71.379\%$ to $120.183\%$. Full-grid evaluation gives
-$86.137\%$ over the identical 30 points. These are failures of shared-exponent prediction, not
-negative density contrasts: all calibration and scored arithmetic means remain positive. Each
-$63\times63$ computational kernel acts on a $64\times64$ image with circular wraparound, so its
-support nearly covers the image. The negative result is therefore scoped to these large-support
-kernels and this circular-boundary regime, not to every optical PSF or to zero-padded convolution.
+The direct-PSF experiment contains 5760 measurements on the same 120 generated images: eight
+nonnegative spatial kernels with six scale-tuned operators each. The original seven-reference
+exponent $(-0.637923,-5.510164,2.772489)$ gives pooled rFFT relative RMSE $86.004\%$ over 30
+scored points, with per-shape errors $71.379\%$--$120.183\%$; full-grid error is $86.137\%$.
+All calibration and scored means remain positive, so this is failed curve transport, not a
+negative density contrast. Each $63\times63$ computational kernel acts on a $64\times64$ image
+with circular wraparound. The negative result is restricted to this near-image-support,
+circular-boundary regime, not every optical PSF or zero-padded convolution.
 
-Six shapes have an exact rFFT $u_0=0.4$ measurement, leaving four scored in-domain points. The
-circular and elliptical defocus families do not. Their scalar anchor is obtained by log-log
-interpolation from the two bracketing fitting-image means, and both source operators are removed
-from evaluation, leaving three scored points. We do not describe this as one exact measured
-operator or score the interpolation sources as predictions. A post-measurement judge audit also
-corrected exponentiation of the interpolated log full-grid coordinate. The initial implementation
-had produced non-finite values for these two full-grid curves and had retained their interpolation
-sources in the error. Raw measurements and all exact-anchor predictions are unchanged; the
-pre-correction output, correction, and regression checks are preserved in
-\texttt{results/review5\_anchor\_fix\_audit.json}. This implementation correction does not rescue
-physical-kernel accuracy.
-
-\begin{table*}[!t]
- \centering
- \caption{Direct spatial-PSF prediction errors (\%). Frozen-exponent entries use the original
- seven smooth references; brackets are 120-image bootstrap 95\% intervals. Category-CV instead
- refits the exponent on every other category in the 23-shape collection. Interpolated-anchor
- R5DO/R5DE have three scored points; every other shape has four. No replicate is excluded.}
- \label{tab:physical_results}
- \scriptsize
- \setlength{\tabcolsep}{3pt}
- \begin{tabular}{lccc}
-  \toprule
-  Shape & Frozen exponent, rFFT [95\% CI] & Category-CV, rFFT & Frozen exponent, full grid [95\% CI] \\
-  \midrule
-  R5MO & $75.059\ [69.782,81.009]$ & 43.129 & $75.157\ [69.877,81.109]$ \\
-  R5MA & $76.178\ [70.435,82.744]$ & 44.045 & $76.214\ [70.471,82.781]$ \\
-  R5GA & $82.111\ [75.478,90.020]$ & 43.815 & $82.362\ [75.722,90.281]$ \\
-  R5DO & $120.183\ [110.505,131.839]$ & 68.059 & $120.320\ [110.635,131.984]$ \\
-  R5DE & $86.484\ [79.723,94.002]$ & 48.845 & $86.561\ [79.799,94.079]$ \\
-  R5ML & $97.052\ [91.404,103.932]$ & 57.995 & $97.330\ [91.673,104.221]$ \\
-  R5MD & $71.379\ [66.551,77.168]$ & 38.039 & $71.580\ [66.747,77.374]$ \\
-  R5AO & $79.622\ [73.525,86.482]$ & 43.036 & $79.576\ [73.486,86.429]$ \\
-  \bottomrule
- \end{tabular}
-\end{table*}
+Six shapes have an exact rFFT $u_0=0.4$ measurement and four scored points. Circular and
+elliptical defocus require log-log interpolation from two bracketing means; both source
+operators are excluded, leaving three scored points. Neither interpolation source is scored
+as a prediction. Fig.~\ref{fig:physical_results} labels these cases explicitly, and the
+Supplement reports per-shape intervals and implementation checks.
 
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=\textwidth]{fig_review5_physical_results.pdf}
- \caption{Direct-PSF measured curves and frozen-exponent predictions on 120 generated images.
- Titles give per-shape rFFT relative RMSE. Insets show central $21\times21$ crops of the
- nonnegative kernels nearest rFFT $u_0=0.4$, using square-root maximum-normalised intensity only
- for display; analysis uses the unmodified $63\times63$ kernels and complex FFT responses.
- R5DO/R5DE explicitly label the two-source interpolated anchor and exclude both source operators;
- the other panels label an exact measured anchor and exclude that operator. Blue points are image
- means, not held-out-image claims. The systematic mismatch is retained as a negative transport
- result under the stated large-support circular-convention regime. Sources:
- \texttt{results/review5\_physical\_analysis.json} and
+ \caption{Direct-PSF curves and frozen-exponent predictions; titles give rFFT relative RMSE.
+ Insets are central display crops, while analysis uses complete $63\times63$ kernels and complex
+ FFT responses. R5DO/R5DE exclude both interpolation sources; others exclude one exact anchor.
+ Points are image means. Sources: \texttt{results/review5\_physical\_analysis.json} and
  \texttt{results/review5\_physical\_kernels\_operators.npz}.}
  \label{fig:physical_results}
 \end{figure*}
 
-The broader 23-shape leave-one-category-out analysis also fails to establish general physical
-transport. Its pooled rFFT error is $31.130\%$ over 90 scored points, versus $30.989\%$ with the
-full-grid coordinate. The 15 original smooth/validation/R4 shapes have rFFT errors of
-$13.270$--$18.699\%$, whereas the eight direct PSFs have $38.039$--$68.059\%$. Every category fit
-converges and every shape remains finite and positive; no failed category is omitted. Refitting
-on other categories can reduce the direct-PSF errors relative to the frozen reference exponent,
-but does not make them comparable to the original held-out tests. Together with the independent
-real-image results, these measurements support a narrower conclusion: arithmetic-mean curve
-transport works for the tested real inputs and zero-phase families, but the exponent is not a
+A 23-shape leave-one-category-out analysis also fails to establish general physical transport.
+Its pooled rFFT/full-grid errors are $31.130\%/30.989\%$ over 90 points. The original 15 shapes
+have rFFT errors $13.270\%$--$18.699\%$, versus $38.039\%$--$68.059\%$ for direct PSFs.
+All category fits converge and no failed category is omitted. Refitting reduces direct-PSF
+error but does not match the original held-out tests. The shared exponent is therefore not a
 universal invariant of nonnegative spatial blur kernels.
 
-\subsection{Parameter covariance and numerical propagation}
-A 2000-replicate shared-index image bootstrap of the direct estimator gives 95\% intervals
-\begin{align*}
- b_\infty&\in[-0.7712,-0.7448],\\
- A&\in[-8.0407,-6.9915],\qquad q\in[3.4249,3.7128].
-\end{align*}
-The parameter correlations are $0.8723$ for $(b_\infty,A)$, $-0.9066$ for $(b_\infty,q)$,
-and $-0.9466$ for $(A,q)$. The full covariance and a joint normal-approximation ellipsoid
-($\chi^2_{3,0.95}=7.8147$) are supplied; marginal intervals alone hide this coupling.
-
-The completed full-curve audit covers four images, three shape families, 20 common operators,
-32 Rademacher and eight Gaussian probes, RK45 at $10^{-5}/10^{-6}$, DOP853 at $10^{-5}$, and
-fixed-step RK4 with 512 steps. Across individual Rademacher fits, the three-family-mean SDs are
-$0.00307$, $0.12692$, and $0.03371$ for $b_\infty,A,q$. The averaged 32-probe fit is
-$(-0.76957,-7.42157,3.51824)$; the $K=1,4,16,32$ prefix fits remain close. Relative to the
-full-curve DOP853 reference, fixed-step RK4 changes the three-family-mean parameters by
-$(-0.00038,-0.02074,0.01112)$ and individual $\Lam$ values by at most 12.29 nats. Eight averaged
-Gaussian probes change those parameters by $(-0.00283,0.03031,-0.00533)$ relative to DOP853.
-These are four-image numerical variability summaries, not joint confidence intervals over images,
-probes, and solvers; the full-curve reference uses DOP853 $10^{-5}$, with a separate three-point
-$10^{-6}$ smoke comparison.
+A 2000-replicate image bootstrap of the dense direct estimator gives marginal 95\% intervals
+$b_\infty\in[-0.7712,-0.7448]$, $A\in[-8.0407,-6.9915]$, and $q\in[3.4249,3.7128]$, with
+strong parameter correlations. Full covariance, probe, and solver audits are in the Supplement.
+These separate sensitivity analyses are not joint confidence intervals over image, trace,
+integration, and estimator uncertainty.
 
 \subsection{Noise dependence and what sets the shape factor}
 The exponent is not noise independent. Under the original derivative estimator, the
@@ -934,20 +605,18 @@ shape.
 
 \begin{table}[!t]
  \centering
- \caption{Spectral descriptors versus $\log\mathcal M$. Spearman $\rho$ describes 14 shapes.
- Category-CV fits one affine log-$\mathcal M$ model on all other categories and predicts the
- entire held-out category. Two-sided permutation tests use 10000 label permutations
- (seed 20261124); $p_{\rm Holm}$ adjusts over all nine tested descriptors, not only the six
- displayed. These are exploratory associations, not causal effects or a universal descriptor.}
+ \caption{Spectral descriptors versus $\log\mathcal M$ on 14 shapes. Category-CV trains
+ on all other categories. Two-sided permutation tests use 10000 permutations (seed 20261124);
+ Holm correction covers all nine descriptors. Associations are exploratory, not causal or universal.}
  \label{tab:shape}
- \tiny
+ \scriptsize
  \setlength{\tabcolsep}{1.5pt}
  \begin{tabular}{lccc}
   \toprule
   Descriptor & Spearman $\rho$ & $p_{\rm Holm}$ & Category-CV log RMSE \\
   \midrule
   Transition width $tw_{\rm lev}$ & $0.8681$ & $0.0009$ & 0.0303 \\
-  Width/dynamic range $tw_{\rm od}$ & $0.8549$ & $0.0016$ & 0.0302 \\
+  Width/dyn.\ range $tw_{\rm od}$ & $0.8549$ & $0.0016$ & 0.0302 \\
   Passband ($g_2\ge0.99$) & $-0.8805$ & $0.0016$ & 0.0401 \\
   Radial centroid & $-0.5165$ & $0.2220$ & 0.1038 \\
   RMS anisotropy & $-0.3275$ & $0.2599$ & 1.3754 \\
@@ -1002,66 +671,27 @@ It predicts curve ratios after one calibration, deviations for hard cuts, and po
 when $t$ or the prior changes. Those predictions, rather than a claimed derivation of
 $b_\infty+Au^q$, are what the experiments test.
 
-\subsection{Three reference approximations are not interchangeable}
-\begin{table*}[!t]
- \centering
- \caption{Reference models used to delimit the empirical characterization.}
- \label{tab:references}
- \footnotesize
- \setlength{\tabcolsep}{4pt}
- \begin{tabular}{L{0.18\textwidth}L{0.33\textwidth}L{0.38\textwidth}}
-  \toprule
-  Reference & Assumptions and exact content & Observed limitation \\
-  \midrule
-  Isotropic Gaussian &
-   $p_t=\mathcal N(0,(s^2+t^2)I)$; isotropic image averaging makes the full-grid expectation
-   $\bar\Lam_{\rm iso}=(1-u_{\rm full})Ns^2/[2(s^2+t^2)]$ &
-   Gives $b_{\rm G}=-u_{\rm full}/(1-u_{\rm full})$, not the measured low-noise asymptote;
-   individual non-white images are not functions of $u$ alone. \\
-  Stationary/spectral Gaussian &
-   Shared radial covariance and independent RGB channels; exact Gaussian log-ratio uses
-   conjugate-complete weights and the sharp-image periodogram &
-   Underestimates one low-noise case by $12.57\times$, but overestimates at higher $t$;
-   little response to controlled transition-band displacement. \\
-  Directional local quadratic &
-   Second-order expansion of the actual ODE potential along one blur line &
-   Large extrapolation errors to the fully blurred endpoint; two finite-difference spacings
-   do not isolate every source of error or test the full Hessian. \\
-  \bottomrule
- \end{tabular}
-\end{table*}
+\subsection{Reference approximations and their failures}
+An isotropic Gaussian gives
+$\bar\Lam_{\rm iso}=(1-u_{\rm full})Ns^2/[2(s^2+t^2)]$ and local exponent
+$-u_{\rm full}/(1-u_{\rm full})$ under its exact averaging assumptions. This neither matches
+the measured low-noise asymptote nor permits substituting rFFT $u$ into a full-grid formula.
+A stationary spectral Gaussian additionally requires the sharp-image periodogram and
+conjugate-complete RGB weights; its median $|\Lam_G/\Lam|$ across 851 rows is $0.789$ at
+$t=0.002$ but $4.868$ at $t=0.16$. It also responds weakly to controlled transition-band
+displacement. Exact expressions are in the Supplement.
 
-For the isotropic reference, the derivation is exact under its stated averaging assumptions;
-it does not justify substituting rFFT $u$ into a full-grid formula. For the stationary
-reference, the exact full-RGB expression is
-\begin{equation}
- \Lam_G=\sum_{f\in\mathcal R}(1-g_2(f))
- \frac{3c_f\bar Z_x(f)}{2(S(f)+t^2)},
- \label{eq:gauss_reference}
-\end{equation}
-where $\bar Z_x$ is the channel-averaged sharp-image periodogram and $S$ the calibration
-spectrum. Across 851 stored operator rows, its median $|\Lam_G/\Lam|$ is $0.789$ at $t=0.002$
-and $4.868$ at $t=0.16$. This is a reference- and noise-dependent discrepancy, not a universal
-failure of all spectral models.
+A directional quadratic fitted at $s=\pm0.5$ has endpoint errors of 16823.1 nats on one
+generated image and 21816.2 on one real image at $t=0.002$; spacing $\pm0.25$ does not rescue
+these cases. Only one direction per setting is tested, so this does not imply that every local
+method fails. These references delimit the empirical characterization rather than derive it;
+broader score/Hessian measurements and controlled model comparisons remain necessary.
 
-The directional test compares the actual ODE potential at $s=1$ with a quadratic fitted at
-$s=\pm0.5$. At $t=0.002$, errors are $16823.1$ nats on one generated image and $21816.2$ on
-one real image; using $\pm0.25$ does not rescue these cases. Only one direction per
-image/noise setting is tested. Thus we do not claim that every local method fails, that an
-image-manifold distance has been measured, or that~\eqref{eq:local} supplies a proof of the
-empirical exponent. A convincing mechanism requires broader directional score/Hessian
-measurements and controlled model comparisons, not another fitting constant.
-
-\section{Numerical observations on a blind-deconvolution surrogate}
+\section{Exploratory implications for blind deconvolution}
 \label{sec:deconvolution}
 
-This section deliberately makes no algorithmic or operator-bias claim. PnP denoiser substitution
-need not minimise the declared objective, while the direct optimisations are incomplete and leave
-the image unconstrained. Their grid selections are numerical phenomena on a smoothed-prior
-surrogate, not evidence that a diffusion prior causes a particular blind-deconvolution error.
-
-\subsection{Which objective is being studied?}
-For observation noise $\sigma_n$, define
+These experiments concern an objective surrogate, not a new restoration algorithm. For
+observation noise $\sigma_n$, define
 \begin{equation}
  \begin{aligned}
  D_\theta(x;y)&=\frac{\|h_\theta\blur x-y\|^2}{2\sigma_n^2},\\
@@ -1069,185 +699,82 @@ For observation noise $\sigma_n$, define
  \end{aligned}
  \label{eq:objective}
 \end{equation}
-If $x_0\sim p_0$ and $y=h_\theta\blur x_0+\eta$, the exact clean-image prior is $q_0$, not
-$q_t$. Setting $t=\sigma_n$ does not remove that distinction. We therefore study the explicitly
-declared smoothed-prior MAP surrogate~\eqref{eq:objective}, not the exact original-data
-posterior.
-
-For an ideal denoiser $D_t$, Tweedie's identity gives
-$\nabla q_t(v)=(v-D_t(v))/t^2$. But $z=\operatorname{prox}_{q_t/\rho}(v)$ requires
-$z+\rho^{-1}\nabla q_t(z)=v$, an implicit condition at $z$. Hence a denoiser substitution in
-our Douglas--Rachford-type PnP update need not minimise $L$; its complete update and protocol
-are in the Supplementary Material.
+The exact clean-image prior is $q_0$, not $q_t$, even when $t=\sigma_n$. Moreover, Tweedie's
+identity $\nabla q_t(v)=(v-D_t(v))/t^2$ does not make a denoiser the proximal map of $q_t$.
+Thus the implemented PnP fixed points need not minimise~\eqref{eq:objective}; its complete
+update and the direct optimisation protocol are in the Supplement.
 
 For $y=h_{\theta^\blur}\blur x^\star+\eta$, let
-$L_\star=D_\star+q_t(x^\star)$ and $x^\blur=h_{\theta^\blur}\blur x^\star$. Define
+$x^\blur=h_{\theta^\blur}\blur x^\star$,
+$D_\star=D_{\theta^\blur}(x^\star;y)$, and
+$L_\star=D_\star+q_t(x^\star)$. For a no-blur output $\hat x_0$, define
+$E_{\rm PnP}=L(\hat x_0,0;y)-L_\star$. With
 $\Delta q_t=q_t(\hat x_0)-q_t(x^\blur)$ and
-$\Lam_{\rm clean}=q_t(x^\star)-q_t(x^\blur)$. For any feasible no-blur PnP output $\hat x_0$,
-direct substitution gives the bookkeeping identity
+$\Lam_{\rm clean}=q_t(x^\star)-q_t(x^\blur)$, direct substitution gives
 \begin{equation}
- \begin{aligned}
- E_{\rm PnP}={}&\Delta q_t-\Lam_{\rm clean}(t)\\
- &+D_0(\hat x_0;y)-D_\star.
- \end{aligned}
+ E_{\rm PnP}=\Delta q_t-\Lam_{\rm clean}(t)+D_0(\hat x_0;y)-D_\star .
  \label{eq:identity}
 \end{equation}
-A negative $E_{\rm PnP}$ certifies only that the generating pair is not a global minimiser of
-this surrogate. The identity holds without convergence, but does not predict the gap, locate
-an inner minimum, or establish that clean preference causes a particular kernel direction.
+A negative gap excludes the generating pair as a global minimiser of this surrogate, but does
+not locate a minimum or establish that clean preference causes a kernel direction.
 
-\subsection{Grid selections are not a kernel-bias mechanism}
-\begin{table}[!t]
- \centering
- \caption{Numerical grid selections on the declared surrogate. PnP entries are measured grid
- minima, not certified profile-MAP argmins. Direct entries retain the best of three incomplete,
- unconstrained Adam runs at each strength; matched L-BFGS checks use a separate selected-point
- budget. None is a physically validated kernel estimate.}
- \label{tab:deconvolution}
- \footnotesize
- \setlength{\tabcolsep}{3pt}
- \begin{tabular}{L{0.19\columnwidth}L{0.23\columnwidth}L{0.44\columnwidth}}
-  \toprule
-  Method / arm & Setting & Observed selection \\
-  \midrule
-  PnP Gaussian & Two 20-image generated pools; four high $\sigma_n$
-   & $79/80$ over-blur; mean $\theta_{\rm grid}/\theta^\star=1.5323$. \\
-  PnP multi-kernel & Eight generated images; two $\sigma_n$
-   & $19/64$ over and $37/64$ under; mean factor $0.856$. \\
-  PnP real BSDS & Eight real images; two $\sigma_n$
-   & $4/16$ over and $12/16$ under; mean factor $0.6198$. \\
-  Direct score / generated & Four images; two $\sigma_n$; 1200 Adam steps
-   & $8/8$ select $\theta=0$; all 504 runs decrease $L$. \\
-  Direct score / real & Four real images; two $\sigma_n$; 1200 Adam steps
-   & $8/8$ select $\theta=0$; all 504 runs decrease $L$. \\
-  \bottomrule
- \end{tabular}
-\end{table}
+PnP Gaussian grids select over-blur in 79/80 high-noise configurations, with mean strength
+ratio 1.5323. Multi-kernel generated and real-BSDS pilots instead give 19/64 over and 37/64
+under, and 4/16 over and 12/16 under, respectively. A data-only ablation does not reproduce
+the Gaussian grid shift, but this association is not posterior operator bias.
 
-The Gaussian PnP-grid count has an image-cluster 95\% interval $[0.9625,1]$ for over-blur
-proportion and $[1.4938,1.5656]$ for mean factor. These intervals cover only the 20 generated
-images in that protocol. At fixed grid points, the data-term contribution weakens with noise
-while the prior contribution changes sign; a data-only ablation does not reproduce the PnP-grid
-shift. Within this surrogate, the prior term is therefore associated with the numerical grid
-shift; this association does not identify a posterior operator-estimation bias.
-
-The direct experiment implements
-$\nabla_xL=A_\theta^\top(A_\theta x-y)/\sigma_n^2+(x-D_{\sigma_n}(x))/\sigma_n^2$.
-Across four generated and four real images, two noise levels, 21 strengths and three starts,
-all $1008/1008$ 1200-step Adam runs decrease their measured objective. All 16 best-of-three
-profiles select $\theta=0$, including both configurations with negative measured clean-pair
-$\Lam$. Consequently the clean-$\Lam$--kernel-bias Spearman coefficient is unidentified because
-the bias has zero variance; we report no causal or quantitative correlation. Selected Adam points
-have maximum gradient RMS $0.472$ and last-50-step image drift $0.00129$, while pixels remain
-unconstrained up to $|x|=1.752$. The image can therefore absorb operator changes outside the
-original intensity range. These boundary outcomes are incomplete-optimisation diagnostics,
-not physically meaningful kernel estimates or convergence certificates.
-
-At three strengths and two starts on eight $\sigma_n=0.5$ profiles, matched L-BFGS/ODE checks
-cover 48 points. L-BFGS attains a lower final $L$ than Adam at 42/48 points (mean difference
-$-298.92$ nats), with median final gradient RMS $0.00436$ versus $0.35998$. Different budgets
-and the selected grid preclude a universal optimiser ranking. Better local descent does not
-add a box constraint, a stopping certificate, or global optimality. The contrast with PnP remains
-an algorithm-interpretation boundary, not evidence for a general kernel-bias rule.
-
-Finally, the pre-fixed full-FFT correction $L+\Lambda_G$ changes mean absolute relative
-kernel error from $0.5323$ to $0.5365$ on the main generated pool and from $0.5615$ to
-$0.5531$ on the second. It does not consistently improve kernel estimation. We therefore do
-not present it as a restoration algorithm and did not use it to claim PSNR/SSIM gains. A
-controlled comparison with LADiBI, traditional MAP, and non-diffusion recovery methods, with
-image-quality and runtime measurements, remains future work.
-
-\begin{table*}[!t]
- \centering
- \caption{Claim boundaries and the experiments still required to close them.}
- \label{tab:limitations}
- \footnotesize
- \setlength{\tabcolsep}{4pt}
- \begin{tabular}{L{0.19\textwidth}L{0.36\textwidth}L{0.36\textwidth}}
-  \toprule
-  Issue & Established here & Not established / required next step \\
-  \midrule
-  Models, data, resolution & EDM/FFHQ/AFHQ generated pools; frozen 50/50 curve splits on all
-   100 BSDS and 100 class-balanced CIFAR-10 images; NCSN++ on real training-distribution FFHQ;
-   two ADM VP-ODE surrogates & Larger independent natural-image samples, population-level
-   subgroup inference, and a same-family controlled-resolution comparison. \\
-  Scaling mechanism & Real-image exponent transfer within zero-phase families; a direct-PSF
-   negative transport result; structured but incomplete shape descriptors & A derivation from
-   score geometry; accurate direct-PSF/arbitrary-shape prediction, a unified mechanism, and
-   cross-model/noise transport. \\
-  Density numerics & Full-curve RK45/DOP853/RK4 checks, 32 Rademacher and eight Gaussian probes,
-   analytic Gaussian and terminal guards & Joint population/numerical uncertainty and broader
-   image, operator, solver, and probe coverage. \\
-  Optimisation & 1008 three-start Adam runs and 48 matched L-BFGS/ODE comparisons; actual
-   gradients and start variability & Explicit convergence/stopping criteria, constrained
-   comparisons, non-boundary solutions, and local/global optimality evidence. \\
-  Image-processing value & Setting-dependent kernel profiles and a negative fixed-correction
-   result & Repeatable kernel-error relation, LADiBI/traditional/learned baselines, PSNR/SSIM,
-   restored-image quality and runtime. \\
-  \bottomrule
- \end{tabular}
-\end{table*}
+Direct unconstrained Adam experiments complete 1008 three-start runs on four generated and
+four real images. All runs decrease the measured objective, and all 16 best-of-three profiles
+select the no-blur boundary. Selected points still have maximum gradient RMS 0.472 and pixels
+up to $|x|=1.752$, so these are incomplete, physically unconstrained diagnostics. Matched
+L-BFGS checks obtain lower objectives at 42/48 selected points without supplying convergence
+or global-optimality certificates. A pre-fixed spectral correction changes mean absolute
+relative kernel error from $0.5323$ to $0.5365$ and $0.5615$ to $0.5531$ on two generated
+pools: no consistent improvement. Accordingly, we claim no restoration-quality gain or
+general kernel-bias rule; comparisons with traditional and learned recovery baselines remain
+open.
 
 \section{Discussion and limitations}
 \label{sec:limitations}
 
-Several smaller boundaries remain essential. The main dense analysis uses 120 generated images,
-whereas the shared-probe audit uses four. Raw pairs within an image are dependent. The
-multi-kernel and real PnP pilots use eight images; the direct closure uses four generated and
-four real images, with L-BFGS restricted to selected points. Some PnP profiles are flat relative to trace variability, so near-zero rankings are
-not exact argmins. No non-uniform blur or broad kernel-size design is tested. The implementation
-audit in the Supplementary Material documents a half-pixel error in thirteen scripts and the
-corrected results; its disclosure does not substitute for independent implementation or a
-frozen archive of the latest additions.
+The evidence covers 120 generated images for dense fitting, two selected 100-image real
+datasets, and smaller numerical audits. It does not provide population-level natural-image
+inference, a same-family controlled-resolution comparison, nonuniform blur, or a broad
+kernel-size design. The fitted exponent changes with noise, model, estimator, and operator
+construction. Raw pairs within an image are dependent, and small PnP pools and flat profiles
+cannot certify exact optima. A unified shape descriptor, joint population/numerical uncertainty,
+constrained optimisation, and recovery comparisons with image-quality and runtime measurements
+remain open.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-This study reframes diffusion-prior blur preference as a quantitative spectral problem.
-Paired ODE measurements establish a large low-noise preference on the tested real natural images
-as well as generated pools. On arithmetic-mean smooth positive curves, a direct integrated fit
-provides a compact shared exponent and predicts four validation shape classes with $1.466\%$
-pooled relative RMSE after one calibration per shape. Those classes select the model; four
-separate frozen final-test shapes give $1.786\%$, and the independent NCSN++ protocol gives
-$1.180\%/1.174\%$ at its two tested noise levels.
+We convert diffusion-prior blur preference into a paired spectral measurement and a calibrated
+prediction problem. The one-power arithmetic-mean model gives pooled relative RMSE $1.466\%$
+on four model-selection validation shapes and $1.786\%$ on four separately frozen final tests.
+Disjoint real-image fitting and test sets give $1.968\%$ on BSDS and $4.085\%$ on CIFAR-10;
+target-anchored cross-dataset exponent transfer gives $2.594\%$ and $4.004\%$. An independent
+NCSN++ protocol supports qualitative and predictive robustness within its stated scope.
 
-The completed real-image experiments move this evidence beyond a protocol diagram. Frozen
-50/50 splits give $1.968\%$ held-out-mean error on BSDS and $4.085\%$ on class-balanced
-CIFAR-10. One-anchor exponent transfer gives $2.594\%$ from CIFAR-10 to BSDS and $4.004\%$
-in reverse. The primary CIFAR-10 split exceeds the additional-split range, however, so split
-sensitivity is part of the result rather than a reason to substitute a more favourable partition.
-Most importantly, eight direct nonnegative spatial PSFs produce $86.004\%$ pooled rFFT error
-under the tested $63\times63$-support, $64\times64$-image circular-convolution protocol, and
-23-shape category-CV does not close that gap. The shared exponent is therefore a useful conditional
-description of the tested zero-phase families, not a universal physical-blur law. The negative
-result does not quantify every optical PSF or another boundary convention.
-The additional $Bu^{2q}$ term, estimator sensitivity, hard-cut failures, and direct-PSF mismatch
-all reinforce that boundary.
-
-The shape factor is partly explained by transition width and passband support, but not by a
-validated unified descriptor. Score-path analysis shows why spectral attenuation is informative
-without being sufficient in general. In blind deconvolution, clean-pair preference enters the
-objective but does not determine kernel direction or restoration quality. The useful outcome
-is a falsifiable measurement and prediction framework with explicit positive and negative
-results, not a new recovery algorithm.
+Eight direct nonnegative spatial PSFs instead produce $86.004\%$ pooled rFFT error under the
+tested $63\times63$-kernel, $64\times64$-image circular-convolution protocol. Together with
+split sensitivity, estimator dependence, hard-cut failures, and incomplete shape descriptors,
+this failure defines the central boundary: conditional transport within tested smooth
+zero-phase families, not a universal physical-blur law. Score-path analysis explains why
+retained power is informative but insufficient. Blind deconvolution illustrates objective
+interpretation only; it supplies no operator-bias theorem or improved restoration method.
 
 \section*{Data and Code Availability}
 
-The current source, manuscript, raw results, and reproduction archive are publicly available in
-release v2.0.0 at
-\url{https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.0}. The archive
-\texttt{results/review5\_reproducibility.zip} and manifest
-\texttt{results/review5\_repro\_manifest.json} record current source, raw results, input and
-operator hashes, exact splits, PSF configurations, model revisions, environment, and complete
-commands. This includes the 18,960 new real-image/direct-PSF rows, repeated splits, the 2000-
-replicate full-pipeline sensitivity, figure data, and pre-/post-correction audit evidence. The
-validation sidecar
-\texttt{results/review5\_archive\_validation.json} records strict JSON, per-file SHA-256 and ZIP
-CRC checks. Rebuild with \texttt{python3 repro/build\_review5\_manifest.py --archive}. These
-integrity checks are not independent reproduction by another author. The earlier review-2 release
-v1.0.1 and \url{https://doi.org/10.5281/zenodo.24279314} are retained for provenance but do not
-contain the present experiments. Model weights and credentials are excluded; FFHQ and AFHQ inputs
-have explicit pinned rebuild commands.
+The current source, manuscript, raw results, and reproduction archive are publicly available
+in release v2.0.1 at
+\url{https://github.com/BinNong/diffusion-blur-preference/releases/tag/v2.0.1}. Project versions
+are collected under \url{https://doi.org/10.5281/zenodo.24279313}. The archive and manifest
+record source, raw results, exact splits, PSF configurations, input/operator hashes, model
+revisions, environment, and commands, including 18,960 new real-image/direct-PSF rows,
+repeated splits, and 2000 full-pipeline bootstrap replicates. Rebuild and integrity-check the
+package with \texttt{python3 repro/build\_review5\_manifest.py --archive}. Model weights and
+credentials are excluded; external inputs have pinned reconstruction commands.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
